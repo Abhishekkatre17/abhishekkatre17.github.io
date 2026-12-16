@@ -1,0 +1,1985 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek Katre — Supply and operations for service marketplaces</title>
+<meta name="description" content="Abhishek Katre runs supply and operations for on-demand service marketplaces: lost bookings, partner workforce, ops dashboards and launches. Open to full-time remote roles, plus fractional and project work.">
+<meta name="author" content="Abhishek Katre">
+<meta name="theme-color" content="#F2F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111915" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Abhishek Katre — Supply and operations for service marketplaces">
+<meta property="og:description" content="A year of supply and operations at Urban Company, told as an interactive 3D story. Open to full-time remote roles in product, consulting and supply operations.">
+<meta property="profile:first_name" content="Abhishek">
+<meta property="profile:last_name" content="Katre">
+<meta property="og:url" content="https://abhishekkatre17.github.io/">
+<meta property="og:image" content="https://abhishekkatre17.github.io/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abhishek Katre: supply, product and strategy. Request loss cut from 33% to 15% across seven cities.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abhishekkatre17.github.io/og-card.png">
+<meta name="twitter:title" content="Abhishek Katre — Supply and operations for service marketplaces">
+<meta name="twitter:description" content="A year of supply and operations, told as an interactive 3D story.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317231F'/%3E%3Ccircle cx='22' cy='22' r='7' fill='%23A6B3AC'/%3E%3Ccircle cx='42' cy='22' r='7' fill='%235CC08D'/%3E%3Ccircle cx='22' cy='42' r='7' fill='%235CC08D'/%3E%3Ccircle cx='42' cy='42' r='7' fill='%235CC08D'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script type="application/json" id="photoData">{"portrait":null,"gallery":[]}</script>
+<style>
+
+:root {
+  --paper: #F2F4F0; --paper-2: #E7EBE5; --ink: #17231F; --ink-2: #4E5D57; --line: #CDD5CE;
+  --go: #1E7A4F; --go-soft: #D6EADF; --warn: #A87A06; --warn-soft: #F2E7C6; --stop: #B23A2E; --stop-soft: #F3DAD6;
+  --info: #3F5FA3; --info-soft: #DCE3F2; --focus: #3F5FA3;
+  --font: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --measure: 66ch;
+}
+[data-theme="dark"] {
+  --paper: #111915; --paper-2: #18231E; --ink: #E6ECE8; --ink-2: #A3B2AB; --line: #2C3A33;
+  --go: #5CC08D; --go-soft: #1D3A2B; --warn: #E0B33E; --warn-soft: #3A3118; --stop: #EC7D70; --stop-soft: #40221F;
+  --info: #8EA9E8; --info-soft: #1F2A44; --focus: #8EA9E8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.55; font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+a { color: var(--go); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 50; }
+.skip:focus { left: 8px; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 22px; height: 58px; }
+.mark { font-weight: 800; font-stretch: 62%; font-size: 24px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; margin-right: auto; }
+.nav a.l { color: var(--ink-2); text-decoration: none; font-size: 15px; font-stretch: 112%; }
+.nav a.l:hover, .nav a.l[aria-current="true"] { color: var(--ink); }
+.nav a.l[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--go); }
+.theme { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; height: 32px; padding: 0 12px; font: inherit; font-size: 14px; cursor: pointer; }
+@media (max-width: 760px) { .nav a.l { display: none; } }
+
+/* hero */
+.hero .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; padding-top: 64px; padding-bottom: 56px; align-items: start; }
+h1 { font-weight: 800; font-stretch: 62%; font-size: clamp(64px, 9vw, 124px); line-height: 0.86; letter-spacing: -0.02em; margin: 0 0 22px; }
+.role { font-stretch: 125%; font-weight: 500; font-size: 15px; color: var(--ink-2); margin: 0 0 22px; max-width: 34ch; line-height: 1.45; }
+.lede { font-size: 20px; line-height: 1.5; margin: 0 0 28px; max-width: 32ch; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--ink); }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn[hidden] { display: none; }
+
+/* hub plane */
+.plane { border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); padding: 18px 18px 14px; }
+.plane h2 { font-size: 17px; font-weight: 700; font-stretch: 112%; margin: 0 0 2px; }
+.plane .hint { color: var(--ink-2); font-size: 14.5px; margin: 0 0 12px; }
+.plane svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
+.zone-label { font-family: var(--font); font-size: 11.5px; fill: var(--ink-2); font-stretch: 112%; }
+.axis-label { font-family: var(--font); font-size: 12px; fill: var(--ink-2); }
+.tick { font-family: var(--font); font-size: 11px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+#hub { cursor: grab; }
+#hub:active { cursor: grabbing; }
+.readout { min-height: 9.2em; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 12px; align-items: start; }
+.verdict { font-weight: 800; font-stretch: 75%; font-size: 26px; line-height: 1.05; grid-column: 1 / -1; transition: color .25s; }
+.readout p { margin: 0; grid-column: 1 / -1; font-size: 15.5px; }
+.readout .do { color: var(--ink-2); }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 14px; }
+.controls label { font-size: 13.5px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
+@media (max-width: 600px) { .controls { grid-template-columns: 1fr; } }
+.controls output { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--go); }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chip { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; } }
+@media (max-width: 600px) { .zone-label { display: none; } .zone-label.keep { display: inline; font-size: 20px; } .tick { font-size: 19px; } .axis-label { font-size: 19px; } .readout { min-height: 12em; } }
+
+/* availability */
+.avail { display: flex; align-items: center; gap: 10px; font-size: 15px; font-stretch: 112%; margin: 0 0 22px; }
+.avail::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 4px var(--go-soft); }
+
+/* services */
+.offers { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.offers > li { display: grid; grid-template-columns: 4fr 5fr 3fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.offers h3 { font-weight: 800; font-stretch: 70%; font-size: 36px; line-height: 0.98; margin: 0 0 10px; letter-spacing: -0.005em; }
+.offers .for { color: var(--ink-2); margin: 0; max-width: 34ch; }
+.lbl { font-size: 14px; font-stretch: 112%; font-weight: 700; color: var(--ink-2); margin: 0 0 6px; }
+.offers ul.get { margin: 0; padding-left: 18px; }
+.offers ul.get li { margin-bottom: 5px; }
+.offers .fmt { font-weight: 700; margin: 0 0 16px; }
+.linkbtn { all: unset; cursor: pointer; display: block; color: var(--go); text-decoration: underline; text-underline-offset: 3px; font-size: 15.5px; margin-bottom: 6px; }
+.linkbtn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
+.modes > div { border-top: 1px solid var(--ink); padding-top: 14px; }
+.modes h3 { font-weight: 800; font-stretch: 75%; font-size: 26px; line-height: 1.02; margin: 0 0 8px; }
+.modes p { margin: 0; color: var(--ink-2); }
+.svc-cta { margin-top: 32px; }
+.svc-cta:not(:has(a:not([hidden]))) { display: none; }
+@media (max-width: 900px) { .offers > li { grid-template-columns: 1fr; gap: 14px; } .modes { grid-template-columns: 1fr; gap: 20px; } }
+
+/* sections */
+section.s { border-top: 1px solid var(--line); }
+section.s > .wrap { padding-top: 64px; padding-bottom: 64px; }
+.s-head { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; margin-bottom: 30px; align-items: end; }
+.s-head h2 { font-weight: 800; font-stretch: 68%; font-size: clamp(40px, 5vw, 60px); line-height: 0.95; margin: 0; letter-spacing: -0.01em; }
+.s-head p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+@media (max-width: 900px) { .s-head { grid-template-columns: 1fr; gap: 12px; } }
+
+/* impact ledger */
+.ledger { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.ledger li { display: grid; grid-template-columns: 4fr 3fr 4fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.ledger .what { font-size: 17px; }
+.ledger .what small { display: block; color: var(--ink-2); font-size: 14px; }
+.ledger .val { font-weight: 800; font-stretch: 75%; font-size: 30px; font-variant-numeric: tabular-nums; line-height: 1; }
+.ledger .val .from { color: var(--ink-2); font-weight: 600; }
+.bars { position: relative; height: 18px; }
+.bars span { position: absolute; left: 0; height: 7px; border-radius: 4px; }
+.bars .b0 { top: 0; background: var(--line); }
+.bars .b1 { top: 10px; background: var(--go); transition: width 1s cubic-bezier(.2,.7,.2,1); }
+@media (max-width: 760px) { .ledger li { grid-template-columns: 1fr; gap: 8px; } }
+
+/* work */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.work { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.work li { border-bottom: 1px solid var(--line); }
+.work button.row { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 5fr 2fr 4fr; gap: 24px; padding: 18px 0; cursor: pointer; align-items: baseline; }
+.work button.row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.work .t { font-weight: 700; font-size: 19px; font-stretch: 100%; }
+.work .t:hover { text-decoration: underline; text-underline-offset: 4px; }
+.work .p { color: var(--ink-2); font-size: 15px; }
+.work .r { font-size: 15.5px; }
+.theme-tag { display: inline-block; font-size: 12.5px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; margin-top: 6px; font-stretch: 112%; }
+@media (max-width: 760px) { .work button.row { grid-template-columns: 1fr; gap: 4px; } }
+
+/* drawer */
+.scrim { position: fixed; inset: 0; background: rgba(10, 18, 14, .45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--paper); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .28s cubic-bezier(.2,.7,.2,1); z-index: 41; overflow-y: auto; }
+.drawer.open { transform: none; }
+.drawer .in { padding: 26px 30px 40px; }
+.drawer .close { float: right; }
+.drawer h3 { font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 0.98; margin: 8px 0 8px; clear: both; }
+.drawer .meta { color: var(--ink-2); font-size: 15px; margin: 0 0 20px; }
+.drawer h4 { font-size: 14px; font-stretch: 112%; font-weight: 700; margin: 22px 0 6px; color: var(--ink-2); }
+.drawer p, .drawer li { font-size: 16.5px; max-width: var(--measure); }
+.drawer ul { padding-left: 20px; margin: 0; }
+.drawer li { margin-bottom: 6px; }
+.drawer .result { background: var(--go-soft); border-radius: 6px; padding: 12px 14px; font-weight: 600; }
+.drawer .skills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* timeline */
+.tl { position: relative; }
+.track { display: grid; grid-template-columns: repeat(15, 1fr); border-top: 2px solid var(--ink); }
+.track button { all: unset; box-sizing: border-box; cursor: pointer; padding: 12px 4px 10px; text-align: center; font-size: 13px; color: var(--ink-2); border-right: 1px solid var(--line); position: relative; }
+.track button:last-child { border-right: 0; }
+.track button .dot { display: block; margin: 0 auto 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.track button.has .dot { background: var(--ink); }
+.track button[aria-selected="true"] { color: var(--ink); font-weight: 700; }
+.track button[aria-selected="true"] .dot { background: var(--go); box-shadow: 0 0 0 4px var(--go-soft); }
+.track button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.tl-panel { margin-top: 18px; min-height: 140px; }
+.tl-panel h3 { font-weight: 800; font-stretch: 70%; font-size: 34px; margin: 0 0 8px; }
+.tl-panel ul { margin: 0; padding-left: 20px; max-width: var(--measure); }
+.tl-panel li { margin-bottom: 5px; }
+@media (max-width: 760px) { .track { grid-template-columns: repeat(5, 1fr); } .track button { border-bottom: 1px solid var(--line); } }
+
+/* principles */
+.princ { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.princ h3 { font-weight: 800; font-stretch: 75%; font-size: 28px; line-height: 1.02; margin: 0 0 10px; }
+.princ p { margin: 0; color: var(--ink-2); }
+@media (max-width: 900px) { .princ { grid-template-columns: 1fr; } }
+
+/* skills + writing + edu */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+dl.skills { margin: 0; display: grid; grid-template-columns: 11rem 1fr; gap: 10px 18px; }
+dl.skills dt { font-weight: 700; }
+dl.skills dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 560px) { dl.skills { grid-template-columns: 1fr; } dl.skills dd { margin-bottom: 8px; } }
+.posts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.posts li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: baseline; }
+.posts .pt { font-weight: 600; }
+.posts .ps { font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
+.edu p { margin: 0 0 4px; }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-top: 28px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: baseline; color: var(--ink-2); font-size: 15px; }
+footer .name { font-weight: 800; font-stretch: 62%; font-size: 28px; color: var(--ink); margin-right: auto; }
+
+
+/* ================= story version ================= */
+:root { --dot: #A6B3AC; }
+[data-theme="dark"] { --dot: #43534B; }
+.mark { margin-right: 0; flex: none; white-space: nowrap; }
+.chap { margin-right: auto; flex: 1 1 auto; min-width: 0; font-size: 14px; font-stretch: 112%; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46ch; opacity: 0; transition: opacity .3s; }
+.chap.show { opacity: 1; }
+.progress { position: fixed; left: 0; right: 0; top: 57px; height: 3px; background: var(--go); transform: scaleX(0); transform-origin: 0 50%; z-index: 21; opacity: 0; transition: opacity .3s; }
+.progress.show { opacity: 1; }
+@media (max-width: 760px) { .chap { max-width: none; font-size: 13px; } .nav .wrap { gap: 14px; } }
+
+/* hero */
+.hero .wrap { display: grid; grid-template-columns: 6fr 5fr; gap: 56px; align-items: center; min-height: calc(100vh - 58px); min-height: calc(100svh - 58px); padding-top: 48px; padding-bottom: 48px; }
+.hero .lede { max-width: 36ch; }
+.hero-art { justify-self: end; width: 100%; max-width: 480px; }
+.hero-art .hgl { width: 100%; aspect-ratio: 1 / 1; display: none; touch-action: pan-y; }
+.hero-art .hgl canvas { display: block; width: 100%; height: 100%; }
+.hero-art.is3d .hgl { display: block; }
+.hero-art.is3d svg { display: none; }
+.hero-art svg { width: 100%; height: auto; display: block; }
+.hero-art circle { fill: var(--dot); transform-box: fill-box; transform-origin: center; animation: pop .55s cubic-bezier(.2,.7,.2,1) both; }
+.hero-art p { margin: 12px 0 0; color: var(--ink-2); font-size: 14.5px; }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; min-height: auto; padding-top: 40px; gap: 8px; }
+  .hero-art { justify-self: stretch; max-width: none; order: -1; margin: -8px 0 0; }
+  .hero-art .hgl { aspect-ratio: 16 / 10; }
+  .hero-art:not(.is3d) { display: none; }
+  .hero-art p { display: none; }
+}
+
+/* story */
+.story { border-top: 1px solid var(--line); }
+.story > .wrap { display: grid; grid-template-columns: 5fr 7fr; grid-template-areas: "steps stage"; gap: 56px; }
+.stage-col { grid-area: stage; }
+.steps { grid-area: steps; padding: 0 0 30vh; }
+.stage { position: sticky; top: 58px; height: calc(100vh - 58px); height: calc(100svh - 58px); display: flex; flex-direction: column; padding: 26px 0 18px; }
+.sread { min-height: 150px; position: relative; z-index: 2; }
+.rk { margin: 0 0 6px; font-size: 14px; font-stretch: 112%; color: var(--ink-2); }
+.rbig { margin: 0; font-weight: 800; font-stretch: 62%; font-size: clamp(60px, 7vw, 96px); line-height: .88; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; transition: color .4s; }
+.rlab { margin: 8px 0 0; font-size: 16.5px; }
+.rsub { margin: 2px 0 0; font-size: 15px; color: var(--ink-2); min-height: 1.45em; }
+.viz { position: relative; flex: 1 1 auto; min-height: 0; }
+.viz > svg, #gl, #labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+#field { display: block; overflow: visible; }
+#gl canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+#gl canvas:active { cursor: grabbing; }
+.is3d #field { display: none; }
+#labels { pointer-events: none; overflow: hidden; }
+.lab3 { position: absolute; left: 0; top: 0; font-size: 13.5px; line-height: 1.2; color: var(--ink-2); white-space: nowrap; opacity: 0; transition: opacity .45s; }
+.lab3.on { opacity: 1; }
+.lab3.em { color: var(--ink); font-weight: 700; }
+.lab3.zl { font-size: 12.5px; }
+.capline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.rcap { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+.drag { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); white-space: nowrap; display: none; }
+.is3d .drag { display: block; }
+.ready .d { transition: transform .9s cubic-bezier(.2,.7,.2,1), fill .5s ease, opacity .5s ease; }
+.d { transform-box: view-box; transform-origin: 0 0; }
+.scrub .d { transition-duration: .3s, .3s, .3s; transition-delay: 0s !important; }
+.ov { opacity: 0; transition: opacity .5s; pointer-events: none; }
+.ov.on { opacity: 1; }
+.ov text { font-family: var(--font); fill: var(--ink-2); font-size: 15px; }
+.ov text.em { fill: var(--ink); font-weight: 700; }
+.ov .zl { font-size: 13px; }
+
+.step { min-height: 82vh; padding-top: 20vh; }
+.step:first-child { padding-top: 16vh; }
+.step.long { min-height: 175vh; }
+.step.long .card { position: sticky; top: 26vh; }
+.card { max-width: 42ch; opacity: .25; transition: opacity .45s; }
+.step.on .card { opacity: 1; }
+.chapn { margin: 0 0 8px; font-size: 14px; font-weight: 600; font-stretch: 112%; color: var(--go); }
+.card h3 { margin: 0 0 6px; font-weight: 800; font-stretch: 66%; font-size: clamp(38px, 4.2vw, 56px); line-height: .94; letter-spacing: -0.01em; }
+.when { margin: 0 0 12px; font-size: 14.5px; font-stretch: 112%; color: var(--ink-2); }
+.card p.t { margin: 0 0 12px; font-size: 18.5px; line-height: 1.55; }
+.card .hint { margin: 14px 0 0; font-size: 15px; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+.card .hint::before { content: ""; width: 1px; height: 22px; background: currentColor; }
+.card .ctas { margin-top: 20px; }
+
+@media (max-width: 900px) {
+  .story > .wrap { display: block; padding: 0; }
+  .stage-col { position: sticky; top: 58px; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .stage { position: static; height: 52vh; height: 52svh; padding: 10px 20px 8px; }
+  .sread { min-height: 96px; }
+  .rk { font-size: 12.5px; margin-bottom: 3px; }
+  .rbig { font-size: 46px; }
+  .rlab { font-size: 14px; margin-top: 4px; }
+  .rsub { font-size: 13px; }
+  .rcap, .drag { font-size: 12px; margin-top: 2px; }
+  .lab3 { font-size: 11.5px; }
+  .lab3.zl { display: none; }
+  .lab3.zl.keep { display: block; }
+  .ov text { font-size: 26px; }
+  .ov .zl { display: none; }
+  .ov .zl.keep { display: inline; font-size: 24px; }
+  .steps { position: relative; z-index: 1; padding: 0 20px 40vh; }
+  .step, .step:first-child { min-height: 64vh; padding-top: 4vh; }
+  .step.long { min-height: 150vh; }
+  .step.long .card { top: calc(58px + 52svh + 14px); }
+  .card { background: var(--paper); opacity: .14; }
+  .card h3 { font-size: 38px; }
+  .card p.t { font-size: 16.5px; }
+}
+
+/* about */
+.about { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+.bio p { font-size: 18.5px; line-height: 1.6; margin: 0 0 16px; max-width: 40ch; }
+.bio .aside { font-size: 15.5px; color: var(--ink-2); }
+.xp { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.xp li { display: grid; grid-template-columns: 9.5em 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.xp .yr { font-size: 14.5px; font-stretch: 112%; color: var(--ink-2); padding-top: 6px; }
+.xp h3 { margin: 0; font-weight: 800; font-stretch: 70%; font-size: 30px; line-height: 1; }
+.xp .rl { margin: 4px 0 10px; font-weight: 600; }
+.xp p { margin: 0; max-width: 58ch; }
+@media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 28px; } .xp li { grid-template-columns: 1fr; gap: 4px; } .xp .yr { padding-top: 0; } }
+
+/* process + faq */
+.steps-h { margin: 56px 0 18px; font-weight: 800; font-stretch: 70%; font-size: 34px; line-height: 1; }
+.process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: st; }
+.process li { counter-increment: st; border-top: 1px solid var(--ink); padding-top: 14px; }
+.process li::before { content: counter(st); display: block; font-weight: 800; font-stretch: 62%; font-size: 44px; line-height: 1; color: var(--go); margin-bottom: 8px; }
+.process h4 { margin: 0 0 6px; font-size: 18px; }
+.process p { margin: 0; color: var(--ink-2); }
+.faq { max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 2px solid var(--ink); }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 40px 18px 0; position: relative; font-weight: 700; font-size: 18px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 26px; font-weight: 400; color: var(--go); transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.faq details p { margin: 0 0 18px; max-width: 64ch; color: var(--ink-2); }
+@media (max-width: 900px) { .process { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .process { grid-template-columns: 1fr; } }
+
+/* contact */
+.contact-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: start; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.form .full { grid-column: 1 / -1; }
+.form label { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+.form input, .form select, .form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.form textarea { min-height: 140px; resize: vertical; }
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: transparent; }
+.form .note { font-size: 14px; color: var(--ink-2); margin: 0; align-self: center; }
+.form .err { color: var(--stop); font-size: 14px; margin: 0; min-height: 1.3em; }
+.direct { border-top: 2px solid var(--ink); padding-top: 16px; }
+.direct dt { font-size: 14px; color: var(--ink-2); margin-top: 14px; }
+.direct dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.direct a { color: var(--ink); }
+.copy { font: inherit; font-size: 14px; font-weight: 600; color: var(--go); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.copy:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 32px; } .form { grid-template-columns: 1fr; } }
+
+/* try it */
+.try { display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: start; }
+.try .readout { margin-top: 0; }
+.try .controls { grid-template-columns: 1fr; }
+@media (max-width: 900px) { .try { grid-template-columns: 1fr; gap: 20px; } }
+
+/* role fit */
+.lens { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
+.lens button { font: inherit; font-size: 16px; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.lens button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.lens button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ov3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.ov3 > div { border-top: 2px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; }
+.ov3 h3 { font-weight: 800; font-stretch: 70%; font-size: 32px; line-height: 1; margin: 0 0 10px; }
+.ov3 p { margin: 0 0 12px; color: var(--ink-2); }
+.ov3 .p1 { color: var(--ink); font-weight: 600; }
+.ov3 .btn { margin-top: auto; align-self: flex-start; }
+.fitd { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+.pitch { font-weight: 700; font-stretch: 88%; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.2; margin: 0 0 24px; max-width: 28ch; }
+.aim h4, .comp-h { font-size: 14.5px; color: var(--ink-2); margin: 0 0 8px; font-weight: 600; font-stretch: 112%; }
+.aim ul { margin: 0 0 24px; padding-left: 18px; }
+.aim li { margin-bottom: 4px; }
+.copyrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.copyrow small { color: var(--ink-2); font-size: 14px; }
+.comp { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.comp li { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 11.5em 1fr; gap: 22px; }
+.comp h4 { margin: 0; font-size: 17px; line-height: 1.3; }
+.comp p { margin: 0 0 8px; }
+.proofs { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.proofs a, .proofs button { all: unset; cursor: pointer; color: var(--go); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+.proofs a:focus-visible, .proofs button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.learning { color: var(--ink-2); font-size: 15px; margin: 18px 0 0; }
+@media (max-width: 900px) { .ov3, .fitd { grid-template-columns: 1fr; gap: 26px; } .comp li { grid-template-columns: 1fr; gap: 6px; } }
+
+/* skills with proof */
+.sk-legend { font-size: 14.5px; color: var(--ink-2); margin: 0 0 14px; max-width: 70ch; }
+.sk { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.sk li { display: grid; grid-template-columns: 17em 1fr 8em; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: opacity .3s; }
+.sk li.dim { opacity: .36; }
+.sk .sn { font-weight: 700; }
+.sk .sh { color: var(--ink-2); }
+.lv { justify-self: end; font-size: 13.5px; font-weight: 700; padding: 3px 11px; border-radius: 999px; border: 1.5px solid currentColor; white-space: nowrap; }
+.lv.daily { color: var(--go); } .lv.proj { color: var(--info); } .lv.learn { color: var(--warn); }
+.creds { margin: 22px 0 0; display: grid; grid-template-columns: 17em 1fr; gap: 8px 20px; }
+.creds dt { font-weight: 700; } .creds dd { margin: 0; color: var(--ink-2); }
+.writing-block { margin-top: 64px; max-width: 760px; }
+@media (max-width: 760px) { .sk li { grid-template-columns: 1fr auto; gap: 6px 12px; } .sk .sh { grid-column: 1 / -1; grid-row: 2; } .creds { grid-template-columns: 1fr; gap: 2px; } .creds dd { margin-bottom: 10px; } }
+
+/* photos */
+.avatar { width: 108px; height: 108px; border-radius: 50%; margin: 0 0 20px; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5.5px var(--line); }
+.ph { position: relative; overflow: hidden; background: var(--paper-2); }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.ph img:not([src]) { display: none; }
+.portrait { margin: 0 0 26px; max-width: 340px; }
+.portrait .ph { aspect-ratio: 4 / 5; border-radius: 14px; }
+.gallery { margin-top: 60px; }
+.gallery ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.gallery figure { margin: 0; }
+.gallery .ph { aspect-ratio: 4 / 3; border-radius: 12px; }
+.gallery figcaption { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
+.gallery figcaption:empty { display: none; }
+.etool[hidden], .empty-ph[hidden] { display: none; }
+.empty-ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 12px; color: var(--ink-2); font-weight: 600; font-size: 15px; }
+.ectl { display: none; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.ectl button, .ectl .file { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ectl .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ectl .file:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ectl label.zoom { font-size: 13.5px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+.ectl input[type=range] { width: 110px; }
+.ectl input[type=text] { flex: 1 1 100%; font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper-2); color: var(--ink); box-sizing: border-box; }
+.editing:not(.previewing) .ectl { display: flex; }
+.editing:not(.previewing) .ph { outline: 2px dashed var(--go); outline-offset: 3px; }
+.editing:not(.previewing) .ph img[src] { cursor: grab; touch-action: none; }
+.etool { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70; background: var(--ink); color: var(--paper); border-radius: 16px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; width: max-content; max-width: calc(100vw - 24px); box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+.etool p { margin: 0; font-size: 14px; max-width: 36ch; }
+.etool button { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--paper); background: transparent; color: var(--paper); cursor: pointer; }
+.etool button.pri { background: var(--paper); color: var(--ink); }
+.etool button:focus-visible { outline: 2px solid var(--go); outline-offset: 2px; }
+@media (max-width: 760px) { .gallery ul { grid-template-columns: 1fr 1fr; gap: 14px; } .avatar { width: 84px; height: 84px; } }
+
+/* career */
+#career .xp { max-width: 980px; }
+.cases { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; }
+.cases a, .cases button, .inl { all: unset; cursor: pointer; color: var(--go); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; font-weight: 600; }
+.cases a:focus-visible, .cases button:focus-visible, .inl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.about2 { grid-template-columns: 340px 1fr; }
+.about2:has(> #aboutPortrait[hidden]) { grid-template-columns: 1fr; }
+.about2 .portrait { margin: 0; }
+.svc-more { display: none; font-size: 17px; margin: 0 0 8px; }
+#services.collapsed .svc-more { display: block; }
+#services.collapsed .offers, #services.collapsed .modes, #services.collapsed .steps-h, #services.collapsed .process, #services.collapsed .faq, #services.collapsed .svc-cta { display: none; }
+.org-tag { margin-left: 6px; }
+@media (max-width: 900px) { .about2 { grid-template-columns: 1fr; } }
+
+/* floating contact */
+.fab { position: fixed; right: 20px; bottom: 20px; z-index: 40; background: var(--go); color: var(--paper); padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15.5px; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.2); opacity: 0; transform: translateY(14px); transition: opacity .25s, transform .25s; pointer-events: none; }
+.fab.show { opacity: 1; transform: none; pointer-events: auto; }
+.fab[hidden] { display: none; }
+.fab:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.hirebtn { margin-top: 14px; }
+@media (max-width: 760px) { .fab { right: 14px; bottom: 14px; padding: 10px 16px; font-size: 14.5px; } }
+
+/* footer */
+.foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: baseline; }
+.foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.foot nav a { color: var(--ink-2); }
+.foot small { color: var(--ink-2); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="mark" href="#top">Abhishek Katre</a>
+    <span class="chap" id="chap" aria-hidden="true"></span>
+    <a class="l" href="#career">Career</a>
+    <a class="l" href="#fit">Role fit</a>
+    <a class="l" href="#story">Story</a>
+    <a class="l" href="#about">About</a>
+    <a class="l" href="#work">Work</a>
+    <a class="l" href="#contact" id="navContact" hidden>Contact</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">Dark</button>
+  </div>
+</nav>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="avatar ph" id="heroAvatar" hidden><img alt="Abhishek Katre"></div>
+      <h1>Abhishek<br>Katre</h1>
+      <p class="role">Senior Manager, Supply and Operations at Urban Company<br>B.Tech, IIT Madras</p>
+      <p class="lede">I fix how things run on the ground, across supply, product and strategy. Today that means a seven-city marketplace business at Urban Company. Before that: policy field research, an edtech launch and alumni fund analysis.</p>
+      <p class="avail" id="avail">Open to full-time remote roles in product, consulting and supply operations</p>
+      <div class="ctas">
+        <a class="btn solid" id="fitBtn" href="#fit" hidden>See my fit</a>
+        <a class="btn solid" id="storyBtn" href="#story">Start the story</a>
+        <a class="btn ghost" id="resumeBtn" href="#" hidden download>Download resume</a>
+        <a class="btn ghost" id="contactBtn" href="#contact" hidden>Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true">
+      <div class="hgl" id="heroGL"></div>
+      <svg viewBox="0 0 460 460"><g id="heroDots"></g></svg>
+      <p>Each sphere is a booking. Scroll to see what happened to them.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="s" id="career" aria-labelledby="crH">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="crH">Career at a glance</h2>
+      <p>Four roles and a campus leadership job, newest first. Each one opens into a full case: the problem, what I did and what came of it. <a href="#" id="caseReq" hidden>Request the full case-study deck</a></p>
+    </div>
+      <ol class="xp" aria-label="Experience and education" id="careerList">
+      <li>
+        <span class="yr">Oct 2025 to now</span>
+        <div>
+          <h3>Urban Company</h3>
+          <p class="rl">Senior Manager, Supply and Operations, Pest Control</p>
+          <p>Cut request loss from 33% to 15% across seven cities, with a team of 18 (4 category managers and 14 business development associates) and 900+ partners. My scope grew from supply to supply, operations, quality and customer experience.</p>
+          <div class="cases"><button type="button" data-work="Request loss turnaround across seven cities">Read the case</button><a href="#story">See the story</a></div>
+        </div>
+      </li>
+      <li>
+        <span class="yr">Jul 2024 to Sep 2025</span>
+        <div>
+          <h3>Nation With Namo</h3>
+          <p class="rl">Associate Consultant</p>
+          <p>Data-led governance and campaign strategy across Delhi and West Bengal. Ran 100+ field studies in seven assembly constituencies, built a Power BI governance dashboard on 9 KPIs, turned 30,000+ survey responses into voter segments, and recommended message pivots that helped recover two swing constituencies.</p>
+          <div class="cases"><button type="button" data-work="Governance dashboard for scheme targeting">Dashboard case</button><button type="button" data-work="Voter segments and candidate scoring">Segmentation case</button><button type="button" data-work="Real-time sentiment and message pivots">Pivots case</button></div>
+        </div>
+      </li>
+      <li>
+        <span class="yr">May to Jul 2023</span>
+        <div>
+          <h3>IIT Madras, Alumni and Corporate Relations</h3>
+          <p class="rl">Analyst intern</p>
+          <p>Analysed ₹400 crore across 100+ funds using ESG metrics, found 24 funds eroded by inflation and built a donor reactivation plan, and helped launch the IITM Founder Circle for 37,000+ alumni.</p>
+          <div class="cases"><button type="button" data-work="Alumni fund analysis">Read the case</button></div>
+        </div>
+      </li>
+      <li>
+        <span class="yr">Jan to Mar 2023</span>
+        <div>
+          <h3>Zenith</h3>
+          <p class="rl">Founder's office intern</p>
+          <p>Found the gap between learners and instructors on a VR edtech product with 10,000+ students, wrote the requirements for in-app video calls and tested them across VR, mobile and web. Engagement rose 20% and CSAT 15%. Also supported go-to-market with competitor and pricing analysis; revenue grew 25% during the internship.</p>
+          <div class="cases"><button type="button" data-work="In-app video calls for learners">Read the case</button></div>
+        </div>
+      </li>
+      <li>
+        <span class="yr">Nov 2020 to Jul 2024</span>
+        <div>
+          <h3>IIT Madras</h3>
+          <p class="rl">B.Tech, Metallurgical and Materials Engineering, minor in Professional Development</p>
+          <p>Institute Sports Secretary, elected by 11,000+ students: ran a ₹7.5 crore portfolio with a 150+ person team across 7 verticals and 22 sports. Founded the calisthenics community (50 to 550+ members) and a pan-IIT cycling club whose Strava event drew 1,700+ riders from 15 IITs. Built an MVP cold-therapy bath with ARCI that held 95% thermal stability.</p>
+          <div class="cases"><button type="button" data-work="Running sports at IIT Madras">Sports leadership case</button><button type="button" data-work="Cold-therapy bath MVP">Product prototype case</button></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="s" id="fit" aria-labelledby="fitH">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="fitH">Fit for your role</h2>
+      <p>Pick the role you're hiring for. The proof below changes to match, and the page link updates so you can share this exact view.</p>
+    </div>
+    <div class="lens" role="tablist" aria-label="Role you're hiring for" id="lensTabs">
+      <button role="tab" type="button" data-lens="product" aria-selected="false" aria-controls="fitPanel">Product management</button>
+      <button role="tab" type="button" data-lens="consulting" aria-selected="false" aria-controls="fitPanel">Consulting</button>
+      <button role="tab" type="button" data-lens="ops" aria-selected="false" aria-controls="fitPanel">Supply and operations</button>
+    </div>
+    <div id="fitPanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-label="The story of one year in supply and operations">
+  <div class="wrap">
+    <div class="stage-col" aria-hidden="true">
+      <div class="stage" id="stage">
+        <div class="sread">
+          <p class="rk" id="rk"></p>
+          <p class="rbig" id="rbig"></p>
+          <p class="rlab" id="rlab"></p>
+          <p class="rsub" id="rsub"></p>
+        </div>
+        <div class="viz" id="viz">
+          <svg id="field" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
+            <g id="under"></g>
+            <g id="dots"></g>
+            <g id="over"></g>
+          </svg>
+          <div id="gl"></div>
+          <div id="labels"></div>
+        </div>
+        <div class="capline"><p class="rcap" id="rcap"></p><p class="drag">Drag to turn the view</p></div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <article class="step" id="ch1" data-s="intro" data-chap="Chapter 1 of 7: Customers turned away">
+        <div class="card">
+          <p class="chapn">Chapter 1</p>
+          <h3>Customers turned away</h3>
+          <p class="when">October 2025</p>
+          <p class="t">I joined Urban Company's pest control team to run supply and operations across seven cities. The job in one line: when a customer books, a trained partner has to be free to go.</p>
+        </div>
+      </article>
+      <article class="step" data-s="lost33" data-chap="Chapter 1 of 7: Customers turned away">
+        <div class="card">
+          <p class="when">January 2026</p>
+          <p class="t">33 in every 100 requests were lost. The customer wanted a slot, and no partner could take it.</p>
+        </div>
+      </article>
+      <article class="step" data-s="blr82" data-chap="Chapter 1 of 7: Customers turned away">
+        <div class="card">
+          <p class="when">Bangalore</p>
+          <p class="t">Bangalore was the worst. In its peak week it lost 82 in every 100. I went there to stabilise supply with the city team.</p>
+        </div>
+      </article>
+
+      <article class="step long" id="ch2" data-s="onboard" data-chap="Chapter 2 of 7: Plan supply before demand arrives">
+        <div class="card">
+          <p class="chapn">Chapter 2</p>
+          <h3>Plan supply before demand arrives</h3>
+          <p class="when">January to June 2026</p>
+          <p class="t">A new partner takes about two weeks to onboard, so supply has to be planned ahead. I built monthly demand forecasts for every city, 98% accurate, and turned them into onboarding plans the city teams ran each week. Over nine months, 786 partners joined.</p>
+          <p class="hint">Keep scrolling to run the six months forward</p>
+        </div>
+      </article>
+      <article class="step" data-s="june15" data-chap="Chapter 2 of 7: Plan supply before demand arrives">
+        <div class="card">
+          <p class="when">June 2026</p>
+          <p class="t">Request loss fell from 33% to 15%, and Bangalore came down from 82% to under 15%. Cancellations caused by missing partners stayed at 2.6%, inside the 3% limit.</p>
+        </div>
+      </article>
+
+      <article class="step" id="ch3" data-s="hubs" data-chap="Chapter 3 of 7: Hiring isn't always the answer">
+        <div class="card">
+          <p class="chapn">Chapter 3</p>
+          <h3>Hiring isn't always the answer</h3>
+          <p class="when">August 2026</p>
+          <p class="t">Then a pattern hiring can't fix. In the same neighbourhoods, partners sat idle while customers were turned away. So I stopped looking at cities and looked at every hub.</p>
+        </div>
+      </article>
+      <article class="step" data-s="zones" data-chap="Chapter 3 of 7: Hiring isn't always the answer">
+        <div class="card">
+          <p class="t">A perfect hub loses 8% of requests or fewer, with 11 to 17 jobs per partner a week. Every other zone needs a different fix: get idle partners active, hire, or move partners between hubs.</p>
+          <p class="t">Only 10% of hubs met the bar.</p>
+        </div>
+      </article>
+      <article class="step" data-s="perfect22" data-chap="Chapter 3 of 7: Hiring isn't always the answer">
+        <div class="card">
+          <p class="t">We retagged hubs, moved partners from crowded hubs to short ones, fixed calendar marking, and hired only where a hub was truly short.</p>
+          <p class="t">Four weeks later, 22% of hubs met the bar. The tracker went from one city to all of them.</p>
+        </div>
+      </article>
+
+      <article class="step" id="ch4" data-s="reasons28" data-chap="Chapter 4 of 7: Check the plumbing first">
+        <div class="card">
+          <p class="chapn">Chapter 4</p>
+          <h3>Check the plumbing first</h3>
+          <p class="when">Delhi, October 2026</p>
+          <p class="t">After the festive rush and a big partner migration, Delhi kept losing requests. Everyone read it as a partner shortage. I split every lost request by its reason.</p>
+        </div>
+      </article>
+      <article class="step" data-s="reasons40" data-chap="Chapter 4 of 7: Check the plumbing first">
+        <div class="card">
+          <p class="t">40% of lost requests now came from partners who were free but filtered out by hub and eligibility settings, up from 28%. The partners existed. The system wasn't sending them the jobs.</p>
+        </div>
+      </article>
+      <article class="step" data-s="delhi" data-chap="Chapter 4 of 7: Check the plumbing first">
+        <div class="card">
+          <p class="t">Fixing the configuration in the affected hubs cut Delhi's weekly request loss from 19.9% to 13.4% in two weeks, with no new hiring.</p>
+          <p class="t">I then built a weekly review that flags any hub above target four weeks in a row.</p>
+        </div>
+      </article>
+
+      <article class="step long" id="ch5" data-s="noshow" data-chap="Chapter 5 of 7: Partners are people">
+        <div class="card">
+          <p class="chapn">Chapter 5</p>
+          <h3>Partners are people</h3>
+          <p class="when">August 2026</p>
+          <p class="t">Pending no-show reviews were putting partners on temporary blocks before anyone checked whether they were at fault. With the city team I wrote a procedure to clear the queue, flag not-at-fault cases first, and close clear-cut cases automatically.</p>
+          <p class="hint">Scroll to clear the queue</p>
+        </div>
+      </article>
+      <article class="step long" data-s="migrate" data-chap="Chapter 5 of 7: Partners are people">
+        <div class="card">
+          <p class="when">September to October 2026</p>
+          <p class="t">Every Delhi partner had to move to a new operating model by a fixed date. Before the switch, focus groups brought out worries about kits, loans and earnings. Then we moved hubs in waves and fixed skill tags as each wave went live.</p>
+          <p class="hint">Scroll to move the next wave</p>
+        </div>
+      </article>
+
+      <article class="step" id="ch6" data-s="hyp14" data-chap="Chapter 6 of 7: Test the story everyone believes">
+        <div class="card">
+          <p class="chapn">Chapter 6</p>
+          <h3>Test the story everyone believes</h3>
+          <p class="when">October 2026</p>
+          <p class="t">One depot drove about half of a city's unhappy customers. The explanation in every review was old buildings and heavy infestation. I tested 14 hypotheses against about 650 survey responses. Old buildings didn't hold up.</p>
+        </div>
+      </article>
+      <article class="step" data-s="bars" data-chap="Chapter 6 of 7: Test the story everyone believes">
+        <div class="card">
+          <p class="t">The biggest driver was a missed follow-up visit: customers who missed it became detractors 2.6 times as often. The fix belonged to depot operations, not to the housing.</p>
+        </div>
+      </article>
+
+      <article class="step long" id="ch7" data-s="slots" data-chap="Chapter 7 of 7: Launching something new">
+        <div class="card">
+          <p class="chapn">Chapter 7</p>
+          <h3>Launching something new</h3>
+          <p class="when">October to November 2026</p>
+          <p class="t">Termite control was a new, higher-ticket service. I shortlisted partners with a scorecard, worked out kit pricing and EMIs with finance, and fixed 12 errors in the training material before the three-day training.</p>
+          <p class="t">Then the job timings. Only half the jobs fit the default 90-minute slot. 150 minutes covers most, so I raised the change.</p>
+          <p class="hint">Scroll to try the longer slot</p>
+        </div>
+      </article>
+      <article class="step" data-s="live30" data-chap="Chapter 7 of 7: Launching something new">
+        <div class="card">
+          <p class="when">November 2026</p>
+          <p class="t">30 partners went live in Delhi, placed in hubs where demand was going unmet.</p>
+        </div>
+      </article>
+
+      <article class="step" data-s="close" data-chap="What the year taught me">
+        <div class="card">
+          <h3>What the year taught me</h3>
+          <p class="t">Sort the problem before you pick a fix. Check the settings before you hire. Test the explanation everyone repeats.</p>
+          <p class="t">The goal stays the same: a partner for every booking.</p>
+          <div class="ctas"><a class="btn solid" href="#services">How I can help</a><a class="btn ghost" href="#try">Try the hub model</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="about" aria-labelledby="abH">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="abH">About</h2>
+      <p>Engineer by training, operator by trade. I work where people, data and day-to-day operations meet.</p>
+    </div>
+    <div class="about about2">
+        <figure class="portrait" id="aboutPortrait" hidden>
+          <div class="ph" data-slot="portrait"><img alt="Abhishek Katre"><span class="empty-ph" hidden>Add a photo of yourself</span></div>
+          <div class="ectl">
+            <label class="file">Choose photo<input type="file" accept="image/*" data-act="pick" data-slot="portrait"></label>
+            <button type="button" data-act="remove" data-slot="portrait">Remove</button>
+            <label class="zoom">Zoom <input type="range" min="1" max="2.5" step="0.05" data-act="zoom" data-slot="portrait"></label>
+          </div>
+        </figure>
+      <div class="bio">
+        <p>I studied metallurgical and materials engineering at IIT Madras and found I cared more about systems made of people than systems made of materials.</p>
+        <p>Before Urban Company, I did field research on why public schemes weren't reaching the people they were meant for, built dashboards and voter segments for campaign strategy, shipped a product feature at an edtech startup, and analysed alumni funds at IIT Madras. Since October 2025 I've run supply and operations for pest control across seven cities, with a team of 18 and more than 900 independent service partners.</p>
+        <p>The thread through both: skilled workers do better when the system around them is fair and well run. That's what I build.</p>
+        <p class="aside">Outside work: seven years of calisthenics, six high-altitude treks including a 15,000 ft summit, Mr IITM 2024, time living in Kashmir mentoring 35 children with Teach For Peace, and a 50-day solo trip across India.</p>
+      </div>
+
+    </div>
+    <div class="gallery" id="gallery" hidden>
+      <h3 class="steps-h">In pictures</h3>
+      <ul id="galleryList"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="services" aria-labelledby="svH">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="svH">How I can help</h2>
+      <p>For on-demand service businesses that run on a partner or field workforce: home services, delivery, home healthcare and staffing platforms. Each offer links to the work where I have done it.</p>
+    </div>
+    <p class="svc-more">I'm looking for a full-time remote role, and I'm also open to fractional and project work. <button type="button" class="inl" id="svcExpand">Show project services</button></p>
+    <ul class="offers" id="offers"></ul>
+    <div class="modes">
+      <div><h3>Full-time remote</h3><p>A strategy and operations role on your team, working remotely from India.</p></div>
+      <div><h3>Fractional</h3><p>One or two days a week with your operations team, on a monthly retainer.</p></div>
+      <div><h3>Project</h3><p>A fixed scope and a fixed fee, with a clear deliverable at the end.</p></div>
+    </div>
+    <h3 class="steps-h">How a project runs</h3>
+    <ol class="process">
+      <li><h4>First call</h4><p>Thirty minutes on the problem, the data you have and what success looks like.</p></li>
+      <li><h4>Diagnose</h4><p>I pull the numbers, talk to your ops team and partners, and find where the loss really comes from.</p></li>
+      <li><h4>Plan</h4><p>A ranked list of fixes, each with an owner, the effort it takes and the impact to expect.</p></li>
+      <li><h4>Run it with your team</h4><p>Weekly reviews until the numbers move, then a handover your team can keep running.</p></li>
+    </ol>
+    <h3 class="steps-h">Questions clients ask</h3>
+    <div class="faq">
+      <details><summary>Do you work with teams outside India?</summary><p>Yes. I work remotely from India (IST) and schedule calls around your team's working hours.</p></details>
+      <details><summary>What do you need from us to start?</summary><p>Read access to booking and partner data, or exports of it, and time with two or three people who run operations day to day.</p></details>
+      <details><summary>How do you charge?</summary><p>A fixed fee for projects and a monthly retainer for fractional work. Send a short note on the problem and I'll reply with a proposal.</p></details>
+      <details><summary>Will you sign an NDA?</summary><p>Yes, before we look at any of your data.</p></details>
+      <details><summary>Which businesses is this for?</summary><p>On-demand services that depend on independent partners or field staff: home services, delivery, home healthcare, staffing and similar marketplaces.</p></details>
+    </div>
+    <div class="svc-cta"><a class="btn solid" id="svcContact" href="#contact" hidden>Get in touch</a></div>
+  </div>
+</section>
+
+<section class="s" id="try" aria-labelledby="tryH">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="tryH">Diagnose a hub yourself</h2>
+      <p>The model from chapter 3. Drag the dot, use the sliders or pick an example to see which fix a hub needs.</p>
+    </div>
+    <div class="try">
+      <div class="plane">
+        <svg id="svg" viewBox="0 0 640 380" role="img" aria-label="Chart of request loss against jobs per partner per week, with the perfect-hub zone shaded">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--line)" stroke-width="0.6"/></pattern>
+          </defs>
+          <g transform="translate(48,14)">
+            <rect width="572" height="320" fill="url(#grid)"/>
+            <g id="zones"></g>
+            <g id="axes"></g>
+            <g id="hub" tabindex="-1">
+              <circle id="halo" r="22" fill="var(--go)" opacity="0.15"/>
+              <circle id="dot" r="10" fill="var(--go)" stroke="var(--paper)" stroke-width="3"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="readout" aria-live="polite">
+          <div class="verdict" id="verdict">Perfect hub</div>
+          <p id="means">Customers get a slot and partners earn enough to stay.</p>
+          <p class="do" id="action">Keep it here. Watch peak-hour calendars so it stays that way.</p>
+        </div>
+        <div class="controls">
+          <div><label for="util">Jobs per partner per week <output id="utilOut" for="util">14</output></label>
+          <input id="util" type="range" min="0" max="30" step="0.5" value="14"></div>
+          <div><label for="rl">Request loss <output id="rlOut" for="rl">5%</output></label>
+          <input id="rl" type="range" min="0" max="40" step="0.5" value="5"></div>
+        </div>
+        <div class="presets" role="group" aria-label="Example hubs">
+          <button class="chip" type="button" data-u="7" data-r="18">Idle partners, lost bookings</button>
+          <button class="chip" type="button" data-u="15" data-r="21">Short of hands</button>
+          <button class="chip" type="button" data-u="6" data-r="3">Too many partners</button>
+          <button class="chip" type="button" data-u="21" data-r="4">Partners stretched</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="work" aria-labelledby="workH">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="workH">All the work</h2>
+      <p>Every project from the story and a few more. Open one for the problem, what I did and what came of it.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+    <ul class="work" id="workList"></ul>
+  </div>
+</section>
+
+<section class="s" id="skills" aria-labelledby="skH">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="skH">Skills, with proof</h2>
+      <p>Each skill is tied to work you can open above. When a role is picked under Role fit, the skills that matter most for it move to the top.</p>
+    </div>
+    <p class="sk-legend">Daily means it's part of my job now. Projects means I've used it to deliver a result. Learning means I'm building it now.</p>
+    <ul class="sk" id="skillList"></ul>
+    <dl class="creds">
+      <dt>Certification</dt><dd>NextLeap Product Manager Fellowship: graduated in the top 10% of a 260+ cohort, with 8 projects</dd>
+      <dt>Languages</dt><dd>English, Hindi and Marathi; French at A1 and learning</dd>
+    </dl>
+    <div class="writing-block" id="writing">
+      <h3 class="steps-h" id="writingH">Writing</h3>
+      <ul class="posts" id="posts" aria-labelledby="writingH"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="contact" aria-labelledby="ctH" hidden>
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="ctH">Work with me</h2>
+      <p>Hiring for a full-time remote role, or need help on a project? Tell me about it here, or email me directly.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="form" id="form" novalidate hidden>
+        <div><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div><label for="fEmail">Your email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="fCo">Company</label><input id="fCo" name="company" autocomplete="organization"></div>
+        <div><label for="fRole">Role or project</label><input id="fRole" name="role" placeholder="For example: Strategy and Operations Manager"></div>
+        <div class="full"><label for="fType">What's this about?</label>
+          <select id="fType" name="type"><option>A full-time remote role</option><option>Fractional, part-time work</option><option>A fixed project</option><option>Something else</option></select></div>
+        <div class="full"><label for="fMsg">What you're trying to fix</label><textarea id="fMsg" name="message" required></textarea></div>
+        <p class="err full" id="fErr" role="alert"></p>
+        <div><button class="btn solid" type="submit">Send email</button></div>
+        <p class="note">Opens your email app with the message ready to send.</p>
+      </form>
+      <dl class="direct" id="direct"></dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><span class="name">Abhishek Katre</span><br><small>Supply and operations for service marketplaces, based in India. © 2026</small></div>
+    <nav aria-label="Footer"><a href="#story">Story</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><span id="footLinks"></span><a href="#top">Back to top</a></nav>
+  </div>
+</footer>
+
+<div class="etool" id="etool" hidden role="region" aria-label="Photo editing">
+  <p id="estatus">Editing photos. Changes stay in this browser until you download the page.</p>
+  <button type="button" id="ePreview">Preview</button>
+  <button type="button" class="pri" id="eDownload">Download page with photos</button>
+  <button type="button" id="eDiscard">Discard changes</button>
+  <button type="button" id="eClose">Close</button>
+</div>
+<a class="fab" id="fab" href="#contact" hidden>Get in touch</a>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="in">
+    <button class="btn ghost close" id="dClose" type="button">Close</button>
+    <h3 id="dTitle"></h3>
+    <p class="meta" id="dMeta"></p>
+    <h4>The problem</h4><p id="dProblem"></p>
+    <h4>What I did</h4><ul id="dDid"></ul>
+    <h4>What came of it</h4><p class="result" id="dResult"></p>
+    <h4>Skills used</h4><div class="skills" id="dSkills"></div>
+  </div>
+</aside>
+
+<script>
+const __PAGE = "<!doctype html>\n" + document.documentElement.outerHTML;
+/* ---------- Edit these to finish the page ---------- */
+const PROFILE = {
+  email: "katreabhishek317@gmail.com",
+  linkedin: "https://www.linkedin.com/in/abhishek-katre-0a16031b5/",
+  resumeUrl: "Abhishek_Katre_CV.pdf",   // upload the PDF next to index.html with this exact name
+  caseFilesUrl: "",   // optional: link to the case-study PDF in a Google Drive folder set to Restricted, so people must request access. Empty = a "Request case files" email link
+  bookingUrl: "",   // optional: a Calendly or Google Calendar booking link, e.g. "https://calendly.com/your-name/20min"
+};
+
+const THEMES = { supply: "Supply", ops: "Operations", quality: "Quality", launch: "Launches", strategy: "Strategy", people: "People" };
+const WORK = [
+  { theme: "supply", title: "Hub Perfectness", period: "Aug–Nov 2026, all cities",
+    result: "Hubs meeting the bar rose from 10% to 22% in four weeks",
+    problem: "Request loss and idle partners were showing up in the same neighbourhoods. The reflex was to onboard more partners, which takes two weeks and fixes only one of the causes.",
+    did: ["Defined a perfect hub as request loss of 8% or lower with 11 to 17 jobs per partner per week", "Classified every hub as bad activity, undersupplied or oversupplied before choosing a fix", "Found four recurring causes: wrong hub tags, imbalance between neighbouring hubs, poor activity and unreliable calendar marking", "Retagged and moved partners, onboarded only where hubs were truly short, and retrained or let go of inactive partners", "Rolled the tracker out from one city to all cities and presented it to the national team"],
+    skills: ["Framework design", "Diagnostics", "Change rollout"] },
+  { theme: "supply", title: "Request loss turnaround across seven cities", period: "Jan–Jun 2026",
+    result: "Request loss fell from 33% to 15%; Bangalore from an 82% weekly peak to under 15%",
+    problem: "Customers were being turned away in most cities, and Bangalore was losing more requests than it served at its peak.",
+    did: ["Ran city-by-city supply plans with the city managers and BDAs", "Worked with depot, training and quality teams to unlock more than 60 extra active partners in Bangalore", "Kept cancellations caused by supply (FBCE) at 2.6% against a 3% ceiling"],
+    skills: ["Supply planning", "Stakeholder management", "City operations"] },
+  { theme: "supply", title: "Demand-led onboarding", period: "Jan–Jun 2026",
+    result: "786 partners onboarded from forecasts with 98% accuracy",
+    problem: "Onboarding takes about two weeks, so supply has to be planned before the demand arrives.",
+    did: ["Built monthly demand forecasts for all seven cities", "Turned them into city onboarding plans and calendars", "Tracked approvals and churn against plan every week"],
+    skills: ["Forecasting", "Capacity planning"] },
+  { theme: "ops", title: "Finding lost requests in the settings", period: "Oct–Nov 2026, Delhi",
+    result: "Weekly request loss fell from 19.9% to 13.4% in two weeks",
+    problem: "Delhi kept losing requests after a busy festive season and a large partner migration. The obvious reading was a partner shortage.",
+    did: ["Split every lost request by reason", "Found that 40% of losses came from free partners being filtered out by eligibility and hub settings, up from 28%", "Fixed the configuration in the affected hubs and built a partner action list", "Built a self-refreshing review that flags hubs above target for four weeks in a row"],
+    skills: ["Root-cause analysis", "SQL", "Process fixes"] },
+  { theme: "ops", title: "Clearing the no-show backlog", period: "Aug 2026",
+    result: "2,846 pending cases cleared in a month",
+    problem: "Pending no-show reviews were putting partners on temporary blocks before anyone checked whether they were at fault.",
+    did: ["Wrote a standard procedure with the city team to clear the queue with spare bandwidth", "Flagged partner-not-at-fault cases before a block is applied", "Wrote rules to close clear-cut cases automatically"],
+    skills: ["SOP design", "Partner experience"] },
+  { theme: "launch", title: "Moving partners to a new operating model", period: "Sep–Oct 2026, Delhi",
+    result: "129 partners moved ahead of the deadline",
+    problem: "Every Delhi partner had to move to SOP 3.0 by a fixed date without losing their trust.",
+    did: ["Ran focus groups before the change to surface concerns about kits, loans and earnings", "Tracked batches daily across city, depot and training teams", "Switched hubs in waves and fixed skill tags as each wave went live"],
+    skills: ["Change management", "Program management", "Partner communication"] },
+  { theme: "launch", title: "Launching termite control", period: "Oct–Nov 2026, Delhi",
+    result: "30 partners live on a new, higher-ticket service line",
+    problem: "Launch a new service quickly using partners already on the platform.",
+    did: ["Shortlisted the strongest partners with a scorecard and pre-called them with the real kit cost", "Ran partner and aggregator focus groups; worked with finance on kit pricing and EMIs", "Fixed 12 inconsistencies in the training material before the three-day training", "Found that only half of jobs fit the default 90-minute slot (150 minutes covers most) and raised the change", "Placed new partners in hubs with unmet demand"],
+    skills: ["Launch planning", "Partner selection", "Cross-team delivery"] },
+  { theme: "quality", title: "Testing 14 hypotheses about unhappy customers", period: "Oct 2026",
+    result: "Missing follow-up visits were the top driver, at 2.6 times the detractor rate",
+    problem: "One depot drove about half of a city's detractors, and everyone blamed old housing and heavy infestation.",
+    did: ["Built an NPS root-cause console with maps and partner-by-hub views", "Tested 14 hypotheses on about 650 survey responses, within depot and all together", "Rejected the old-housing theory and pointed the remaining gap at depot operations", "Found and fixed data problems that would have produced wrong answers"],
+    skills: ["Statistics", "Data quality", "Customer experience"] },
+  { theme: "quality", title: "Designing for a service that works slowly", period: "Nov 2026",
+    result: "Proposed fixes for expectations, minimum job time and customer revisits",
+    problem: "Customers expect zero cockroaches; treatment works over two to three weeks.",
+    did: ["Set up calls with detractors and coded the root cause of each", "Found rushed whole-home jobs, no upgrade advice for heavy infestations and hard-to-reach revisits", "Proposed an expectation line in the job card, a minimum time on job, and an in-app revisit request"],
+    skills: ["Customer research", "Service design"] },
+  { theme: "people", title: "Partner focus groups and escalations", period: "Mar–Nov 2026",
+    result: "One escalation route for every city, and a payout issue resolved within the month",
+    problem: "Partner trust drops fast around money and rules, and it shows up as churn and cancellations.",
+    did: ["Ran focus groups on proof of work, payouts, migrations, a new service and penalty reversals", "Set up an escalation form and issue matrix with owners", "Built partner briefings in English and Hinglish for a change in penalty reversals"],
+    skills: ["Partner engagement", "Communication"] },
+  { theme: "strategy", title: "Market and gap analysis across seven metros", period: "Oct 2026",
+    result: "Found 5 of 8 competitor service lines missing from our city pages, with a 90-day plan",
+    problem: "Where is the category leaving demand on the table?",
+    did: ["Mapped competitors, catalogue, prices and warranties city by city", "Compared each city's pest profile with what we offered", "Wrote a 90-day plan: fix the promise, widen the menu, then lock in repeat customers"],
+    skills: ["Market research", "Strategy"] },
+  { theme: "strategy", title: "Surge pricing desk", period: "Oct 2026",
+    result: "A daily decision call on surge for the next four days, by hub and slot",
+    problem: "Peak slots were selling out while prices stayed flat.",
+    did: ["Designed surge triggers on absolute request loss rather than percentages", "Built the dashboard for a daily decision call", "Started a model to act two to three days ahead, before bookings spike"],
+    skills: ["Pricing", "Dashboards", "Forecasting"] },
+  { theme: "people", title: "Team and operating rhythm", period: "Oct 2025 – Dec 2026",
+    result: "City teams run daily check-ins and onboarding from written SOPs",
+    problem: "Work depended too much on a few people, and issues surfaced late.",
+    did: ["Led 4 city managers and 14 BDAs with onboarding plans, OKRs, reviews and 1:1s", "Wrote onboarding, partner activity and no-show SOPs", "Built a simple daily tracker and trained city teams to run it"],
+    skills: ["Leadership", "Coaching", "Process design"] },
+];
+
+
+/* ---------- work beyond Urban Company ---------- */
+THEMES.product = "Product";
+THEMES.research = "Research";
+{ const d = WORK.find((w) => w.title === "Demand-led onboarding"); if (d) d.period = "Oct 2025–Jun 2026"; }
+WORK.push(
+  { theme: "product", title: "In-app video calls for learners", period: "Jan–Mar 2023, Zenith",
+    result: "Engagement up 20% and CSAT up 15% after launch; revenue grew 25% during the internship",
+    problem: "Learners on a VR edtech product with 10,000+ students struggled to reach their instructors, and it showed in engagement and satisfaction.",
+    did: ["Analysed feedback from 500+ students to pin down the learner–instructor interaction gap", "Compared chat, audio and video, and the video SDKs that could deliver them (Zoom SDK, Agora, WebRTC), on feasibility, experience and cost", "Wrote the requirements document and worked with product, engineering and customer success on the build and the onboarding flow", "Led user acceptance testing across VR, mobile and web", "Supported go-to-market with competitor and pricing analysis of 15+ VR edtech companies"],
+    skills: ["User research", "Product requirements", "Vendor evaluation", "UAT", "Go-to-market"] },
+  { theme: "product", title: "Cold-therapy bath MVP", period: "Jun 2023–Jul 2024, with ARCI",
+    result: "A working MVP that held 95% thermal stability, for a market sized at $750M",
+    problem: "Test whether a compact, temperature-controlled cold-therapy bath was worth building, and whether it could hold its temperature.",
+    did: ["Sized the cold-therapy market at about $750M", "Built an MVP bath system with Peltier modules that held 95% thermal stability", "Designed the UI and product prototype, then led usability testing and thermal performance analysis"],
+    skills: ["Market sizing", "Prototyping", "Usability testing"] },
+  { theme: "research", title: "Governance dashboard for scheme targeting", period: "Jul 2024–Sep 2025, Nation With Namo",
+    result: "A Power BI dashboard on 9 KPIs that showed leadership which regions to prioritise for which schemes",
+    problem: "Leadership had to decide where to focus public schemes and resources, and the tracking they had was anecdotal.",
+    did: ["Ran 100+ field studies across seven assembly constituencies in Delhi and West Bengal", "Cleaned and structured survey and secondary data in SQL and Excel", "Defined 9 KPIs, such as scheme adoption, literacy and turnout, and clustered regions with similar patterns", "Used regression to find which factors actually moved impact", "Put it in a Power BI dashboard leadership used to prioritise regions and schemes"],
+    skills: ["Field research", "SQL", "Clustering and regression", "Power BI"] },
+  { theme: "research", title: "Voter segments and candidate scoring", period: "Jul 2024–Sep 2025, Nation With Namo",
+    result: "30,000+ survey responses turned into segments and personas; a 7-KPI model shortlisted 40 candidates from 200+",
+    problem: "Campaign messaging was too generic for local voters, and leadership wanted insight constituency by constituency.",
+    did: ["Combined 30,000+ survey responses with official constituency results (Form 20 data)", "Segmented voters into groups such as first-time voters, farmers, small business owners and women-led households", "Mapped each segment to the candidate traits and messages that would land with it", "Built a 7-KPI scoring model that shortlisted 40 candidates from 200+"],
+    skills: ["Segmentation", "Survey analysis", "Scoring models"] },
+  { theme: "research", title: "Real-time sentiment and message pivots", period: "Election campaign, Nation With Namo",
+    result: "Pivots were adopted and two swing constituencies recovered; 2 of the 4 seats I covered were won",
+    problem: "Early signals in some constituencies showed the campaign message wasn't landing, and swing seats were at risk.",
+    did: ["Watched dashboards and ground reports daily for shifts in voter sentiment", "Spotted issues rising over others, such as economic concerns", "Recommended specific changes to social media, speeches and press messaging", "Tracked the response after leadership adopted the changes"],
+    skills: ["Real-time analytics", "Advising senior leaders", "Positioning"] },
+  { theme: "research", title: "Alumni fund analysis", period: "May–Jul 2023, IIT Madras",
+    result: "24 funds flagged as eroded by inflation, across ₹400 crore in 100+ funds; Founder Circle launch supported for 37,000+ alumni",
+    problem: "The alumni office managed 100+ alumni and corporate funds but didn't track whether their real value was holding up, and alumni investment outreach was fragmented.",
+    did: ["Categorised 100+ funds by type and horizon, and added ESG criteria to fair-market-value and ROI tracking in Excel", "Identified 24 funds whose real value inflation had eroded, and drafted a donor reactivation plan", "For the IITM Founder Circle, defined member criteria and the value proposition, and segmented alumni for outreach", "Supported the CRM revamp and go-to-market plan to engage 37,000+ alumni"],
+    skills: ["Financial analysis", "Excel modelling", "Segmentation", "Go-to-market"] },
+  { theme: "people", title: "Running sports at IIT Madras", period: "Sep 2021–May 2024, IIT Madras",
+    result: "Elected by 11,000+ students; ran a ₹7.5 crore sports portfolio with a 150+ person team",
+    problem: "As Institute Sports Secretary I was accountable for sports operations and engagement across campus, with a large budget and a volunteer team spread across seven verticals.",
+    did: ["Directed a 150+ person team across 7 verticals, running athletics operations for 400+ participants in 22 sports", "Managed execution of a ₹7.5 crore portfolio across operations and campus engagement", "Raised ₹7.5 lakh in alumni funding for sports infrastructure, and documented the process for future fundraising", "Founded the calisthenics community and grew it from 50 to 550+ members with a six-week programme and five workshops", "Founded a pan-IIT cycling club and ran a Strava event with 1,700+ riders from 15 IITs"],
+    skills: ["Leadership", "Budgeting", "Community building"] }
+);
+const PRIOR = new Set(["In-app video calls for learners", "Cold-therapy bath MVP", "Governance dashboard for scheme targeting", "Voter segments and candidate scoring", "Real-time sentiment and message pivots", "Alumni fund analysis", "Running sports at IIT Madras"]);
+WORK.forEach((w) => (w.org = PRIOR.has(w.title) ? "prior" : "uc"));
+
+/* ---------- role lenses ---------- */
+const LENSES = {
+  product: {
+    name: "Product management", short: "product",
+    line: "An operator who finds where the system breaks, writes the rule that fixes it, and gets people in the field to use it.",
+    best: "Termite control launch, and in-app video calls at Zenith (engagement up 20%)",
+    pitch: "I've lived on the receiving end of product decisions. I find where the system breaks, design the fix, and get it adopted by the people who use it every day.",
+    aim: ["Product Manager, marketplace, supply or partner experience", "Associate Product Manager", "Product operations", "Founder's office"],
+    comp: [
+      { h: "Finding the real problem", p: "Tested 14 hypotheses on about 650 survey responses: a missed follow-up visit, not the explanation everyone repeated, drove 2.6 times the detractor rate. At Zenith, found the learner–instructor gap in feedback from 500+ students.", w: ["Testing 14 hypotheses about unhappy customers", "In-app video calls for learners"], st: "ch6" },
+      { h: "Requirements to launch", p: "At Zenith, compared video SDKs, wrote the requirements and ran testing across VR, mobile and web; engagement rose 20% and CSAT 15%. At Urban Company, launched termite control with 30 partners and raised a slot-length change with product.", w: ["In-app video calls for learners", "Launching termite control"], st: "ch7" },
+      { h: "Designing systems people adopt", p: "Turned two metrics into a hub rule every city now uses; hubs on target rose from 10% to 22% in four weeks.", w: ["Hub Perfectness"], st: "ch3" },
+      { h: "Working from data", p: "SQL on Snowflake, self-refreshing trackers, forecasts that were 98% accurate, and 30,000+ survey responses turned into user segments.", w: ["Surge pricing desk", "Voter segments and candidate scoring"] },
+      { h: "Product craft", p: "NextLeap Product Manager Fellowship, top 10% of 260+. Built and usability-tested a cold-therapy MVP with ARCI.", w: ["Cold-therapy bath MVP"] },
+    ],
+    learning: "Building now: Python for analysis and automation.",
+  },
+  consulting: {
+    name: "Consulting", short: "consulting",
+    line: "Hypothesis first, then data, then a recommendation people can act on, in the field and with senior leaders.",
+    best: "Delhi request loss down from 19.9% to 13.4% by fixing settings, not hiring",
+    pitch: "Hypothesis first, data second, and a recommendation people can act on. I've done it in the field, in models, and in rooms with senior leaders.",
+    aim: ["Strategy or operations consultant", "Impact and public-sector consulting", "Strategy and operations, in-house", "Founder's office"],
+    comp: [
+      { h: "Structured problem solving", p: "Split every lost request in Delhi by reason and found 40% came from settings, not missing partners. Fixing them cut weekly request loss from 19.9% to 13.4% with no hiring.", w: ["Finding lost requests in the settings", "Testing 14 hypotheses about unhappy customers"], st: "ch4" },
+      { h: "Frameworks that get used", p: "Built Hub Perfectness, a two-metric framework for diagnosing hubs, and rolled it out across India.", w: ["Hub Perfectness"], st: "ch3" },
+      { h: "Research and analytics", p: "Ran 100+ field studies, then built a Power BI dashboard on 9 KPIs with clustering and regression, and segmented 30,000+ survey responses into personas.", w: ["Governance dashboard for scheme targeting", "Voter segments and candidate scoring"] },
+      { h: "Analysis and modelling", p: "Analysed ₹400 crore across 100+ funds and flagged 24 eroded by inflation; ran a market and gap analysis across seven metros.", w: ["Alumni fund analysis", "Market and gap analysis across seven metros"] },
+      { h: "Senior stakeholders", p: "Recommended campaign message pivots that leadership adopted, helping recover two swing constituencies. At Urban Company, I take partner escalations to leadership and work across product, finance, training and CX.", w: ["Real-time sentiment and message pivots", "Partner focus groups and escalations"] },
+    ],
+    learning: "Building now: Python for analysis, to speed up the modelling side.",
+  },
+  ops: {
+    name: "Supply and operations", short: "supply and ops",
+    line: "I run marketplaces from the supply side: enough trained partners, in the right hubs, doing good work, and staying.",
+    best: "Request loss down from 33% to 15% across seven cities",
+    pitch: "I run marketplaces from the supply side: enough trained partners, in the right hubs, doing good work, and staying.",
+    aim: ["Supply or marketplace operations lead", "Strategy and operations, BizOps", "City or category lead", "Operations excellence and quality"],
+    comp: [
+      { h: "Supply planning", p: "Onboarded 786 partners over nine months from forecasts that were 98% accurate. Request loss fell from 33% to 15%.", w: ["Demand-led onboarding", "Request loss turnaround across seven cities"], st: "ch2" },
+      { h: "Marketplace diagnostics", p: "Hubs on target rose from 10% to 22% with Hub Perfectness; fixing settings cut Delhi's weekly request loss from 19.9% to 13.4%.", w: ["Hub Perfectness", "Finding lost requests in the settings"], st: "ch3" },
+      { h: "Partner workforce", p: "Cleared 2,846 no-show cases in a month and moved 129 partners to a new operating model ahead of the deadline.", w: ["Clearing the no-show backlog", "Moving partners to a new operating model"], st: "ch5" },
+      { h: "Quality and customer experience", p: "Kept partner-caused cancellations at 2.6% against a 3% limit, and traced unhappy customers to a missed follow-up visit.", w: ["Testing 14 hypotheses about unhappy customers"], st: "ch6" },
+      { h: "Leading teams", p: "Lead 4 category managers and 14 BDAs across seven cities, running on written SOPs and a daily tracker.", w: ["Team and operating rhythm"] },
+    ],
+    learning: "Building now: Python to automate the trackers my teams run on.",
+  },
+};
+const AVAIL = { none: "Open to full-time remote roles in product, consulting and supply operations", product: "Open to full-time remote product roles", consulting: "Open to full-time remote consulting roles and projects", ops: "Open to full-time remote supply and operations roles" };
+const SKILLS = [
+  { s: "Root-cause analysis and hypothesis testing", lv: "daily", h: "14 hypotheses on about 650 responses; every lost request split by reason", l: ["consulting", "product", "ops"] },
+  { s: "Marketplace and hub diagnostics", lv: "daily", h: "Request loss and utilisation by hub, through Hub Perfectness", l: ["ops", "consulting", "product"] },
+  { s: "Supply planning and forecasting", lv: "daily", h: "Monthly city forecasts, 98% accurate, turned into onboarding plans", l: ["ops", "consulting"] },
+  { s: "SQL", lv: "daily", h: "Booking, partner and survey data on Snowflake", l: ["product", "consulting", "ops"] },
+  { s: "Spreadsheet models and dashboards", lv: "daily", h: "Self-refreshing Sheets and Excel trackers; a Power BI governance dashboard", l: ["ops", "consulting", "product"] },
+  { s: "Process design and SOP rollouts", lv: "daily", h: "No-show procedure; a new operating model for 129 partners", l: ["ops", "consulting"] },
+  { s: "Stakeholder management", lv: "daily", h: "Product, finance, training and CX teams; senior leadership", l: ["consulting", "product", "ops"] },
+  { s: "Team leadership", lv: "daily", h: "4 category managers and 14 BDAs across seven cities", l: ["ops", "consulting"] },
+  { s: "Customer and partner research", lv: "proj", h: "Detractor calls, partner focus groups, 100+ field studies, feedback from 500+ students", l: ["product", "consulting"] },
+  { s: "Segmentation and scoring models", lv: "proj", h: "30,000+ survey responses into segments; a 7-KPI model that shortlisted 40 of 200+", l: ["consulting", "product"] },
+  { s: "Requirements and user acceptance testing", lv: "proj", h: "Requirements and testing across VR, mobile and web at Zenith", l: ["product"] },
+  { s: "Product launches", lv: "proj", h: "Termite control; in-app video calls at Zenith", l: ["product", "ops"] },
+  { s: "Prototyping and usability testing", lv: "proj", h: "Cold-therapy bath MVP with ARCI", l: ["product"] },
+  { s: "Statistics", lv: "proj", h: "Clustering and regression on 9 KPIs; demand forecasting", l: ["consulting", "product"] },
+  { s: "Pricing analysis", lv: "proj", h: "Surge triggers and a daily surge decision dashboard", l: ["product", "consulting", "ops"] },
+  { s: "Market sizing and research", lv: "proj", h: "Gap analysis across seven metros; a $750M market sizing", l: ["consulting", "product"] },
+  { s: "AI-assisted analysis", lv: "proj", h: "Using AI tools to analyse feedback and build trackers", l: ["product", "consulting", "ops"] },
+  { s: "Python", lv: "learn", h: "Automating data work; built a small ops app", l: ["product", "ops"] },
+];
+const LV = { daily: ["daily", "Daily"], proj: ["proj", "Projects"], learn: ["learn", "Learning"] };
+const SERVICES = [
+  { title: "Find where you lose bookings",
+    for: "For marketplaces that turn customers away while some partners sit idle.",
+    get: ["Lost requests split by city, zone, time slot and reason", "Each zone sorted into short of hands, idle partners or a settings problem", "A fix list ranked by how fast and how cheap each fix is"],
+    format: "2 to 4 week diagnostic",
+    proof: ["Hub Perfectness", "Finding lost requests in the settings"] },
+  { title: "Build a partner workforce that stays",
+    for: "For platforms that depend on independent partners or field staff.",
+    get: ["Onboarding plans driven by demand forecasts", "Activity, churn and no-show tracking with clear owners", "Penalty and incentive rules that partners see as fair", "SOPs your city teams can run without you"],
+    format: "Fractional, 1 to 2 days a week",
+    proof: ["Demand-led onboarding", "Clearing the no-show backlog", "Partner focus groups and escalations"] },
+  { title: "Dashboards and automation for ops teams",
+    for: "For teams running the business on manual sheets and late reports.",
+    get: ["Trackers that refresh themselves from your data", "Alerts when a zone stays off target", "Root-cause views for NPS, cancellations or request loss"],
+    format: "1 to 3 week builds",
+    proof: ["Testing 14 hypotheses about unhappy customers", "Surge pricing desk"] },
+  { title: "Launch a new service or city",
+    for: "For teams adding a service line or opening a new market.",
+    get: ["Supply plan and partner shortlist", "Training and kit checks before go-live", "Slot length and pricing checks", "A review of the first 30 days"],
+    format: "4 to 8 week project",
+    proof: ["Launching termite control", "Moving partners to a new operating model", "Market and gap analysis across seven metros"] },
+];
+
+
+const POSTS = [
+  { t: "Request loss isn't always a hiring problem", url: "" },
+  { t: "Before you hire, check the settings", url: "" },
+  { t: "We blamed old buildings. The data blamed a missing visit.", url: "" },
+  { t: "“A few cockroaches”: the psychology of a service that works slowly", url: "" },
+  { t: "Fairness, trust and penalties: what partner focus groups taught me", url: "" },
+  { t: "Changing the rules for a hundred partners, then launching a new service with them", url: "" },
+];
+
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- theme ---------- */
+(function () {
+  let t = null;
+  try { t = localStorage.getItem("ak-theme"); } catch (e) {}
+  if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const apply = (v) => { document.documentElement.dataset.theme = v; const b = $("#theme"); b.textContent = v === "dark" ? "Light" : "Dark"; b.setAttribute("aria-label", v === "dark" ? "Switch to light theme" : "Switch to dark theme"); document.dispatchEvent(new Event("themechange")); };
+  apply(t);
+  $("#theme").addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; apply(t); try { localStorage.setItem("ak-theme", t); } catch (e) {} });
+})();
+
+/* ---------- profile, contact, structured data ---------- */
+(function () {
+  const P = PROFILE;
+  if (P.resumeUrl) { const b = $("#resumeBtn"); b.href = P.resumeUrl; b.hidden = false; }
+  const hasContact = !!(P.email || P.linkedin);
+  if (hasContact) { ["#contact", "#navContact", "#contactBtn", "#svcContact"].forEach((s) => ($(s).hidden = false)); }
+  const d = [], f = [];
+  if (P.email) { d.push(`<dt>Email</dt><dd><a href="mailto:${esc(P.email)}">${esc(P.email)}</a><button class="copy" type="button" id="copyEmail">Copy</button></dd>`); f.push(`<a href="mailto:${esc(P.email)}">Email</a>`); }
+  if (P.linkedin) { d.push(`<dt>LinkedIn</dt><dd><a href="${esc(P.linkedin)}" target="_blank" rel="noopener">View profile</a></dd>`); f.push(`<a href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`); }
+  if (P.resumeUrl) { d.push(`<dt>Resume</dt><dd><a href="${esc(P.resumeUrl)}" download>Download PDF</a></dd>`); f.push(`<a href="${esc(P.resumeUrl)}" download>Resume</a>`); }
+  const caseHref = P.caseFilesUrl || (P.email ? `mailto:${P.email}?subject=${encodeURIComponent("Request: case-study deck")}&body=${encodeURIComponent("Hi Abhishek,\n\nI'd like to see your case-study deck. I'm hiring for: \n\nThanks,")}` : "");
+  if (caseHref) {
+    const ext = !!P.caseFilesUrl;
+    d.push(`<dt>Case files</dt><dd><a href="${esc(caseHref)}"${ext ? ' target="_blank" rel="noopener"' : ""}>Request the case-study deck</a></dd>`);
+    const cr = $("#caseReq"); if (cr) { cr.href = caseHref; if (ext) { cr.target = "_blank"; cr.rel = "noopener"; } cr.hidden = false; }
+  }
+  if (P.bookingUrl) { d.push(`<dt>Talk live</dt><dd><a href="${esc(P.bookingUrl)}" target="_blank" rel="noopener">Book a 20-minute call</a></dd>`); }
+  d.push(`<dt>Open to</dt><dd>Full-time remote roles, plus fractional and project work</dd>`);
+  d.push(`<dt>Roles</dt><dd>Product, consulting, supply and operations</dd>`);
+  d.push(`<dt>Based in</dt><dd>India (IST, UTC+5:30), working remotely</dd>`);
+  $("#direct").innerHTML = d.join("");
+  $("#footLinks").outerHTML = f.join("");
+  const cp = $("#copyEmail");
+  if (cp) cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(P.email); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy failed"; } setTimeout(() => (cp.textContent = "Copy"), 1800); });
+  if (P.email) {
+    const form = $("#form"); form.hidden = false;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = (id) => $(id).value.trim();
+      if (!v("#fName") || !v("#fEmail") || !v("#fMsg")) { $("#fErr").textContent = "Add your name, your email and a line about the problem, then send."; return; }
+      $("#fErr").textContent = "";
+      const kind = { "A full-time remote role": "Full-time role", "Fractional, part-time work": "Fractional work", "A fixed project": "Project" }[v("#fType")] || "Enquiry";
+      const subject = `${kind}${v("#fRole") ? ": " + v("#fRole") : ""}${v("#fCo") ? ", " + v("#fCo") : ""} (from ${v("#fName")})`;
+      const body = `${v("#fMsg")}\n\nAbout: ${v("#fType")}${v("#fRole") ? "\nRole or project: " + v("#fRole") : ""}\nName: ${v("#fName")}\nEmail: ${v("#fEmail")}${v("#fCo") ? "\nCompany: " + v("#fCo") : ""}`;
+      window.location.href = `mailto:${P.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+  const ld = { "@context": "https://schema.org", "@type": "Person", name: "Abhishek Katre", jobTitle: "Senior Manager, Supply and Operations", worksFor: { "@type": "Organization", name: "Urban Company" }, alumniOf: { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Madras" }, knowsLanguage: ["en", "hi", "mr", "fr"], knowsAbout: ["Supply operations", "Marketplace operations", "Gig workforce management", "Demand forecasting", "Root-cause analysis"], address: { "@type": "PostalAddress", addressCountry: "IN" } };
+  if (P.email) ld.email = "mailto:" + P.email;
+  if (P.linkedin) ld.sameAs = [P.linkedin];
+  const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+})();
+
+/* ---------- shared story data ---------- */
+const N = 100;
+let seed = 11;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const perm = [...Array(N).keys()];
+for (let i = N - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+const rank = []; perm.forEach((v, k) => (rank[v] = k));
+const ZONES_U = { bad: [0, 11, 8, 40], under: [11, 17, 8, 40], short: [17, 30, 8, 40], over: [0, 11, 0, 8], perfect: [11, 17, 0, 8], stretched: [17, 30, 0, 8] };
+const ZDOT = { bad: [0.6, 10.4, 9.6, 36], under: [11.5, 16.5, 9.6, 36], short: [17.5, 29.4, 9.6, 36], over: [0.6, 10.4, 0.4, 5.8], perfect: [11.5, 16.5, 0.4, 5.8], stretched: [17.5, 29.4, 0.4, 5.8] };
+const ZKEY = { bad: "stop", under: "warn", short: "stop", over: "info", perfect: "go", stretched: "warn" };
+const ZNAME = { bad: "Bad activity", under: "Undersupplied", short: "Short and stretched", over: "Oversupplied", perfect: "Perfect hub", stretched: "Stretched" };
+const zoneB = [], zoneA = [];
+{ let n0 = 0; Object.entries({ bad: 28, under: 14, short: 10, over: 26, perfect: 10, stretched: 12 }).forEach(([z, n]) => { for (let j = 0; j < n; j++) zoneB[perm[n0++]] = z; }); }
+zoneB.forEach((z, i) => (zoneA[i] = z));
+Object.entries({ bad: 5, over: 4, under: 3 }).forEach(([z, n]) => { let m = 0; for (const i of perm) { if (m >= n) break; if (zoneA[i] === z) { zoneA[i] = "perfect"; m++; } } });
+/* hub positions in data space (u = jobs per partner per week, r = request loss %), plus depth for 3D */
+const latticeUR = (k, [u0, u1, r0, r1]) => {
+  const w = u1 - u0, h = (r1 - r0) * 0.75, cols = Math.max(1, Math.round(Math.sqrt((k * w) / h))), rows = Math.ceil(k / cols);
+  return Array.from({ length: k }, (_, j) => { const c = j % cols, r = Math.floor(j / cols); return [u0 + ((c + 0.5) / cols) * w + (rand() - 0.5) * (w / cols) * 0.35, r0 + ((r + 0.5) / rows) * (r1 - r0) + (rand() - 0.5) * ((r1 - r0) / rows) * 0.35, rand() * 2 - 1]; });
+};
+const placeUR = (zones) => { const pos = []; Object.keys(ZDOT).forEach((z) => { const mem = perm.filter((i) => zones[i] === z); const pts = latticeUR(mem.length, ZDOT[z]); mem.forEach((i, j) => (pos[i] = pts[j])); }); return pos; };
+const hubB = placeUR(zoneB), hubA = placeUR(zoneA);
+const BINS = [4, 8, 16, 22, 14, 11, 8, 5, 4, 3, 2, 1, 1, 1];
+const slot = []; { let i = 0; BINS.forEach((n, b) => { for (let j = 0; j < n; j++) slot[i++] = { b, j }; }); }
+const wave = (p) => Math.min(1, Math.floor(p * 5) / 4);
+const LONG = new Set(["onboard", "noshow", "migrate", "slots"]);
+const cap1 = "Each dot is one booking request.";
+const capHub = "Each dot is one hub. Positions are illustrative; shares are real.";
+const READ = {
+  intro: () => ({ k: "Seven cities", big: "100", lab: "booking requests", col: "ink", cap: cap1 }),
+  lost33: () => ({ k: "Seven cities, January 2026", big: "33%", lab: "of requests lost", col: "stop", cap: cap1 }),
+  blr82: () => ({ k: "Bangalore, peak week", big: "82%", lab: "of requests lost", col: "stop", cap: cap1 }),
+  onboard: (p) => ({ k: "Seven cities, January to June 2026", big: Math.round(33 - 18 * p) + "%", lab: "of requests lost", sub: Math.round(786 * p) + " partners onboarded", col: "stop", cap: cap1 }),
+  june15: () => ({ k: "Seven cities, June 2026", big: "15%", lab: "of requests lost, down from 33%", sub: "786 partners onboarded in nine months", col: "go", cap: cap1 }),
+  hubs: () => ({ k: "Every hub, two numbers", big: "Hubs", lab: "placed by request loss and jobs per partner", col: "ink", cap: capHub }),
+  zones: () => ({ k: "Hubs meeting the bar", big: "10%", lab: "of hubs were perfect", col: "go", cap: capHub }),
+  perfect22: () => ({ k: "Four weeks later", big: "22%", lab: "of hubs were perfect, up from 10%", col: "go", cap: capHub }),
+  reasons28: () => ({ k: "Delhi, lost requests by reason", big: "28%", lab: "free partners, filtered out by settings", sub: "Before the festive season", col: "warn", cap: "Each dot is 1% of lost requests." }),
+  reasons40: () => ({ k: "Delhi, lost requests by reason", big: "40%", lab: "free partners, filtered out by settings", sub: "After the festive season, up from 28%", col: "warn", cap: "Each dot is 1% of lost requests." }),
+  delhi: () => ({ k: "Delhi, weekly, two weeks after the fix", big: "13.4%", lab: "of requests lost, down from 19.9%", sub: "No new hiring", col: "go", cap: cap1 }),
+  noshow: (p) => ({ k: "No-show reviews, August 2026", big: Math.round(2846 * p).toLocaleString("en-IN"), lab: "cases cleared", sub: p > 0.98 ? "The whole backlog, in one month" : "", col: "go", cap: "Each dot is about 28 cases." }),
+  migrate: (p) => ({ k: "Delhi partners, new operating model", big: String(Math.round(129 * wave(p))), lab: "partners moved", sub: wave(p) === 1 ? "Done ahead of the deadline" : "Moving hubs in waves", col: "go", cap: "Dots show the share of partners moved." }),
+  hyp14: () => ({ k: "One depot, about 650 survey responses", big: "14", lab: "hypotheses tested", sub: "Old buildings: rejected", col: "ink", cap: "Each dot is one hypothesis." }),
+  bars: () => ({ k: "Detractor rate", big: "2.6×", lab: "when the follow-up visit was missed", col: "stop", cap: "Follow-up visit done or missed. Heights are relative." }),
+  slots: (p) => p < 0.5 ? ({ k: "Termite jobs by length", big: "50%", lab: "of jobs fit the 90-minute slot", col: "warn", cap: "Each dot is one job. The spread is illustrative." })
+                        : ({ k: "Termite jobs by length", big: "150 min", lab: "covers most jobs", col: "go", cap: "Each dot is one job. The spread is illustrative." }),
+  live30: () => ({ k: "Termite control, Delhi", big: "30", lab: "partners live", col: "go", cap: "Each dot is one partner." }),
+  close: () => ({ k: "The goal", big: "100", lab: "bookings, a partner for each", col: "go", cap: cap1 }),
+};
+
+/* ---------- 3D engine (Three.js) ---------- */
+function make3D() {
+  if (!window.THREE) return null;
+  const T = window.THREE;
+  try { const c = document.createElement("canvas"); if (!(c.getContext("webgl") || c.getContext("experimental-webgl"))) return null; } catch (e) { return null; }
+  let renderer;
+  try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return null; }
+  const host = $("#viz"), glHost = $("#gl"), labelHost = $("#labels");
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  glHost.appendChild(renderer.domElement);
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(34, 1, 0.1, 200);
+  const hemi = new T.HemisphereLight(0xffffff, 0xb9c4be, 0.78); scene.add(hemi);
+  const key = new T.DirectionalLight(0xffffff, 0.72); key.position.set(5, 14, 9); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 }); key.shadow.radius = 4; scene.add(key);
+  const rim = new T.DirectionalLight(0xffffff, 0.22); rim.position.set(-8, 5, -7); scene.add(rim);
+  const floorMat = new T.ShadowMaterial({ opacity: 0.15 });
+  const floor = new T.Mesh(new T.PlaneGeometry(80, 80), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  let running = false, visible = true, last = performance.now(), idleUntil = 0;
+  let PAL = {};
+  const readPal = () => { const s = getComputedStyle(document.documentElement); ["dot", "go", "stop", "warn", "info", "ink", "paper", "line", "go-soft", "stop-soft", "warn-soft", "info-soft", "paper-2"].forEach((n) => (PAL[n] = new T.Color(s.getPropertyValue("--" + n).trim() || "#888888"))); PAL.neu = PAL.dot; };
+  readPal();
+
+  /* overlays: meshes, lines and HTML labels that fade in per scene */
+  const OV = {};
+  const ov = (n) => OV[n] || (OV[n] = { objs: [], labels: [], a: 0, want: 0 });
+  const addObj = (n, obj, base = 1, colorKey = null) => { obj.traverse((o) => { if (o.material) { o.material.transparent = true; o.material.opacity = 0; ov(n).objs.push({ o, base, colorKey }); } }); obj.visible = false; scene.add(obj); };
+  const addLabel = (n, text, pos, cls = "", anchor = "c") => { const el = document.createElement("span"); el.className = "lab3 " + cls; el.textContent = text; labelHost.appendChild(el); ov(n).labels.push({ el, pos: new T.Vector3(...pos), anchor }); };
+  const line = (pts, colorKey = "ink") => { const g = new T.BufferGeometry().setFromPoints(pts.map((p) => new T.Vector3(...p))); const m = new T.LineBasicMaterial({ color: PAL[colorKey] }); const l = new T.Line(g, m); l.userData.ck = colorKey; return l; };
+
+  /* board plate */
+  const plate = new T.Mesh(new T.BoxGeometry(10.6, 0.16, 10.6), new T.MeshStandardMaterial({ color: PAL["paper-2"], roughness: 0.9 }));
+  plate.position.y = -0.08; plate.receiveShadow = true; addObj("board", plate, 1, "paper-2");
+
+  /* hub chart: wall panels, axes, labels */
+  const X = (u) => -5 + (u / 30) * 10, Y = (r) => 0.25 + (r / 40) * 6.5, ZW = -2.3;
+  const zg = new T.Group();
+  Object.entries(ZONES_U).forEach(([z, [u0, u1, r0, r1]]) => {
+    const m = new T.Mesh(new T.PlaneGeometry(X(u1) - X(u0), Y(r1) - Y(r0)), new T.MeshBasicMaterial({ color: PAL[ZKEY[z] + "-soft"], side: T.DoubleSide }));
+    m.position.set((X(u0) + X(u1)) / 2, (Y(r0) + Y(r1)) / 2, ZW); m.userData.ck = ZKEY[z] + "-soft"; m.userData.base = z === "perfect" ? 1 : 0.8; zg.add(m);
+    addLabel("zones", ZNAME[z], [X(u0) + 0.12, Y(r1) - 0.28, ZW], "zl" + (z === "perfect" ? " keep em" : ""), "l");
+  });
+  addObj("zones", zg, 0.85);
+  const ax = new T.Group();
+  ax.add(line([[X(0), Y(0), ZW], [X(30), Y(0), ZW]])); ax.add(line([[X(0), Y(0), ZW], [X(0), Y(40), ZW]]));
+  ax.add(line([[X(0), Y(0), ZW], [X(0), Y(0), 2.2]], "line")); ax.add(line([[X(30), Y(0), ZW], [X(30), Y(0), 2.2]], "line"));
+  addObj("hubaxes", ax);
+  [0, 11, 17, 30].forEach((u) => addLabel("hubaxes", String(u), [X(u), Y(0) - 0.42, ZW]));
+  [8, 40].forEach((r) => addLabel("hubaxes", r + "%", [X(0) - 0.3, Y(r), ZW], "", "r"));
+  addLabel("hubaxes", "Jobs per partner per week", [X(30), Y(0) - 0.95, ZW], "", "r");
+  addLabel("hubaxes", "Request loss", [X(0), Y(40) + 0.45, ZW], "", "l");
+
+  /* towers, blocks, bars, histogram labels */
+  addLabel("queue", "Pending", [-2.4, -0.15, 1.6], "em"); addLabel("queue", "Cleared", [2.4, -0.15, 1.6], "em");
+  addLabel("move", "Old model", [-2.6, -0.1, 2.6], "em"); addLabel("move", "New model", [2.6, -0.1, 2.6], "em");
+  const arcPos = (i, sunk) => { const a = ((-58 + i * (116 / 13)) * Math.PI) / 180; return [Math.sin(a) * 3.8, sunk ? 0.3 : 1.45 + Math.cos(a * 3) * 0.12, 1.2 - Math.cos(a) * 3.0]; };
+  { const p = arcPos(0, true); addLabel("hyp", "Old buildings", [p[0] + 0.45, p[1] + 0.05, p[2] + 0.3], "em", "l"); }
+  addLabel("bars", "Visit done", [-1.5, -0.2, 1.1]); addLabel("bars", "Visit missed", [1.5, -0.2, 1.1]);
+  addLabel("bars", "1×", [-1.5, 1.85, 0], "em"); addLabel("bars", "2.6×", [1.5, 3.85, 0], "em");
+  const XM = (m) => -5 + ((m - 30) / 210) * 10;
+  const hx = new T.Group(); hx.add(line([[XM(30), 0.01, 0.6], [XM(240), 0.01, 0.6]])); addObj("slots", hx);
+  [30, 90, 150, 210].forEach((m) => addLabel("slots", String(m), [XM(m), -0.15, 0.9]));
+  addLabel("slots", "Job length, minutes", [XM(240), -0.75, 0.9], "", "r");
+  [["l90", 90, "90-minute slot"], ["l150", 150, "150-minute slot"]].forEach(([n, m, t]) => {
+    const g = new T.Group();
+    const bar = new T.Mesh(new T.BoxGeometry(0.04, 6.9, 0.04), new T.MeshBasicMaterial({ color: PAL.ink })); bar.position.set(XM(m), 3.45, 0); bar.userData.ck = "ink"; g.add(bar);
+    addObj(n, g); addLabel(n, t, [XM(m) + 0.15, 6.95, 0], "em", "l");
+  });
+
+  /* instanced spheres */
+  const geo = new T.SphereGeometry(1, 30, 20);
+  const mat = new T.MeshStandardMaterial({ roughness: 0.38, metalness: 0.06 });
+  const mesh = new T.InstancedMesh(geo, mat, N); mesh.castShadow = true; mesh.receiveShadow = true;
+  if (mesh.instanceMatrix.setUsage) mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  const cur = new Float32Array(N * 7), tgt = new Float32Array(N * 7), from = new Float32Array(N * 4), startAt = new Float64Array(N), keys = new Array(N).fill("neu");
+  const dummy = new T.Object3D(), col = new T.Color();
+  for (let i = 0; i < N; i++) { mesh.setColorAt(i, PAL.neu); dummy.scale.setScalar(0.0001); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); }
+  scene.add(mesh);
+
+  /* layouts */
+  const R = 0.36, LIFT = 1.25;
+  const B = (i) => [(i % 10) - 4.5, R, Math.floor(i / 10) - 4.5];
+  const BW = (i) => [(i % 10) - 4.5, R, 4.5 - Math.floor(i / 10)];
+  const L = (x, y, z, s, c) => [x, y, z, s, c];
+  const hide = (i) => { const [x, , z] = B(i); return L(x, R, z, 0.0001, "neu"); };
+  const board = (k, other) => { const red = new Set(perm.slice(0, k)); return (i) => { const [x, y, z] = B(i); return red.has(i) ? L(x, y + LIFT, z, R * 1.04, "stop") : L(x, y, z, R, other); }; };
+  const tower = (xc, j, c) => { const layer = Math.floor(j / 16), k = j % 16; return L(xc + ((k % 4) - 1.5) * 0.46, 0.21 + layer * 0.43, (Math.floor(k / 4) - 1.5) * 0.46, 0.21, c); };
+  const blk = (xc, j, c) => L(xc + ((j % 10) - 4.5) * 0.4, 0.17, (Math.floor(j / 10) - 4.5) * 0.4, 0.17, c);
+  const stack = (xc, j, c) => { const layer = Math.floor(j / 4), k = j % 4; return L(xc + ((k % 2) - 0.5) * 0.52, 0.25 + layer * 0.5, (Math.floor(k / 2) - 0.5) * 0.52, 0.25, c); };
+  const hub3 = (p) => L(X(p[0]), Y(p[1]), p[2] * 1.5, 0.17, null);
+  const CAM = {
+    board: { p: [0, 11.2, 11.6], t: [0, 0.3, 0.3] },
+    hubs: { p: [5.2, 4.9, 12.6], t: [0, 2.7, -0.6] },
+    towers: { p: [0, 4.6, 11.2], t: [0, 1.6, 0] },
+    blocks: { p: [0, 6.8, 8.2], t: [0, 0, 0.5] },
+    arc: { p: [0, 3.6, 10.8], t: [0, 1.1, 0] },
+    hist: { p: [1.8, 4.6, 14.6], t: [0, 3.2, 0] },
+  };
+  const S3 = {
+    intro: { cam: "board", ov: ["board"], at: () => (i) => { const [x, y, z] = B(i); return L(x, y, z, R, "neu"); } },
+    lost33: { cam: "board", ov: ["board"], at: () => board(33, "neu") },
+    blr82: { cam: "board", ov: ["board"], at: () => board(82, "neu") },
+    onboard: { cam: "board", ov: ["board"], at: (p) => board(Math.round(33 - 18 * p), "go") },
+    june15: { cam: "board", ov: ["board"], at: () => board(15, "go") },
+    hubs: { cam: "hubs", ov: ["hubaxes"], at: () => (i) => { const h = hub3(hubB[i]); h[4] = "neu"; return h; } },
+    zones: { cam: "hubs", ov: ["hubaxes", "zones"], at: () => (i) => { const h = hub3(hubB[i]); h[4] = ZKEY[zoneB[i]]; return h; } },
+    perfect22: { cam: "hubs", ov: ["hubaxes", "zones"], at: () => (i) => { const h = hub3(hubA[i]); h[4] = ZKEY[zoneA[i]]; return h; } },
+    reasons28: { cam: "board", ov: ["board"], at: () => (i) => { const [x, y, z] = BW(i); return i < 28 ? L(x, y + 0.8, z, R, "warn") : L(x, y, z, R, "neu"); } },
+    reasons40: { cam: "board", ov: ["board"], at: () => (i) => { const [x, y, z] = BW(i); return i < 40 ? L(x, y + 0.8, z, R, "warn") : L(x, y, z, R, "neu"); } },
+    delhi: { cam: "board", ov: ["board"], at: () => board(13, "go") },
+    noshow: { cam: "towers", ov: ["queue"], at: (p) => { const c = Math.round(p * 100); return (i) => (i < 100 - c ? tower(-2.4, i, "warn") : tower(2.4, 99 - i, "go")); } },
+    migrate: { cam: "blocks", ov: ["move"], at: (p) => { const m = Math.round(wave(p) * 100); return (i) => (rank[i] < m ? blk(2.6, rank[i], "go") : blk(-2.6, i, "neu")); } },
+    hyp14: { cam: "arc", ov: ["hyp"], at: () => (i) => (i < 14 ? (i === 0 ? L(...arcPos(0, true), 0.3, "stop") : L(...arcPos(i, false), 0.42, "neu")) : hide(i)) },
+    bars: { cam: "towers", ov: ["bars"], at: () => (i) => (i < 10 ? stack(-1.5, i, "neu") : i < 36 ? stack(1.5, i - 10, "stop") : hide(i)) },
+    slots: { cam: "hist", ov: (p) => ["slots", p < 0.5 ? "l90" : "l150"], at: (p) => { const lim = p < 0.5 ? 3 : 7; return (i) => { const { b, j } = slot[i]; return L(XM(30 + b * 15 + 7.5), 0.16 + j * 0.29, 0, 0.14, b <= lim ? "go" : "neu"); }; } },
+    live30: { cam: "board", ov: ["board"], at: () => (i) => (i < 30 ? L((i % 6) - 2.5, R, Math.floor(i / 6) - 2, R, "go") : hide(i)) },
+    close: { cam: "board", ov: ["board"], wave: true, at: () => (i) => { const [x, y, z] = B(i); return L(x, y, z, R, "go"); } },
+  };
+
+  let curName = "intro", curP = 0, scrub = false, waveAmt = 0;
+  const camP = new T.Vector3(...CAM.board.p), camT = new T.Vector3(...CAM.board.t), wantP = camP.clone(), wantT = camT.clone();
+  function apply(name, p, cascade) {
+    curName = name; curP = p;
+    const sc = S3[name], f = sc.at(p), now = performance.now();
+    for (let i = 0; i < N; i++) {
+      const d = f(i), o = i * 7;
+      const moved = Math.abs(tgt[o] - d[0]) + Math.abs(tgt[o + 1] - d[1]) + Math.abs(tgt[o + 2] - d[2]) > 0.01;
+      tgt[o] = d[0]; tgt[o + 1] = d[1]; tgt[o + 2] = d[2]; tgt[o + 3] = d[3];
+      keys[i] = d[4]; const c = PAL[d[4]] || PAL.neu; tgt[o + 4] = c.r; tgt[o + 5] = c.g; tgt[o + 6] = c.b;
+      if (moved) { from[i * 4] = cur[o]; from[i * 4 + 1] = cur[o + 1]; from[i * 4 + 2] = cur[o + 2]; from[i * 4 + 3] = Math.hypot(d[0] - cur[o], d[1] - cur[o + 1], d[2] - cur[o + 2]); }
+      startAt[i] = cascade && !reduce ? now + (i % 50) * 7 : now;
+    }
+    const on = typeof sc.ov === "function" ? sc.ov(p) : sc.ov || [];
+    Object.keys(OV).forEach((n) => { OV[n].want = on.includes(n) ? 1 : 0; OV[n].labels.forEach((l) => l.el.classList.toggle("on", on.includes(n))); });
+    const cam = CAM[sc.cam]; wantP.set(...cam.p); wantT.set(...cam.t);
+    if (reduce) { snap(); }
+    wake();
+  }
+  function snap() { for (let i = 0; i < N * 7; i++) cur[i] = tgt[i]; Object.values(OV).forEach((o) => (o.a = o.want)); camP.copy(wantP); camT.copy(wantT); }
+  function recolor() {
+    readPal();
+    for (let i = 0; i < N; i++) { const c = PAL[keys[i]] || PAL.neu, o = i * 7; tgt[o + 4] = c.r; tgt[o + 5] = c.g; tgt[o + 6] = c.b; }
+    Object.values(OV).forEach((o) => o.objs.forEach(({ o: obj, colorKey }) => { const ck = obj.userData.ck || colorKey; if (ck && PAL[ck] && obj.material.color) obj.material.color.copy(PAL[ck]); }));
+    floorMat.opacity = document.documentElement.dataset.theme === "dark" ? 0.32 : 0.15;
+    hemi.groundColor.copy(PAL.line); wake();
+  }
+  document.addEventListener("themechange", recolor);
+  recolor();
+
+  /* interaction: drag to turn, pointer parallax */
+  let yaw = 0, yawV = 0, dragging = false, lastX = 0, mx = 0, my = 0, pmx = 0, pmy = 0;
+  const cv = renderer.domElement;
+  cv.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; cv.setPointerCapture(e.pointerId); wake(); });
+  cv.addEventListener("pointermove", (e) => { if (dragging) { yaw = Math.max(-0.9, Math.min(0.9, yaw + (e.clientX - lastX) * 0.008)); lastX = e.clientX; wake(); } });
+  const end = () => (dragging = false); cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  window.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mx = (e.clientX / window.innerWidth) * 2 - 1; my = (e.clientY / window.innerHeight) * 2 - 1; wake(); } }, { passive: true });
+
+  /* size */
+  let W = 1, H = 1;
+  const resize = () => { W = Math.max(1, host.clientWidth); H = Math.max(1, host.clientHeight); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); wake(); };
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(host); else window.addEventListener("resize", resize);
+  resize();
+
+  /* loop */
+  const v3 = new T.Vector3(), off = new T.Vector3();
+  function wake() { idleUntil = performance.now() + 2500; if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
+    const k = reduce ? 1 : 1 - Math.exp(-dt * (scrub ? 12 : 5.2)), kc = reduce ? 1 : 1 - Math.exp(-dt * 2.6);
+    let busy = false;
+    for (let i = 0; i < N; i++) {
+      const o = i * 7;
+      if (now >= startAt[i]) for (let j = 0; j < 7; j++) { const dlt = tgt[o + j] - cur[o + j]; if (Math.abs(dlt) > 0.0005) { cur[o + j] += dlt * k; busy = true; } else cur[o + j] = tgt[o + j]; }
+      let y = cur[o + 1];
+      const d0 = from[i * 4 + 3];
+      if (d0 > 0.3 && !reduce) { const rem = Math.hypot(tgt[o] - cur[o], tgt[o + 1] - cur[o + 1], tgt[o + 2] - cur[o + 2]); const pr = Math.min(1, Math.max(0, 1 - rem / d0)); y += Math.sin(Math.PI * pr) * Math.min(1.6, d0 * 0.22); if (pr >= 0.999) from[i * 4 + 3] = 0; }
+      if (!reduce && tgt[o + 1] > 0.9 && S3[curName].cam === "board") y += Math.sin(t * 1.7 + i) * 0.07;
+      if (waveAmt > 0.001) y += Math.sin(t * 2.2 - (cur[o] + cur[o + 2]) * 0.55) * 0.16 * waveAmt;
+      dummy.position.set(cur[o], y, cur[o + 2]); dummy.scale.setScalar(Math.max(0.0001, cur[o + 3])); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+      col.setRGB(cur[o + 4], cur[o + 5], cur[o + 6]); mesh.setColorAt(i, col);
+    }
+    mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    waveAmt += ((S3[curName].wave && !reduce ? 1 : 0) - waveAmt) * kc;
+    Object.values(OV).forEach((o) => { const da = o.want - o.a; if (Math.abs(da) > 0.002) { o.a += da * (reduce ? 1 : 1 - Math.exp(-dt * 6)); busy = true; } else o.a = o.want; o.objs.forEach(({ o: obj, base }) => { const b = obj.userData.base != null ? obj.userData.base : base; obj.material.opacity = b * o.a; }); o.objs.forEach(({ o: obj }) => { let r = obj; while (r.parent && r.parent !== scene) r = r.parent; r.visible = o.a > 0.01; }); });
+    /* camera: framing, drag yaw, parallax, idle sway */
+    if (!dragging) yaw *= reduce ? 0 : Math.exp(-dt * 0.9);
+    pmx += (mx - pmx) * kc; pmy += (my - pmy) * kc;
+    camP.lerp(wantP, kc); camT.lerp(wantT, kc);
+    const aspect = W / H, fit = Math.min(1.7, Math.max(1, 1.32 / aspect));
+    off.copy(camP).sub(camT).multiplyScalar(fit);
+    const sway = reduce ? 0 : Math.sin(t * 0.3) * 0.06;
+    off.applyAxisAngle(new T.Vector3(0, 1, 0), yaw + sway + pmx * 0.12);
+    camera.position.copy(camT).add(off); camera.position.y += -pmy * 0.5;
+    camera.lookAt(camT);
+    renderer.render(scene, camera);
+    /* labels */
+    Object.values(OV).forEach((o) => { if (o.want === 0 && o.a < 0.01) return; o.labels.forEach((l) => { v3.copy(l.pos).project(camera); const x = (v3.x * 0.5 + 0.5) * W, y = (-v3.y * 0.5 + 0.5) * H; const tx = l.anchor === "r" ? "-100%" : l.anchor === "l" ? "0" : "-50%"; l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(${tx}, -50%)`; }); });
+    const keepGoing = visible && (!reduce || busy || dragging || now < idleUntil);
+    if (keepGoing) requestAnimationFrame(frame); else running = false;
+  }
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) wake(); }, { rootMargin: "100px" }).observe($("#story"));
+  $("#stage").classList.add("is3d");
+  return { apply, setScrub: (on) => (scrub = on) };
+}
+
+/* ---------- 2D fallback engine (SVG) ---------- */
+function makeSVG() {
+  const NS = "http://www.w3.org/2000/svg";
+  const C = { neu: "var(--dot)", go: "var(--go)", stop: "var(--stop)", warn: "var(--warn)", info: "var(--info)", ink: "var(--ink)" };
+  const P = (x, y, s, c, o = 1) => ({ x, y, s, c, o });
+  const G = (i) => [93 + (i % 10) * 46, 93 + Math.floor(i / 10) * 46];
+  const Wf = (i) => [93 + (i % 10) * 46, 93 + (9 - Math.floor(i / 10)) * 46];
+  const hide = (i) => { const [x, y] = G(i); return P(x, y, 0.01, C.neu, 0); };
+  const gridRed = (k, other) => { const red = new Set(perm.slice(0, k)); return (i) => { const [x, y] = G(i); return P(x, y, 15, red.has(i) ? C.stop : other); }; };
+  const px = (u) => 80 + (u / 30) * 470, py = (r) => 510 - (r / 40) * 450;
+  const mx = (m) => 80 + ((m - 30) / 210) * 470;
+  const hp = (h) => [px(h[0]), py(h[1])];
+  const SC = {
+    intro: { at: () => (i) => { const [x, y] = G(i); return P(x, y, 15, C.neu); } },
+    lost33: { at: () => gridRed(33, C.neu) }, blr82: { at: () => gridRed(82, C.neu) },
+    onboard: { at: (p) => gridRed(Math.round(33 - 18 * p), C.go) }, june15: { at: () => gridRed(15, C.go) },
+    hubs: { ov: ["axes"], at: () => (i) => P(...hp(hubB[i]), 6, C.neu) },
+    zones: { ov: ["axes", "zones"], at: () => (i) => P(...hp(hubB[i]), 6, C[ZKEY[zoneB[i]]]) },
+    perfect22: { ov: ["axes", "zones"], at: () => (i) => P(...hp(hubA[i]), 6, C[ZKEY[zoneA[i]]]) },
+    reasons28: { at: () => (i) => { const [x, y] = Wf(i); return P(x, y, 15, i < 28 ? C.warn : C.neu); } },
+    reasons40: { at: () => (i) => { const [x, y] = Wf(i); return P(x, y, 15, i < 40 ? C.warn : C.neu); } },
+    delhi: { at: () => gridRed(13, C.go) },
+    noshow: { ov: ["queue"], at: (p) => { const c = Math.round(p * 100); return (i) => { if (i < 100 - c) return P(130 + (i % 5) * 22, 500 - Math.floor(i / 5) * 22, 8, C.warn); const j = 99 - i; return P(382 + (j % 5) * 22, 500 - Math.floor(j / 5) * 22, 8, C.go); }; } },
+    migrate: { ov: ["move"], at: (p) => { const m = Math.round(wave(p) * 100); return (i) => rank[i] < m ? P(363 + (rank[i] % 10) * 18, 500 - Math.floor(rank[i] / 10) * 18, 7, C.go) : P(75 + (i % 10) * 18, 500 - Math.floor(i / 10) * 18, 7, C.neu); } },
+    hyp14: { ov: ["hyp"], at: () => (i) => i < 14 ? P(120 + (i % 7) * 60, 260 + Math.floor(i / 7) * 100, 17, i === 0 ? C.stop : C.neu, i === 0 ? 0.55 : 1) : hide(i) },
+    bars: { ov: ["bars"], at: () => (i) => i < 10 ? P(190 + (i % 2) * 24, 470 - Math.floor(i / 2) * 24, 10, C.neu) : i < 36 ? P(386 + ((i - 10) % 2) * 24, 470 - Math.floor((i - 10) / 2) * 24, 10, C.stop) : hide(i) },
+    slots: { ov: (p) => ["slots", p < 0.5 ? "l90" : "l150"], at: (p) => { const lim = p < 0.5 ? 3 : 7; return (i) => { const { b, j } = slot[i]; return P(mx(30 + b * 15 + 7.5), 470 - j * 15, 6.5, b <= lim ? C.go : C.neu); }; } },
+    live30: { at: () => (i) => i < 30 ? P(185 + (i % 6) * 46, 208 + Math.floor(i / 6) * 46, 15, C.go) : hide(i) },
+    close: { at: () => (i) => { const [x, y] = G(i); return P(x, y, 15, C.go); } },
+  };
+  const under = $("#under"), over = $("#over");
+  const mk = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+  const group = (name, parent) => mk("g", { class: "ov", "data-ov": name }, parent);
+  const gz = group("zones", under);
+  Object.entries(ZONES_U).forEach(([z, [u0, u1, r0, r1]]) => {
+    mk("rect", { x: px(u0), y: py(r1), width: px(u1) - px(u0), height: py(r0) - py(r1), fill: `var(--${ZKEY[z]}-soft)`, opacity: z === "perfect" ? 1 : 0.75 }, gz);
+    mk("text", { x: px(u0) + 6, y: py(r1) + 18, class: z === "perfect" ? "zl keep em" : "zl" }, gz, ZNAME[z]);
+  });
+  const ga = group("axes", over);
+  mk("line", { x1: px(0), y1: py(0), x2: px(30), y2: py(0), stroke: "var(--ink)", "stroke-width": 1.2 }, ga);
+  mk("line", { x1: px(0), y1: py(0), x2: px(0), y2: py(40), stroke: "var(--ink)", "stroke-width": 1.2 }, ga);
+  [0, 11, 17, 30].forEach((u) => mk("text", { x: px(u), y: py(0) + 22, "text-anchor": "middle" }, ga, u));
+  [8, 40].forEach((r) => mk("text", { x: px(0) - 8, y: py(r) + 5, "text-anchor": "end" }, ga, r + "%"));
+  mk("text", { x: px(30), y: py(0) + 48, "text-anchor": "end" }, ga, "Jobs per partner per week");
+  mk("text", { x: 0, y: 0, "text-anchor": "middle", transform: `translate(24 ${py(20)}) rotate(-90)` }, ga, "Request loss");
+  const gq = group("queue", over); mk("text", { x: 174, y: 540, "text-anchor": "middle", class: "em" }, gq, "Pending"); mk("text", { x: 426, y: 540, "text-anchor": "middle", class: "em" }, gq, "Cleared");
+  const gm = group("move", over); mk("text", { x: 156, y: 540, "text-anchor": "middle", class: "em" }, gm, "Old model"); mk("text", { x: 444, y: 540, "text-anchor": "middle", class: "em" }, gm, "New model");
+  const gh = group("hyp", over);
+  mk("line", { x1: 106, y1: 246, x2: 134, y2: 274, stroke: "var(--stop)", "stroke-width": 3 }, gh); mk("line", { x1: 134, y1: 246, x2: 106, y2: 274, stroke: "var(--stop)", "stroke-width": 3 }, gh);
+  mk("text", { x: 92, y: 218, class: "em" }, gh, "Old buildings");
+  const gb = group("bars", over);
+  mk("line", { x1: 150, y1: 486, x2: 450, y2: 486, stroke: "var(--ink)", "stroke-width": 1.2 }, gb);
+  mk("text", { x: 202, y: 518, "text-anchor": "middle" }, gb, "Visit done"); mk("text", { x: 398, y: 518, "text-anchor": "middle" }, gb, "Visit missed");
+  mk("text", { x: 202, y: 352, "text-anchor": "middle", class: "em" }, gb, "1×"); mk("text", { x: 398, y: 160, "text-anchor": "middle", class: "em" }, gb, "2.6×");
+  const gs = group("slots", over);
+  mk("line", { x1: mx(30), y1: 485, x2: mx(240), y2: 485, stroke: "var(--ink)", "stroke-width": 1.2 }, gs);
+  [30, 90, 150, 210].forEach((m) => mk("text", { x: mx(m), y: 508, "text-anchor": "middle" }, gs, m));
+  mk("text", { x: mx(240), y: 540, "text-anchor": "end" }, gs, "Job length, minutes");
+  [["l90", 90, "90-minute slot"], ["l150", 150, "150-minute slot"]].forEach(([n, m, t]) => { const g = group(n, over); mk("line", { x1: mx(m), y1: 100, x2: mx(m), y2: 485, stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "6 5" }, g); mk("text", { x: mx(m) + 8, y: 112, class: "em" }, g, t); });
+  const g = $("#dots"), els = [];
+  for (let i = 0; i < N; i++) els.push(mk("circle", { r: 1, class: "d" }, g));
+  const ovs = [...document.querySelectorAll("#field .ov")];
+  function apply(name, p, cascade) {
+    const sc = SC[name], f = sc.at(p);
+    for (let i = 0; i < N; i++) { const d = f(i), e = els[i]; e.style.transform = `translate(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px) scale(${d.s})`; e.style.fill = d.c; e.style.opacity = d.o; e.style.transitionDelay = cascade ? `${(i % 50) * 6}ms` : "0ms"; }
+    const on = typeof sc.ov === "function" ? sc.ov(p) : sc.ov || [];
+    ovs.forEach((o) => o.classList.toggle("on", on.includes(o.dataset.ov)));
+  }
+  apply("intro", 0, false);
+  requestAnimationFrame(() => requestAnimationFrame(() => $("#stage").classList.add("ready")));
+  return { apply, setScrub: (on) => $("#stage").classList.toggle("scrub", on) };
+}
+
+/* ---------- hero: 3D board of bookings ---------- */
+function makeHero3D() {
+  if (!window.THREE) return false;
+  const T = window.THREE, host = $("#heroGL"), art = $("#heroArt");
+  try { const c = document.createElement("canvas"); if (!(c.getContext("webgl") || c.getContext("experimental-webgl"))) return false; } catch (e) { return false; }
+  let renderer; try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return false; }
+  art.classList.add("is3d");
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(32, 1, 0.1, 100);
+  const hemi = new T.HemisphereLight(0xffffff, 0xb9c4be, 0.8); scene.add(hemi);
+  const key = new T.DirectionalLight(0xffffff, 0.7); key.position.set(5, 14, 8); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 }); scene.add(key);
+  const floorMat = new T.ShadowMaterial({ opacity: 0.15 }); const floor = new T.Mesh(new T.PlaneGeometry(60, 60), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const grp = new T.Group(); scene.add(grp);
+  const plateMat = new T.MeshStandardMaterial({ roughness: 0.9 });
+  const plate = new T.Mesh(new T.BoxGeometry(10.6, 0.16, 10.6), plateMat); plate.position.y = -0.08; plate.receiveShadow = true; grp.add(plate);
+  const mat = new T.MeshStandardMaterial({ roughness: 0.38, metalness: 0.06 });
+  const mesh = new T.InstancedMesh(new T.SphereGeometry(1, 28, 18), mat, N); mesh.castShadow = true; grp.add(mesh);
+  const pal = () => { const s = getComputedStyle(document.documentElement); const c = (n) => new T.Color(s.getPropertyValue(n).trim()); mat.color.copy(c("--dot")); plateMat.color.copy(c("--paper-2")); hemi.groundColor.copy(c("--line")); floorMat.opacity = document.documentElement.dataset.theme === "dark" ? 0.32 : 0.15; };
+  pal(); document.addEventListener("themechange", () => { pal(); kick(); });
+  const dummy = new T.Object3D(), t0 = performance.now();
+  let W = 1, H = 1, mx = 0, my = 0, pmx = 0, pmy = 0, visible = true, running = false;
+  const resize = () => { W = host.clientWidth || 1; H = host.clientHeight || 1; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); kick(); };
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(host); else window.addEventListener("resize", resize);
+  window.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mx = (e.clientX / window.innerWidth) * 2 - 1; my = (e.clientY / window.innerHeight) * 2 - 1; kick(); } }, { passive: true });
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  function frame(now) {
+    const t = (now - t0) / 1000;
+    pmx += (mx - pmx) * 0.06; pmy += (my - pmy) * 0.06;
+    for (let i = 0; i < N; i++) {
+      const c = i % 10, r = Math.floor(i / 10), x = c - 4.5, z = r - 4.5;
+      const st = reduce ? 1 : ease(Math.min(1, Math.max(0, (t - (c + r) * 0.045) / 0.6)));
+      const y = 0.36 + (reduce ? 0 : Math.sin(t * 1.6 - (x + z) * 0.5) * 0.12 * st) + (1 - st) * 2.5;
+      dummy.position.set(x, y, z); dummy.scale.setScalar(Math.max(0.0001, 0.36 * st)); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    grp.rotation.y = (reduce ? 0 : Math.sin(t * 0.2) * 0.14) + pmx * 0.15; grp.rotation.x = pmy * 0.06;
+    const fit = Math.min(1.5, Math.max(1, 1.0 / camera.aspect));
+    camera.position.set(0, 15 * fit, 18.2 * fit); camera.lookAt(0, -0.2, 0.3);
+    renderer.render(scene, camera);
+    if (visible && !reduce) requestAnimationFrame(frame); else running = false;
+  }
+  function kick() { if (!running && visible) { running = true; requestAnimationFrame(frame); } }
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(host);
+  resize(); kick();
+  return true;
+}
+
+/* ---------- start: 3D when available, flat otherwise ---------- */
+function startPage() {
+  if (!makeHero3D()) {
+    let h = "";
+    for (let i = 0; i < 100; i++) { const c = i % 10, r = Math.floor(i / 10); h += `<circle cx="${23 + c * 46}" cy="${23 + r * 46}" r="15" style="animation-delay:${(c + r) * 45}ms"></circle>`; }
+    $("#heroDots").innerHTML = h;
+  }
+  let engine = null;
+  try { engine = make3D(); } catch (e) { console.warn("3D view unavailable, using the flat view", e); $("#gl").innerHTML = ""; $("#labels").innerHTML = ""; $("#stage").classList.remove("is3d"); engine = null; }
+  if (!engine) engine = makeSVG();
+  const steps = [...document.querySelectorAll(".step")];
+  const storyEl = $("#story"), bar = $("#progress"), chap = $("#chap");
+  const mq = window.matchMedia("(max-width: 900px)");
+  let cur = -1, lastP = -1, ticking = false, scrubTimer = null;
+  const colVar = (k) => `var(--${k === "neu" ? "dot" : k})`;
+  function readout(name, p) {
+    const r = READ[name](p);
+    $("#rk").textContent = r.k; $("#rbig").textContent = r.big; $("#rbig").style.color = colVar(r.col);
+    $("#rlab").textContent = r.lab; $("#rsub").textContent = r.sub || ""; $("#rcap").textContent = r.cap || "";
+  }
+  function tick() {
+    ticking = false;
+    const vh = window.innerHeight, line = vh * (mq.matches ? 0.74 : 0.52);
+    let idx = 0;
+    for (let i = 0; i < steps.length; i++) { if (steps[i].getBoundingClientRect().top <= line) idx = i; else break; }
+    const rect = steps[idx].getBoundingClientRect(), name = steps[idx].dataset.s, long = LONG.has(name);
+    const p = long ? Math.min(1, Math.max(0, (line - rect.top) / (rect.height * 0.78))) : 0;
+    if (idx !== cur) {
+      cur = idx; clearTimeout(scrubTimer); engine.setScrub(false);
+      steps.forEach((s, i) => s.classList.toggle("on", i === idx));
+      engine.apply(name, p, true); readout(name, p); lastP = p;
+      if (long) scrubTimer = setTimeout(() => engine.setScrub(true), 950);
+      chap.textContent = steps[idx].dataset.chap;
+    } else if (long && Math.abs(p - lastP) > 0.004) { engine.apply(name, p, false); readout(name, p); lastP = p; }
+    const sr = storyEl.getBoundingClientRect();
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, (line - sr.top) / sr.height))})`;
+    const inside = sr.top < line && sr.bottom > line;
+    bar.classList.toggle("show", inside); chap.classList.toggle("show", inside);
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+  readout("intro", 0);
+  tick();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+}
+if (document.readyState === "complete") startPage(); else window.addEventListener("load", startPage);
+
+/* ---------- role fit ---------- */
+let lens = null, svcOpened = false;
+{ try { const f = new URLSearchParams(location.search).get("for"); if (LENSES[f]) lens = f; } catch (e) {} }
+const workIdx = (t) => WORK.findIndex((w) => w.title === t);
+function renderSkills() {
+  const rows = SKILLS.map((k, i) => ({ ...k, i, on: !lens || k.l.includes(lens) }));
+  if (lens) rows.sort((a, b) => (b.on - a.on) || (a.l.indexOf(lens) - b.l.indexOf(lens)) || (a.i - b.i));
+  $("#skillList").innerHTML = rows.map((k) => `<li class="${k.on ? "" : "dim"}"><span class="sn">${esc(k.s)}</span><span class="sh">${esc(k.h)}</span><span class="lv ${LV[k.lv][0]}">${LV[k.lv][1]}</span></li>`).join("");
+}
+function renderFit() {
+  document.querySelectorAll("#lensTabs [role=tab]").forEach((b) => { const on = b.dataset.lens === lens; b.setAttribute("aria-selected", String(on)); b.tabIndex = on || (!lens && b.dataset.lens === "product") ? 0 : -1; });
+  const P = $("#fitPanel");
+  if (!lens) {
+    P.innerHTML = `<div class="ov3">${Object.entries(LENSES).map(([k, L]) => `<div><h3>${esc(L.name)}</h3><p>${esc(L.line)}</p><p class="p1">Strongest proof: ${esc(L.best)}</p><button class="btn ghost" type="button" data-pick="${k}">See the fit</button></div>`).join("")}</div>`;
+  } else {
+    const L = LENSES[lens];
+    const proof = (c) => [...c.w.filter((t) => workIdx(t) >= 0).map((t) => `<button type="button" data-work="${esc(t)}" aria-haspopup="dialog">${esc(t)}</button>`), ...(c.st ? [`<a href="#${c.st}">See it in the story</a>`] : [])].join("");
+    P.innerHTML = `<div class="fitd"><div><p class="pitch">${esc(L.pitch)}</p><div class="aim"><h4>Roles I'm aiming for</h4><ul>${L.aim.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>
+      <div class="copyrow"><button class="btn ghost" type="button" id="copyLens">Copy link to this view</button><small id="copyMsg" role="status"></small></div>
+      ${PROFILE.email ? `<a class="btn solid hirebtn" href="#contact" data-hire="${lens}">Talk to me about a ${esc(L.short)} role</a>` : ""}</div>
+      <div><h3 class="comp-h">What the role needs, and where I've done it</h3><ol class="comp">${L.comp.map((c) => `<li><h4>${esc(c.h)}</h4><div><p>${esc(c.p)}</p><div class="proofs">${proof(c)}</div></div></li>`).join("")}</ol><p class="learning">${esc(L.learning)}</p></div></div>`;
+  }
+  $("#avail").textContent = AVAIL[lens || "none"];
+  const fb = $("#fitBtn"), sb = $("#storyBtn");
+  fb.hidden = !lens; if (lens) fb.textContent = `See my fit for ${LENSES[lens].short}`;
+  sb.className = lens ? "btn ghost" : "btn solid";
+  if (!svcOpened) $("#services").classList.toggle("collapsed", !!lens);
+  renderSkills();
+}
+function lensURL() { return location.href.split(/[?#]/)[0] + (lens ? `?for=${lens}` : ""); }
+function setLens(l) {
+  lens = l === lens ? lens : l; renderFit();
+  try { history.replaceState(null, "", lensURL() + (location.hash || "")); } catch (e) {}
+}
+$("#svcExpand").addEventListener("click", () => { svcOpened = true; $("#services").classList.remove("collapsed"); const o = $("#offers .linkbtn"); if (o) o.focus(); });
+$("#career").addEventListener("click", (e) => { const w = e.target.closest("[data-work]"); if (w) { const i = workIdx(w.dataset.work); if (i >= 0) openDrawer(i); } });
+$("#lensTabs").addEventListener("click", (e) => { const b = e.target.closest("[role=tab]"); if (b) setLens(b.dataset.lens); });
+$("#lensTabs").addEventListener("keydown", (e) => {
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const tabs = [...document.querySelectorAll("#lensTabs [role=tab]")], i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; setLens(n.dataset.lens); n.focus(); e.preventDefault();
+});
+$("#fitPanel").addEventListener("click", async (e) => {
+  const pick = e.target.closest("[data-pick]"); if (pick) { setLens(pick.dataset.pick); const t = document.querySelector(`#lensTabs [data-lens="${pick.dataset.pick}"]`); if (t) t.focus(); return; }
+  const w = e.target.closest("[data-work]"); if (w) { const i = workIdx(w.dataset.work); if (i >= 0) openDrawer(i); return; }
+  const h = e.target.closest("[data-hire]"); if (h) { $("#fType").value = "A full-time remote role"; if (!$("#fRole").value) $("#fRole").value = `${LENSES[h.dataset.hire].name} role`; setTimeout(() => $("#fName").focus({ preventScroll: true }), 600); return; }
+  if (e.target.closest("#copyLens")) { const msg = $("#copyMsg"); try { await navigator.clipboard.writeText(lensURL()); msg.textContent = "Link copied"; } catch (err) { msg.textContent = lensURL(); } setTimeout(() => (msg.textContent = ""), 4000); }
+});
+renderFit();
+
+/* ---------- photos: portrait and gallery, editable with #edit ---------- */
+const Photos = (function () {
+  const DKEY = "ak-photos-draft", MAXG = 6;
+  const norm = (d) => ({ portrait: d && d.portrait ? d.portrait : null, gallery: d && Array.isArray(d.gallery) ? d.gallery.filter((g) => g && g.src).slice(0, MAXG) : [] });
+  let published = { portrait: null, gallery: [] };
+  try { published = norm(JSON.parse($("#photoData").textContent || "{}")); } catch (e) {}
+  let state = published, editing = false, previewing = false;
+  const status = (t) => { $("#estatus").textContent = t; };
+  const isEdit = () => /^#edit\b/.test(location.hash) || new URLSearchParams(location.search).has("edit");
+  function setImg(img, p) {
+    if (!p) { img.removeAttribute("src"); img.style.cssText = ""; return; }
+    if (img.getAttribute("src") !== p.src) img.src = p.src;
+    const x = p.x == null ? 50 : p.x, y = p.y == null ? 50 : p.y, z = p.zoom || 1;
+    img.style.objectPosition = `${x}% ${y}%`; img.style.transformOrigin = `${x}% ${y}%`; img.style.transform = z > 1 ? `scale(${z})` : "";
+  }
+  const showEmpty = () => editing && !previewing;
+  function render() {
+    const P = state.portrait;
+    const ha = $("#heroAvatar"); ha.hidden = !P; setImg(ha.querySelector("img"), P);
+    const ap = $("#aboutPortrait"); ap.hidden = !P && !showEmpty(); setImg(ap.querySelector("img"), P);
+    ap.querySelector(".empty-ph").hidden = !!P; const zr = ap.querySelector('[data-act="zoom"]'); zr.value = P ? P.zoom || 1 : 1; zr.disabled = !P;
+    ap.querySelector('[data-act="remove"]').disabled = !P;
+    const G = state.gallery, slots = G.map((g, i) => ({ g, i }));
+    if (showEmpty() && G.length < MAXG) slots.push({ g: null, i: G.length });
+    $("#gallery").hidden = !slots.length;
+    $("#galleryList").innerHTML = slots.map(({ g, i }) => `<li><figure>
+      <div class="ph" data-slot="g${i}"><img alt="${g ? esc(g.caption || "Photo") : ""}">${g ? "" : '<span class="empty-ph">Add a photo</span>'}</div>
+      <figcaption>${g ? esc(g.caption || "") : ""}</figcaption>
+      <div class="ectl">
+        <label class="file">${g ? "Replace" : "Choose photo"}<input type="file" accept="image/*" data-act="pick" data-slot="g${i}"></label>
+        ${g ? `<button type="button" data-act="remove" data-slot="g${i}">Remove</button>
+        <button type="button" data-act="left" data-slot="g${i}" aria-label="Move earlier" ${i === 0 ? "disabled" : ""}>Earlier</button>
+        <button type="button" data-act="right" data-slot="g${i}" aria-label="Move later" ${i === G.length - 1 ? "disabled" : ""}>Later</button>
+        <label class="zoom">Zoom <input type="range" min="1" max="2.5" step="0.05" value="${g.zoom || 1}" data-act="zoom" data-slot="g${i}"></label>
+        <input type="text" maxlength="90" placeholder="Caption, for example: Partner training in Delhi" value="${esc(g.caption || "")}" data-act="caption" data-slot="g${i}" aria-label="Caption">` : ""}
+      </div></figure></li>`).join("");
+    G.forEach((g, i) => setImg(document.querySelector(`#galleryList [data-slot="g${i}"] img`), g));
+    document.body.classList.toggle("editing", editing); document.body.classList.toggle("previewing", previewing);
+    $("#etool").hidden = !editing; $("#ePreview").textContent = previewing ? "Back to editing" : "Preview";
+  }
+  const get = (slot) => (slot === "portrait" ? state.portrait : state.gallery[+slot.slice(1)]);
+  function put(slot, v) { state = { portrait: state.portrait, gallery: state.gallery.slice() }; if (slot === "portrait") state.portrait = v; else { const i = +slot.slice(1); if (v) state.gallery[i] = v; else state.gallery.splice(i, 1); } save(); render(); }
+  function save() { try { localStorage.setItem(DKEY, JSON.stringify(state)); status("Saved in this browser. Download the page to publish it."); } catch (e) { status("Too large to keep in this browser. Download the page now so you don't lose it."); } }
+  function shrink(file, max) {
+    return new Promise((res, rej) => {
+      if (!file || !/^image\//.test(file.type)) return rej(new Error("type"));
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.84)); };
+      im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("decode")); };
+      im.src = url;
+    });
+  }
+  document.addEventListener("change", async (e) => {
+    const t = e.target; if (!editing || !t.dataset || t.dataset.act !== "pick") return;
+    const slot = t.dataset.slot, f = t.files && t.files[0]; if (!f) return;
+    status("Resizing photo…");
+    try { const src = await shrink(f, slot === "portrait" ? 1000 : 1400); const old = get(slot); put(slot, { src, x: 50, y: 50, zoom: 1, caption: old ? old.caption || "" : "" }); }
+    catch (err) { status("That file couldn't be read. Use a JPG or PNG photo."); }
+  });
+  document.addEventListener("input", (e) => {
+    const t = e.target; if (!editing || !t.dataset) return;
+    const slot = t.dataset.slot, p = slot && get(slot); if (!p) return;
+    if (t.dataset.act === "zoom") { p.zoom = +t.value; save(); setImg(document.querySelector(`.ph[data-slot="${slot}"] img`), p); if (slot === "portrait") setImg($("#heroAvatar img"), p); }
+    if (t.dataset.act === "caption") { p.caption = t.value; save(); const fc = t.closest("figure").querySelector("figcaption"); fc.textContent = t.value; t.closest("figure").querySelector("img").alt = t.value || "Photo"; }
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-act]"); if (!b || !editing) return;
+    const slot = b.dataset.slot, act = b.dataset.act;
+    if (act === "remove") put(slot, null);
+    if (act === "left" || act === "right") { const i = +slot.slice(1), j = act === "left" ? i - 1 : i + 1, g = state.gallery.slice(); if (j < 0 || j >= g.length) return; [g[i], g[j]] = [g[j], g[i]]; state = { portrait: state.portrait, gallery: g }; save(); render(); const nb = document.querySelector(`[data-act="${act}"][data-slot="g${j}"]`); if (nb && !nb.disabled) nb.focus(); }
+  });
+  let drag = null;
+  document.addEventListener("pointerdown", (e) => {
+    if (!editing || previewing) return; const img = e.target.closest(".ph img"); if (!img || !img.getAttribute("src")) return;
+    const ph = img.closest(".ph"), p = get(ph.dataset.slot); if (!p) return;
+    drag = { ph, img, p, x0: e.clientX, y0: e.clientY, px: p.x == null ? 50 : p.x, py: p.y == null ? 50 : p.y }; img.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!drag) return; const r = drag.ph.getBoundingClientRect(), k = 100 / (drag.p.zoom || 1);
+    drag.p.x = Math.max(0, Math.min(100, drag.px - ((e.clientX - drag.x0) / r.width) * k));
+    drag.p.y = Math.max(0, Math.min(100, drag.py - ((e.clientY - drag.y0) / r.height) * k));
+    setImg(drag.img, drag.p); if (drag.ph.dataset.slot === "portrait") setImg($("#heroAvatar img"), drag.p);
+  });
+  document.addEventListener("pointerup", () => { if (drag) { save(); drag = null; } });
+  function enter() {
+    if (editing) return; editing = true; previewing = false;
+    try { const d = localStorage.getItem(DKEY); if (d) state = norm(JSON.parse(d)); } catch (e) {}
+    status("Editing photos. Changes stay in this browser until you download the page."); render();
+  }
+  function leave() { editing = false; previewing = false; state = published; render(); }
+  $("#ePreview").addEventListener("click", () => { previewing = !previewing; render(); });
+  $("#eDiscard").addEventListener("click", () => { if (!confirm("Discard your photo changes and go back to the published photos?")) return; try { localStorage.removeItem(DKEY); } catch (e) {} state = published; render(); status("Changes discarded."); });
+  $("#eClose").addEventListener("click", () => { try { history.replaceState(null, "", location.href.split("#")[0].replace(/([?&])edit(=[^&]*)?(&|$)/, "$1").replace(/[?&]$/, "")); } catch (e) {} leave(); });
+  $("#eDownload").addEventListener("click", () => {
+    const json = JSON.stringify(state).replace(/</g, "\\u003c");
+    const out = __PAGE.replace(/(<script type="application\/json" id="photoData">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
+    const url = URL.createObjectURL(new Blob([out], { type: "text/html" })), a = document.createElement("a");
+    a.href = url; a.download = "index.html"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    status("Downloaded index.html with your photos. Upload it to GitHub to publish.");
+  });
+  window.addEventListener("hashchange", () => (isEdit() ? enter() : editing && leave()));
+  render(); if (isEdit()) enter();
+  return { state: () => state };
+})();
+
+/* ---------- hub plane ---------- */
+const W = 572, H = 320, UMAX = 30, RMAX = 40;
+const xs = (u) => (u / UMAX) * W, ys = (r) => H - (r / RMAX) * H;
+const ZONES = [
+  { key: "bad", u0: 0, u1: 11, r0: 8, r1: 40, fill: "var(--stop-soft)", label: "Bad activity" },
+  { key: "under", u0: 11, u1: 17, r0: 8, r1: 40, fill: "var(--warn-soft)", label: "Undersupplied" },
+  { key: "short", u0: 17, u1: 30, r0: 8, r1: 40, fill: "var(--stop-soft)", label: "Short and stretched" },
+  { key: "over", u0: 0, u1: 11, r0: 0, r1: 8, fill: "var(--info-soft)", label: "Oversupplied" },
+  { key: "perfect", u0: 11, u1: 17, r0: 0, r1: 8, fill: "var(--go-soft)", label: "Perfect hub" },
+  { key: "stretched", u0: 17, u1: 30, r0: 0, r1: 8, fill: "var(--warn-soft)", label: "Stretched" },
+];
+const VERDICTS = {
+  perfect: { color: "var(--go)", means: "Customers get a slot and partners earn enough to stay.", action: "Keep it here. Watch peak-hour calendars so it stays that way." },
+  bad: { color: "var(--stop)", means: "Partners are idle and customers are still turned away. The partners exist but aren't available when people book.", action: "Fix activity, not headcount: peak-hour calendar marking, temporary blocks and break days." },
+  under: { color: "var(--warn)", means: "Partners are busy at a healthy level and the hub still loses requests. It is genuinely short of hands.", action: "Onboard here. This is the one case where hiring is the answer." },
+  short: { color: "var(--stop)", means: "Partners are overworked and customers are still turned away. Quality will slip next.", action: "Onboard urgently and move partners in from nearby oversupplied hubs." },
+  over: { color: "var(--info)", means: "Customers are served, but partners don't get enough jobs to earn well, and they start to drift away.", action: "Move partners to undersupplied hubs nearby and pause onboarding here." },
+  stretched: { color: "var(--warn)", means: "Customers are served, but partners are doing too many jobs. Rushed work and cancellations come next.", action: "Add a little buffer capacity before quality slips." },
+};
+const zoneOf = (u, r) => (r <= 8 ? (u < 11 ? "over" : u <= 17 ? "perfect" : "stretched") : (u < 11 ? "bad" : u <= 17 ? "under" : "short"));
+
+(function drawPlane() {
+  const z = $("#zones"), a = $("#axes"), NS = "http://www.w3.org/2000/svg";
+  ZONES.forEach((zn) => {
+    const r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", xs(zn.u0)); r.setAttribute("y", ys(zn.r1)); r.setAttribute("width", xs(zn.u1) - xs(zn.u0)); r.setAttribute("height", ys(zn.r0) - ys(zn.r1));
+    r.setAttribute("fill", zn.fill); r.setAttribute("opacity", zn.key === "perfect" ? "1" : "0.7"); r.dataset.zone = zn.key;
+    z.appendChild(r);
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", xs(zn.u0) + 8); t.setAttribute("y", zn.r0 === 0 ? ys(zn.r1) + 16 : ys(zn.r1) + 18);
+    t.setAttribute("class", zn.key === "perfect" ? "zone-label keep" : "zone-label"); t.textContent = zn.label; z.appendChild(t);
+  });
+  const line = (x1, y1, x2, y2, w) => { const l = document.createElementNS(NS, "line"); l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2); l.setAttribute("stroke", "var(--ink)"); l.setAttribute("stroke-width", w); a.appendChild(l); };
+  line(0, H, W, H, 1.2); line(0, 0, 0, H, 1.2);
+  const txt = (x, y, s, cls, anchor) => { const t = document.createElementNS(NS, "text"); t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("class", cls); if (anchor) t.setAttribute("text-anchor", anchor); t.textContent = s; a.appendChild(t); };
+  [0, 5, 11, 17, 25, 30].forEach((u) => txt(xs(u), H + 16, u, "tick", "middle"));
+  [0, 8, 20, 40].forEach((r) => txt(-8, ys(r) + 4, r + "%", "tick", "end"));
+  txt(W, H + 34, "Jobs per partner per week", "axis-label", "end");
+  const yl = document.createElementNS(NS, "text"); yl.setAttribute("class", "axis-label"); yl.setAttribute("transform", `translate(-36 ${H / 2}) rotate(-90)`); yl.setAttribute("text-anchor", "middle"); yl.textContent = "Request loss"; a.appendChild(yl);
+})();
+
+const state = { u: 14, r: 5 };
+function setHub(u, r, fromInput) {
+  state.u = Math.max(0, Math.min(UMAX, u)); state.r = Math.max(0, Math.min(RMAX, r));
+  $("#hub").setAttribute("transform", `translate(${xs(state.u)} ${ys(state.r)})`);
+  const k = zoneOf(state.u, state.r), v = VERDICTS[k];
+  const label = ZONES.find((z) => z.key === k).label;
+  $("#verdict").textContent = label; $("#verdict").style.color = v.color;
+  $("#means").textContent = v.means; $("#action").textContent = v.action;
+  $("#dot").setAttribute("fill", v.color); $("#halo").setAttribute("fill", v.color);
+  $("#utilOut").textContent = (Math.round(state.u * 2) / 2).toString();
+  $("#rlOut").textContent = (Math.round(state.r * 2) / 2) + "%";
+  if (!fromInput) { $("#util").value = state.u; $("#rl").value = state.r; }
+  document.querySelectorAll(".presets .chip").forEach((c) => c.setAttribute("aria-pressed", String(+c.dataset.u === state.u && +c.dataset.r === state.r)));
+}
+$("#util").addEventListener("input", (e) => setHub(+e.target.value, state.r, true));
+$("#rl").addEventListener("input", (e) => setHub(state.u, +e.target.value, true));
+document.querySelectorAll(".presets .chip").forEach((c) => c.addEventListener("click", () => animateTo(+c.dataset.u, +c.dataset.r)));
+
+(function drag() {
+  const svg = $("#svg"); let dragging = false;
+  const toData = (ev) => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return { u: ((p.x - 48) / W) * UMAX, r: ((H - (p.y - 14)) / H) * RMAX };
+  };
+  svg.addEventListener("pointerdown", (ev) => { dragging = true; svg.setPointerCapture(ev.pointerId); const d = toData(ev); setHub(d.u, d.r); });
+  svg.addEventListener("pointermove", (ev) => { if (!dragging) return; const d = toData(ev); setHub(d.u, d.r); });
+  const end = () => { dragging = false; };
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+})();
+
+let anim = null;
+function animateTo(u, r, dur = 700) {
+  if (reduce) { setHub(u, r); return; }
+  cancelAnimationFrame(anim);
+  const u0 = state.u, r0 = state.r, t0 = performance.now();
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const step = (now) => { const t = Math.min(1, (now - t0) / dur), e = ease(t); setHub(u0 + (u - u0) * e, r0 + (r - r0) * e); if (t < 1) anim = requestAnimationFrame(step); else setHub(u, r); };
+  anim = requestAnimationFrame(step);
+}
+
+setHub(7, 18);
+(function () {
+  const el = $("#try");
+  if (reduce || !("IntersectionObserver" in window)) { setHub(14, 5); return; }
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setTimeout(() => animateTo(14, 5, 1600), 300); io.disconnect(); } }, { threshold: 0.45 });
+  io.observe(el);
+})();
+
+/* ---------- work list + drawer ---------- */
+let filter = "all";
+function renderFilters() {
+  const opts = [["all", "All work"], ...Object.entries(THEMES)];
+  $("#filters").innerHTML = opts.map(([k, n]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${filter === k}">${esc(n)}</button>`).join("");
+}
+function renderWork() {
+  const items = WORK.map((w, i) => ({ ...w, i })).filter((w) => filter === "all" || w.theme === filter);
+  $("#workList").innerHTML = items.map((w) => `<li><button class="row" type="button" data-i="${w.i}" aria-haspopup="dialog">
+      <span><span class="t">${esc(w.title)}</span><br><span class="theme-tag">${esc(THEMES[w.theme])}</span></span>
+      <span class="p">${esc(w.period)}</span>
+      <span class="r">${esc(w.result)}</span></button></li>`).join("");
+}
+$("#filters").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.f; renderFilters(); renderWork(); });
+let lastFocus = null;
+function openDrawer(i) {
+  const w = WORK[i]; lastFocus = document.activeElement;
+  $("#dTitle").textContent = w.title; $("#dMeta").textContent = `${THEMES[w.theme]}, ${w.period}`;
+  $("#dProblem").textContent = w.problem; $("#dResult").textContent = w.result;
+  $("#dDid").innerHTML = w.did.map((d) => `<li>${esc(d)}</li>`).join("");
+  $("#dSkills").innerHTML = w.skills.map((s) => `<span class="theme-tag">${esc(s)}</span>`).join("");
+  $("#drawer").classList.add("open"); $("#scrim").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden"; $("#dClose").focus();
+}
+function closeDrawer() {
+  $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = ""; if (lastFocus) lastFocus.focus();
+}
+$("#workList").addEventListener("click", (e) => { const b = e.target.closest("button.row"); if (b) openDrawer(+b.dataset.i); });
+$("#dClose").addEventListener("click", closeDrawer); $("#scrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", (e) => {
+  if (!$("#drawer").classList.contains("open")) return;
+  if (e.key === "Escape") closeDrawer();
+  if (e.key === "Tab") { const f = [...$("#drawer").querySelectorAll("button, a[href]")]; if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+});
+renderFilters(); renderWork();
+
+/* ---------- services ---------- */
+(function () {
+  const idx = (t) => WORK.findIndex((w) => w.title === t);
+  $("#offers").innerHTML = SERVICES.map((s) => `<li>
+    <div><h3>${esc(s.title)}</h3><p class="for">${esc(s.for)}</p></div>
+    <div><h4 class="lbl">What you get</h4><ul class="get">${s.get.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></div>
+    <div><h4 class="lbl">Format</h4><p class="fmt">${esc(s.format)}</p><h4 class="lbl">Where I have done it</h4>${s.proof.map((p) => `<button class="linkbtn" type="button" data-i="${idx(p)}" aria-haspopup="dialog">${esc(p)}</button>`).join("")}</div>
+  </li>`).join("");
+  $("#offers").addEventListener("click", (e) => { const b = e.target.closest(".linkbtn"); if (b) openDrawer(+b.dataset.i); });
+})();
+
+
+/* ---------- work list with organisation filters ---------- */
+function renderFilters() {
+  const opts = [["all", "All work"], ["uc", "Urban Company"], ["prior", "Before Urban Company"], ...Object.entries(THEMES)];
+  $("#filters").innerHTML = opts.map(([k, n]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${filter === k}">${esc(n)}</button>`).join("");
+}
+function renderWork() {
+  const items = WORK.map((w, i) => ({ ...w, i })).filter((w) => filter === "all" || (filter === "uc" && w.org === "uc") || (filter === "prior" && w.org === "prior") || w.theme === filter);
+  $("#workList").innerHTML = items.map((w) => `<li><button class="row" type="button" data-i="${w.i}" aria-haspopup="dialog">
+      <span><span class="t">${esc(w.title)}</span><br><span class="theme-tag">${esc(THEMES[w.theme])}</span>${w.org === "prior" ? `<span class="theme-tag org-tag">Before Urban Company</span>` : ""}</span>
+      <span class="p">${esc(w.period)}</span>
+      <span class="r">${esc(w.result)}</span></button></li>`).join("");
+}
+renderFilters(); renderWork();
+
+/* ---------- writing ---------- */
+if (!POSTS.some((p) => p.url)) $("#writing").hidden = true;
+$("#posts").innerHTML = POSTS.map((p) => `<li><span class="pt">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.t)}</a>` : esc(p.t)}</span><span class="ps">${p.url ? "Read" : "Coming soon"}</span></li>`).join("");
+
+/* ---------- floating contact button ---------- */
+(function () {
+  const fab = $("#fab"); if (!PROFILE.email && !PROFILE.linkedin) return;
+  fab.hidden = false;
+  let contactInView = false, ticking = false;
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { contactInView = es[0].isIntersecting; upd(); }, { rootMargin: "0px 0px -20% 0px" }).observe($("#contact"));
+  function upd() { ticking = false; const past = window.scrollY > window.innerHeight * 0.8; const show = past && !contactInView && !document.body.classList.contains("editing") && !$("#drawer").classList.contains("open"); fab.classList.toggle("show", show); fab.tabIndex = show ? 0 : -1; fab.setAttribute("aria-hidden", String(!show)); }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
+
+/* ---------- nav highlight ---------- */
+(function () {
+  const links = [...document.querySelectorAll(".nav a.l")];
+  const map = new Map(links.map((l) => [l.getAttribute("href").slice(1), l]));
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.forEach((l) => l.removeAttribute("aria-current")); const l = map.get(e.target.id); if (l) l.setAttribute("aria-current", "true"); } }), { rootMargin: "-45% 0px -50% 0px" });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+</body>
+</html>
