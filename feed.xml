@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Abhishek Katre, writing</title>
+  <link>https://abhishekkatre17.github.io/#writing</link>
+  <description>Notes on psychology, discipline and growth: how people change, and why most of us resist it.</description>
+  <language>en</language>
+  <item>
+    <title>We&#x27;re all hypocrites. The ones who grow do it on purpose.</title>
+    <link>https://abhishekkatre17.github.io/#post-1</link>
+    <guid isPermaLink="false">ak-post-1</guid>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0530</pubDate>
+    <category>Psychology</category>
+    <description>Changing your mind isn&#x27;t a betrayal of who you were. Refusing to is.</description>
+  </item>
+  <item>
+    <title>53 kilometres I had no business running</title>
+    <link>https://abhishekkatre17.github.io/#post-2</link>
+    <guid isPermaLink="false">ak-post-2</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0530</pubDate>
+    <category>Running</category>
+    <description>What four months of training for the SRT Ultra taught me about discipline.</description>
+  </item>
+  <item>
+    <title>Why I keep choosing hard things</title>
+    <link>https://abhishekkatre17.github.io/#post-3</link>
+    <guid isPermaLink="false">ak-post-3</guid>
+    <pubDate>Mon, 21 Dec 2026 09:00:00 +0530</pubDate>
+    <category>Character</category>
+    <description>Voluntary discomfort, resilience, and the kind of character I&#x27;m trying to build.</description>
+  </item>
+</channel>
+</rss>
