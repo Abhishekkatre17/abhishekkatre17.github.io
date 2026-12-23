@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>French Coach — फ़्रेंच सीखो</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5/700.css">
+<style>
+/* Design notes: cream background + navy text (lower glare than pure black/white), 1.6 line-height,
+   ~70-char lines, Lexend/Atkinson for legibility, Noto Sans Devanagari for Hindi,
+   colour-blind-safe gender colours (blue = masculine, orange = feminine) always paired with a label. */
+:root{--bg:#FBF7EE;--card:#FFFDF8;--ink:#1E2A4A;--mute:#5E6782;--line:#ECE5D6;--soft:#F2EEE3;
+--brand:#2F3F9E;--brand2:#C8102E;--ok:#2B8A3E;--bad:#C92A2A;--warn:#B7791F;
+--masc:#1D5FD6;--fem:#D9480F;--mascbg:#E5EEFF;--fembg:#FFEADF;--fs:17px;
+--font:"Lexend","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* ---- themes (simple: background, card, text, one main colour, one accent) ---- */
+[data-theme=minimal]{--bg:#F7F7F8;--card:#FFFFFF;--ink:#18181B;--mute:#6B6B76;--line:#E6E6EA;--soft:#F1F1F3;--brand:#18181B;--brand2:#2563EB}
+[data-theme=sage]{--bg:#F1F4EF;--card:#FBFCFA;--ink:#1E2B23;--mute:#5F6E64;--line:#DCE4D7;--soft:#E7EDE3;--brand:#2F6B4F;--brand2:#C2683B}
+[data-theme=lavender]{--bg:#F5F3FA;--card:#FDFCFF;--ink:#28223F;--mute:#6A6484;--line:#E4DFF0;--soft:#EEEAF7;--brand:#5B4BB7;--brand2:#D9467A}
+[data-theme=midnight]{--bg:#12151F;--card:#1A1E2B;--ink:#E8EAF0;--mute:#9DA3B4;--line:#2A2F40;--soft:#232838;
+--brand:#A5B4FC;--brand2:#F87171;--mascbg:#1E2E55;--fembg:#4A2A1C;--masc:#8FB4FF;--fem:#FFA56B}
+[data-font=atkinson]{--font:"Atkinson Hyperlegible","Noto Sans Devanagari",system-ui,sans-serif}
+[data-font=system]{--font:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif}
+*{box-sizing:border-box}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.i.bad{color:var(--bad)}.i.good{color:var(--ok)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px 8px 8px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:.88rem}
+.sw.on{border-color:var(--brand)}
+.sw i{width:26px;height:26px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.08)}
+.rank{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);font-weight:700;font-size:.8rem}
+.rank.r0{background:#F2D46B;color:#3b2f00}.rank.r1{background:#D9DDE3;color:#333}.rank.r2{background:#E8BF98;color:#4a2b10}
+html{font-size:var(--fs)}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--brand)}
+/* header */
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.1rem;color:var(--brand);letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.logo .flag{display:inline-flex;width:26px;height:18px;border-radius:3px;overflow:hidden}
+.logo .flag i{flex:1}.logo .flag i:nth-child(1){background:#2F3F9E}.logo .flag i:nth-child(2){background:#fff}.logo .flag i:nth-child(3){background:#C8102E}
+.stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--soft);padding:5px 12px;border-radius:10px;font-size:.82rem;white-space:nowrap;border:0;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.pill .i{color:var(--brand)}
+button.pill{cursor:pointer}
+/* nav */
+nav{display:flex;gap:2px;padding:6px 14px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{border:0;background:none;padding:8px 13px;border-radius:10px;color:var(--mute);cursor:pointer;white-space:nowrap;font-weight:600;font-size:.9rem;display:flex;gap:6px;align-items:center}
+nav button.on{background:var(--card);color:var(--brand);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 90px}
+@media(max-width:720px){
+ nav{position:fixed;bottom:0;top:auto;left:0;right:0;justify-content:space-around;border-top:1px solid var(--line);border-bottom:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ nav button{flex-direction:column;gap:0;font-size:.62rem;padding:4px 6px}
+ nav button .ic .i{width:1.4rem;height:1.4rem}
+ nav{background:var(--card)}
+ nav button.on{box-shadow:none;background:var(--soft)}
+ nav button.more{display:flex}
+ .stats .pill.hm{display:none}
+ main{padding:12px 10px 100px}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:1.15rem;color:var(--brand);line-height:1.35}
+h3{margin:16px 0 8px;font-size:1rem}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2}
+.kpi small{color:var(--mute);font-size:.78rem}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:.92rem;display:inline-flex;align-items:center;gap:6px}
+[data-theme=midnight] .btn:not(.ghost){color:#12151F}
+.btn.red{background:var(--brand2);color:#fff}
+.btn .i{width:1.05em;height:1.05em}.btn.ghost{background:var(--soft);color:var(--brand)}.btn.green{background:var(--ok);color:#fff}
+.btn.big{padding:14px 22px;font-size:1.02rem}
+.btn:disabled{opacity:.5;cursor:default}
+.muted{color:var(--mute)}.small{font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.5px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--soft);color:var(--brand)}
+.tag.A1{background:#E3F4E8;color:#1F7A3B}.tag.A2{background:#E4ECFF;color:#2350B5}.tag.B1{background:#FFF0D9;color:#9A5B08}.tag.B2{background:#FDE4E7;color:#A51B2D}
+select,input,textarea{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{width:100%;min-height:60px;resize:vertical;line-height:1.5}
+.notice{display:flex;gap:8px;align-items:flex-start;background:#FFF4DB;border:1px solid #F1D79C;color:#5b4410;border-radius:14px;padding:11px 14px;font-size:.9rem;margin-bottom:14px}
+[data-theme=midnight] .notice{background:#3a2f12;color:#f5e1b0;border-color:#5a4a1e}
+/* french text + pronunciation */
+.frt{font-weight:600;font-size:1.06rem}
+.pr{font-family:"Noto Sans Devanagari",var(--font);color:var(--warn);font-size:.92rem}
+[data-theme=midnight] .pr{color:#F2C46B}
+.mean{color:var(--mute);font-size:.9rem}
+.m{color:var(--masc)}.f{color:var(--fem)}
+.gchip{display:inline-block;font-size:.68rem;font-weight:700;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.gchip.m{background:var(--mascbg)}.gchip.f{background:var(--fembg)}
+.spk{border:0;background:var(--soft);color:var(--brand);border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:600}
+/* hero */
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--brand2) calc(var(--p)*1%),var(--soft) 0);display:grid;place-items:center;flex:none}
+.ring div{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.1;font-size:.95rem}
+.ring small{display:block;font-weight:400;font-size:.65rem;color:var(--mute)}
+.steps .step{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps .num{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:700;flex:none}
+.steps .step div:nth-child(2){flex:1}
+/* chat */
+.chatwrap{display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:440px}
+@media(max-width:720px){.chatwrap{height:calc(100vh - 210px)}}
+#chat{flex:1;overflow-y:auto;padding:4px 2px}
+.msg{max-width:92%;margin:14px 0;padding:12px 16px;border-radius:12px;line-height:1.6}
+.msg.u{margin-left:auto;max-width:80%;background:var(--soft);color:var(--ink)}
+.msg.t{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brand)}
+.who{font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
+.msg.sys{background:transparent;border:1px dashed var(--line);max-width:100%;font-size:.88rem;color:var(--mute)}
+.msg .fr{font-size:1.07rem}
+.tr{color:var(--mute);font-size:.9rem;margin-top:6px;border-left:3px solid var(--line);padding-left:8px}
+.corr{margin-top:10px;background:var(--soft);border-radius:12px;padding:9px 11px;font-size:.88rem}
+.corr div{margin:5px 0}
+.bad{color:var(--bad);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+.tip{background:var(--soft);border-left:4px solid var(--ok);border-radius:10px;padding:7px 10px;margin-top:8px;font-size:.88rem}
+.chip{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 10px;margin:5px 4px 0 0;font-size:.8rem}
+.mini{border:0;background:none;cursor:pointer;font-size:.82rem;color:var(--brand);padding:3px 6px;font-weight:600}
+.inputbar{display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--line);padding-top:10px}
+.inputbar textarea{min-height:48px;height:48px}
+.mic{width:52px;height:48px;border-radius:12px;border:0;background:var(--brand2);color:#fff;font-size:1.3rem;display:grid;place-items:center;cursor:pointer;flex:none}
+.mic.live{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(200,16,46,.22)}}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+/* flash */
+.flash{text-align:center;padding:26px 10px}
+.flash .bigw{font-size:2rem;font-weight:700;line-height:1.25}
+.bigw .frt{font-size:inherit}
+.flash .ans{font-size:1.2rem;margin-top:10px;min-height:30px}
+.bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.hbar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}
+.hbar span:first-child{width:118px;color:var(--mute)}
+.hbar .bar{flex:1}.hbar .bar i.r{background:var(--brand2)}
+.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.heat div{aspect-ratio:1;border-radius:5px;font-size:.55rem;display:flex;align-items:center;justify-content:center;color:#fff}
+.levels{display:flex;gap:4px;margin:8px 0}
+.levels div{flex:1;text-align:center;padding:7px;border-radius:10px;background:var(--soft);font-weight:700;font-size:.85rem;color:var(--mute)}
+.levels div.done{background:var(--brand);color:#fff}.levels div.cur{background:var(--brand2);color:#fff}
+.word{display:inline-block;padding:1px 5px;border-radius:6px;margin:2px}
+.word.miss{background:#FDE2E2;color:var(--bad)}.word.hit{background:#E1F3E6;color:#1d6b33}
+.cb{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:.78rem;user-select:none;margin:1px}
+.cb.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.hidden{display:none}
+/* modal */
+.modalbg{position:fixed;inset:0;background:rgba(20,24,41,.55);display:grid;place-items:center;z-index:50;padding:14px}
+.modal{background:var(--card);border-radius:22px;max-width:560px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{border:2px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;background:var(--card);text-align:left}
+.opt.on{border-color:var(--brand);background:var(--soft)}
+.opt b{display:block}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--brand)}
+.legend{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:.82rem;margin:6px 0}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti span{position:absolute;top:-30px;width:8px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.3}}
+.menu{position:absolute;right:14px;top:54px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;z-index:40;min-width:220px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:9px;cursor:pointer}
+.menu button:hover{background:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="flag"><i></i><i></i><i></i></span> French Coach</div>
+  <div class="stats">
+    <div class="pill" id="hStreak"></div>
+    <div class="pill hm" id="hToday"></div>
+    <div class="pill hm" id="hXP"></div>
+    <button class="pill" id="hUser" onclick="userMenu()"></button>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="layer"></div>
+
+<script>
+const APP_HTML="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+
+/* ================= ICONS ================= */
+const ICONS={
+home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>',
+cards:'<rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
+chart:'<path d="M3 21h18M7 17V11M12 17V6M17 17v-4"/>',
+map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+vol:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/>',
+slow:'<path d="M3.5 18a9 9 0 1 1 17 0"/><path d="m12 15-3-4"/>',
+flame:'<path d="M12 22a7 7 0 0 0 7-7c0-3-2-5.5-4-7.5-.5 2-1.5 3-3 3.5 0-3-1-6-4-8 0 4-3 6.5-3 11a7 7 0 0 0 7 8z"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+down:'<path d="m6 9 6 6 6-6"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+play:'<path d="M7 4v16l13-8z"/>',
+pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+download:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+upload:'<path d="M12 15V3M7 8l5-5 5 5M4 21h16"/>',
+alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h14v-4"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 12V10a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 12v2a4 4 0 0 1-4 4H3"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+spark:'<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/><path d="M19 17v4M17 19h4"/>',
+drop:'<path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/>',
+headph:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="17" y="14" width="4" height="7" rx="1"/>',
+save:'<path d="M5 3h11l5 5v13H5z"/><path d="M8 3v5h8M8 21v-7h8v7"/>'};
+const icon=(n,c)=>`<svg class="i${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
+
+/* ================= COURSE DATA =================
+   phrase/vocab format: "French|English|Hindi|Devanagari pronunciation"   ({N} = learner's name) */
+const RAW=[
+{w:1,lvl:"A1",
+ en:{title:"Sounds & greetings",grammar:"Accents (é è ê ç), nasal ON/AN/IN, silent letters, être (to be)",can:"Greet people, be polite, introduce yourself",
+ days:["Pronunciation: R, U vs OU, nasals ON/AN, accent aigu/grave","Greetings & polite words: bonjour, ça va, merci","You already know French: café, cuisine, words ending in -tion","Être (to be): je suis, tu es, il est + job & country","Introduce yourself in 6 sentences","Alphabet, numbers 0–20, spelling your name"]},
+ hi:{title:"आवाज़ें और अभिवादन",grammar:"ऐक्सेंट (é è ê ç), नाक वाली आवाज़ (ON/AN/IN), चुप अक्षर, être = होना",can:"नमस्ते करना, विनम्र रहना, अपना परिचय देना",
+ days:["उच्चारण: R, U और OU, नाक वाली आवाज़ ON/AN, ऐक्सेंट","अभिवादन और विनम्र शब्द: bonjour, ça va, merci","आप पहले से फ़्रेंच जानते हैं: café, cuisine, -tion वाले शब्द","Être (होना): je suis, tu es, il est + पेशा और देश","6 वाक्यों में अपना परिचय","वर्णमाला, 0–20 गिनती, अपना नाम स्पेल करना"]},
+ ph:["Bonjour, je m'appelle {N}.|Hello, my name is {N}.|नमस्ते, मेरा नाम {N} है।|बोंझूग़, झ़ माप्पेल {N}","Comment allez-vous ?|How are you? (formal)|आप कैसे हैं? (आदर से)|कोमाँ ताले-वू ?","Ça va bien, merci. Et toi ?|I'm fine, thanks. And you?|मैं ठीक हूँ, धन्यवाद। और तुम?|सा वा ब्येँ, मेग़सी. ए त्वा ?","Je suis indien.|I am Indian.|मैं भारतीय हूँ।|झ़ स्वी ऍंद्येँ","Je parle anglais et hindi.|I speak English and Hindi.|मैं अंग्रेज़ी और हिंदी बोलता हूँ।|झ़ पाग़्ल आँग्ले ए ईंदी","Enchanté, bonne journée !|Nice to meet you, have a good day!|मिलकर ख़ुशी हुई, आपका दिन अच्छा हो!|आँशाँते, बॉन झ़ूग़ने !","Je vous en prie.|You're welcome (formal).|कोई बात नहीं (आदर से)।|झ़ वू ज़ाँ प्री","J'aime le chocolat.|I love chocolate.|मुझे चॉकलेट पसंद है।|झ़ेम ल शोकोला"],
+ vo:["bonjour|hello / good morning|नमस्ते|बोंझूग़","bonsoir|good evening|शुभ संध्या|बोंस्वाग़","salut|hi / bye (informal)|हाय / बाय|सालü","merci|thank you|धन्यवाद|मेग़सी","s'il vous plaît|please (formal)|कृपया|सिल वू प्ले","excusez-moi|excuse me|माफ़ कीजिए|एक्सकüज़े म्वा","pardon|sorry|माफ़ करना|पाग़दोँ","de rien|you're welcome (informal)|कोई बात नहीं|द ग़्येँ","enchanté|nice to meet you|मिलकर ख़ुशी हुई|आँशाँते","au revoir|goodbye|फिर मिलेंगे|ओ ग़व्वाग़","à bientôt|see you soon|जल्दी मिलते हैं|आ ब्येँतो","je suis|I am|मैं हूँ|झ़ स्वी"]},
+{w:2,lvl:"A1",
+ en:{title:"Me, my family, my numbers",grammar:"Avoir (to have), le/la & un/une (gender), plurals, ne…pas (not)",can:"Say your age, talk about family and home, say what you don't have",
+ days:["Avoir + age (j'ai 25 ans) + numbers 20–100","Masculine/feminine: le/la/un/une — learn every noun with its article","Family: le père, la mère, le frère, la sœur","Saying no: ne…pas, pas de","Il y a + describing your home","Plurals & ‘les’ linking (les‿amis)"]},
+ hi:{title:"मैं, मेरा परिवार, मेरी गिनती",grammar:"Avoir = पास होना, le/la (पुल्लिंग/स्त्रीलिंग), बहुवचन, ne…pas = नहीं",can:"उम्र, परिवार और घर के बारे में बताना; ‘नहीं है’ कहना",
+ days:["Avoir + उम्र (j'ai 25 ans) + 20–100 गिनती","पुल्लिंग/स्त्रीलिंग: le/la/un/une — हर शब्द article के साथ याद करें","परिवार: le père, la mère, le frère, la sœur","ना कहना: ne…pas, pas de","Il y a + अपने घर का वर्णन","बहुवचन और ‘les’ को जोड़कर बोलना (les‿amis)"]},
+ ph:["J'ai vingt-cinq ans.|I am 25 years old.|मैं 25 साल का हूँ।|झ़े वेँत-सेँक आँ","Tu as des frères et sœurs ?|Do you have brothers and sisters?|क्या तुम्हारे भाई-बहन हैं?|तü आ दे फ़्ग़ेग़ ए सर ?","Je n'ai pas de voiture.|I don't have a car.|मेरे पास कार नहीं है।|झ़ ने पा द व्वातüग़","Il y a trois chambres.|There are three bedrooms.|तीन बेडरूम हैं।|इल्या त्ग़्वा शाँब्ग़","C'est une grande maison.|It's a big house.|यह एक बड़ा घर है।|से तün ग्ग़ाँद मेज़ोँ","Les enfants sont à l'école.|The children are at school.|बच्चे स्कूल में हैं।|ले ज़ाँफ़ाँ सोँ ता लेकोल"],
+ vo:["la famille|family|परिवार|ला फ़ामिय","le père|father|पिता|ल पेग़","la mère|mother|माँ|ला मेग़","le frère|brother|भाई|ल फ़्ग़ेग़","la sœur|sister|बहन|ला सर","avoir|to have|पास होना|आव्वाग़","il y a|there is / there are|… है / … हैं|इल्या","la maison|house|घर|ला मेज़ोँ","la chambre|bedroom|कमरा|ला शाँब्ग़","vingt|twenty|बीस|वेँ","cent|hundred|सौ|साँ","ne… pas|not|नहीं|न… पा"]},
+{w:3,lvl:"A1",
+ en:{title:"Daily life & the café",grammar:"-ER verbs (present), daily routine verbs (se lever), asking questions (est-ce que)",can:"Describe your day, tell the time, order in a café",
+ days:["-ER verbs: parler, travailler, aimer, manger","Your routine: je me lève, je me couche","Time, days, months","Questions: est-ce que…? / où, quand, comment","Café & restaurant: je voudrais…, l'addition","Role-play: ordering at a Paris café"]},
+ hi:{title:"रोज़मर्रा की ज़िंदगी और कैफ़े",grammar:"-ER वाली क्रियाएँ, रोज़ की आदतें (se lever), सवाल पूछना (est-ce que)",can:"अपना दिन बताना, समय बताना, कैफ़े में ऑर्डर करना",
+ days:["-ER क्रियाएँ: parler, travailler, aimer, manger","रोज़ का रूटीन: je me lève, je me couche","समय, दिन, महीने","सवाल: est-ce que…? / où, quand, comment","कैफ़े और रेस्टोरेंट: je voudrais…, l'addition","रोल-प्ले: पेरिस के कैफ़े में ऑर्डर"]},
+ ph:["Je me lève à sept heures.|I get up at seven.|मैं सात बजे उठता हूँ।|झ़ म लेव आ सेत अर","Est-ce que tu parles français ?|Do you speak French?|क्या तुम फ़्रेंच बोलते हो?|एस क तü पाग़्ल फ़्ग़ाँसे ?","Je voudrais un café, s'il vous plaît.|I'd like a coffee, please.|मुझे एक कॉफ़ी चाहिए, प्लीज़।|झ़ वूद्ग़े ऍँ काफ़े, सिल वू प्ले","L'addition, s'il vous plaît.|The bill, please.|बिल दीजिए, प्लीज़।|लादिस्योँ, सिल वू प्ले","Quelle heure est-il ?|What time is it?|कितने बजे हैं?|केल अर एतिल ?","Nous mangeons à midi.|We eat at noon.|हम दोपहर 12 बजे खाते हैं।|नू माँझ़ोँ आ मिदी"],
+ vo:["parler|to speak|बोलना|पाग़्ले","travailler|to work|काम करना|त्ग़ावाये","manger|to eat|खाना|माँझ़े","se lever|to get up|उठना|स ल्वे","l'heure (f)|hour / time|घंटा / समय|लर","le matin|morning|सुबह|ल मातेँ","le soir|evening|शाम|ल स्वाग़","je voudrais|I would like|मुझे चाहिए (विनम्र)|झ़ वूद्ग़े","l'addition (f)|the bill|बिल|लादिस्योँ","aujourd'hui|today|आज|ओझ़ूग़द्वी","lundi|Monday|सोमवार|लँदी","le week-end|weekend|वीकेंड|ल वीकेंद"]},
+{w:4,lvl:"A1",
+ en:{title:"Getting around Paris",grammar:"Aller, faire, prendre; je vais + verb (going to); adjectives match the noun",can:"Ask directions, use the metro, shop, talk about plans",
+ days:["Aller / faire / prendre — 3 everyday verbs","Near future: je vais visiter… demain","Directions & transport: métro, gare, à gauche","Adjectives: une belle ville","Shopping: ça coûte combien ?","Role-play: lost in Paris"]},
+ hi:{title:"पेरिस में घूमना",grammar:"Aller/faire/prendre, je vais + क्रिया = ‘करने वाला हूँ’, विशेषण शब्द के लिंग से मेल खाता है",can:"रास्ता पूछना, मेट्रो लेना, ख़रीदारी करना, आगे का प्लान बताना",
+ days:["Aller / faire / prendre — रोज़ की 3 क्रियाएँ","‘करने वाला हूँ’: je vais visiter… demain","रास्ता और ट्रांसपोर्ट: métro, gare, à gauche","विशेषण: une belle ville","ख़रीदारी: ça coûte combien ?","रोल-प्ले: पेरिस में रास्ता भटक गए"]},
+ ph:["Je vais prendre le métro.|I'm going to take the metro.|मैं मेट्रो लूँगा।|झ़ वे प्ग़ाँद्ग़ ल मेत्ग़ो","Où est la gare, s'il vous plaît ?|Where is the station, please?|स्टेशन कहाँ है, प्लीज़?|ऊ ए ला गाग़, सिल वू प्ले ?","Tournez à gauche, puis allez tout droit.|Turn left, then go straight.|बाएँ मुड़िए, फिर सीधे जाइए।|तूग़ने आ गोश, प्वी ज़ाले तू द्ग़्वा","Ça coûte combien ?|How much does it cost?|यह कितने का है?|सा कूत कोँब्येँ ?","Je vais visiter Paris demain.|I'm going to visit Paris tomorrow.|मैं कल पेरिस घूमने जाऊँगा।|झ़ वे विज़िते पाग़ी दमेँ","C'est une belle ville.|It's a beautiful city.|यह एक सुंदर शहर है।|से तün बेल विल"],
+ vo:["aller|to go|जाना|आले","faire|to do / make|करना / बनाना|फ़ेग़","prendre|to take|लेना|प्ग़ाँद्ग़","à gauche|on the left|बाईं ओर|आ गोश","à droite|on the right|दाईं ओर|आ द्ग़्वात","tout droit|straight ahead|सीधे|तू द्ग़्वा","la gare|train station|रेलवे स्टेशन|ला गाग़","combien|how much|कितना|कोँब्येँ","cher / chère|expensive|महँगा|शेग़","demain|tomorrow|कल (आने वाला)|दमेँ","payer|to pay|पैसे देना|पेये","beau / belle|beautiful|सुंदर|बो / बेल"]},
+{w:5,lvl:"A2",
+ en:{title:"Telling what happened (past)",grammar:"Passé composé: avoir or être + past participle (j'ai mangé, je suis allé)",can:"Tell a story about your weekend or work day",
+ days:["Past with avoir: j'ai travaillé, j'ai fini","Irregular forms: fait, vu, pris, eu, été","Past with être: elle est arrivée","Negative past: je n'ai pas vu","Pronouns le/la/les: je l'ai vu","Speaking task: ‘Mon week-end’ — 2 minutes non-stop"]},
+ hi:{title:"क्या हुआ, बताना (भूतकाल)",grammar:"Passé composé = भूतकाल: avoir या être + क्रिया (j'ai mangé = मैंने खाया, je suis allé = मैं गया)",can:"अपने वीकेंड या काम के दिन की कहानी सुनाना",
+ days:["avoir के साथ भूतकाल: j'ai travaillé","अनियमित रूप: fait, vu, pris, eu, été","être के साथ भूतकाल: elle est arrivée","भूतकाल में ‘नहीं’: je n'ai pas vu","le/la/les: je l'ai vu (मैंने उसे देखा)","बोलने का काम: ‘Mon week-end’ — 2 मिनट बिना रुके"]},
+ ph:["Hier, j'ai travaillé toute la journée.|Yesterday I worked all day.|कल मैंने पूरा दिन काम किया।|इयेग़, झ़े त्ग़ावाये तूत ला झ़ूग़ने","Je suis allé au cinéma.|I went to the cinema.|मैं सिनेमा गया।|झ़ स्वी ज़ाले ओ सिनेमा","Nous sommes partis à huit heures.|We left at eight.|हम आठ बजे निकले।|नू सोम पाग़्ती आ वित अर","Tu as fini ton projet ?|Did you finish your project?|क्या तुमने अपना प्रोजेक्ट पूरा किया?|तü आ फ़िनी तोँ प्ग़ोझ़े ?","Je l'ai vu ce matin.|I saw him this morning.|मैंने उसे आज सुबह देखा।|झ़ ले वü स मातेँ","Elle est arrivée en retard.|She arrived late.|वह देर से पहुँची।|एल ए ताग़ीवे आँ ग़ताग़"],
+ vo:["hier|yesterday|कल (बीता हुआ)|इयेग़","le week-end dernier|last weekend|पिछला वीकेंड|ल वीकेंद देग़्न्ये","déjà|already|पहले ही|देझ़ा","pas encore|not yet|अभी नहीं|पा ज़ाँकोग़","arriver|to arrive|पहुँचना|आग़ीवे","partir|to leave|निकलना|पाग़्तीग़","finir|to finish|ख़त्म करना|फ़िनीग़","vu (voir)|seen|देखा|वü","fait (faire)|done / made|किया / बनाया|फ़े","en retard|late|देर से|आँ ग़ताग़","ensuite|then|उसके बाद|आँस्वीत","la réunion|meeting|मीटिंग|ला ग़ेüन्योँ"]},
+{w:6,lvl:"A2",
+ en:{title:"Settling in France",grammar:"Imparfait (‘used to / was -ing’) vs passé composé (‘did’); comparisons plus/moins…que",can:"Describe your past, find a flat, handle bank & admin",
+ days:["Imparfait: j'étais, j'avais, il faisait","Imparfait vs passé composé","Housing: loyer, charges, caution, meublé","Bank & admin: compte, rendez-vous","Comparisons: plus grand que, moins cher que","Role-play: visiting a flat in Paris"]},
+ hi:{title:"फ़्रांस में बसना",grammar:"Imparfait = ‘करता था’ (आदत/पृष्ठभूमि) vs passé composé = ‘किया’ (घटना); तुलना: plus/moins…que",can:"बीते समय का वर्णन, फ़्लैट ढूँढना, बैंक और सरकारी काम",
+ days:["Imparfait: j'étais, j'avais, il faisait","Imparfait vs passé composé","घर: loyer, charges, caution, meublé","बैंक और सरकारी काम: compte, rendez-vous","तुलना: plus grand que, moins cher que","रोल-प्ले: पेरिस में फ़्लैट देखना"]},
+ ph:["Quand j'étais petit, je jouais au cricket.|When I was small, I used to play cricket.|जब मैं छोटा था, मैं क्रिकेट खेलता था।|काँ झ़ेते पती, झ़ झ़ूए ओ क्ग़िकेत","Je cherche un appartement meublé.|I'm looking for a furnished flat.|मैं एक फ़र्निश्ड फ़्लैट ढूँढ रहा हूँ।|झ़ शेग़्श ऍँ नापाग़्तमाँ मब्ले","Le loyer est de huit cents euros par mois.|The rent is 800 euros a month.|किराया 800 यूरो महीना है।|ल ल्वाये ए द वी साँ ज़ग़ो पाग़ म्वा","Les charges sont comprises ?|Are utilities included?|क्या बिजली-पानी का ख़र्च शामिल है?|ले शाग़्झ़ सोँ कोँप्ग़ीज़ ?","Je voudrais ouvrir un compte bancaire.|I'd like to open a bank account.|मैं बैंक अकाउंट खोलना चाहता हूँ।|झ़ वूद्ग़े ऊव्ग़ीग़ ऍँ कोँत बाँकेग़","Il faisait beau ce jour-là.|The weather was nice that day.|उस दिन मौसम अच्छा था।|इल फ़ज़े बो स झ़ूग़ ला"],
+ vo:["le loyer|rent|किराया|ल ल्वाये","meublé|furnished|फ़र्निश्ड|मब्ले","les charges|utilities / service charges|बिजली-पानी-मेंटेनेंस ख़र्च|ले शाग़्झ़","la caution|deposit|डिपॉज़िट|ला कोस्योँ","le bail|lease|किराया अनुबंध|ल बाय","le compte bancaire|bank account|बैंक खाता|ल कोँत बाँकेग़","la préfecture|prefecture (govt office)|सरकारी दफ़्तर|ला प्ग़ेफ़ेक्तüग़","un rendez-vous|appointment|अपॉइंटमेंट|ऍँ ग़ाँदे-वू","j'étais|I was|मैं था|झ़ेते","il faisait|it was (weather)|(मौसम) था|इल फ़ज़े","plus… que|more… than|… से ज़्यादा|प्लü… क","le quartier|neighbourhood|मोहल्ला / इलाका|ल काग़्त्ये"]},
+{w:7,lvl:"A2",
+ en:{title:"Work, plans & polite requests",grammar:"Future (je serai), conditional (je voudrais, pourriez-vous), si = if",can:"Talk about your job and future plans; ask politely",
+ days:["Future: je travaillerai, je serai, j'aurai","Conditional: je voudrais, pourriez-vous","Work words: l'équipe, gérer, le poste","Describe your job in French","If-sentences: si j'avais le temps, je voyagerais","Speaking task: ‘Mes projets pour l'année prochaine’"]},
+ hi:{title:"काम, प्लान और विनम्र निवेदन",grammar:"भविष्यकाल (je serai), conditionnel = ‘चाहूँगा / क्या आप … सकते हैं’ (je voudrais, pourriez-vous), si = अगर",can:"अपनी नौकरी और भविष्य के प्लान बताना; विनम्रता से माँगना",
+ days:["भविष्यकाल: je travaillerai, je serai, j'aurai","Conditionnel: je voudrais, pourriez-vous","काम के शब्द: l'équipe, gérer, le poste","अपनी नौकरी फ़्रेंच में बताइए","‘अगर’ वाले वाक्य: si j'avais le temps, je voyagerais","बोलने का काम: ‘अगले साल के मेरे प्लान’"]},
+ ph:["L'année prochaine, j'étudierai en France.|Next year I will study in France.|अगले साल मैं फ़्रांस में पढ़ूँगा।|लाने प्ग़ोशेन, झ़ेतüदिग़े आँ फ़्ग़ाँस","Je voudrais faire un apprentissage.|I'd like to do an apprenticeship.|मैं अप्रेंटिसशिप करना चाहूँगा।|झ़ वूद्ग़े फ़ेग़ ऍँ नाप्ग़ाँतिसाझ़","Pourriez-vous m'aider ?|Could you help me?|क्या आप मेरी मदद कर सकते हैं?|पूग़िये-वू मेदे ?","Je travaille dans une grande entreprise.|I work in a big company.|मैं एक बड़ी कंपनी में काम करता हूँ।|झ़ त्ग़ावाय दाँ ज़ün ग्ग़ाँद आँत्ग़प्ग़ीज़","Si j'avais le temps, je voyagerais plus.|If I had time, I would travel more.|अगर मेरे पास समय होता, तो मैं ज़्यादा घूमता।|सी झ़ावे ल ताँ, झ़ व्वायाझ़ग़े प्लüस","Mon travail consiste à améliorer les opérations.|My job is to improve operations.|मेरा काम ऑपरेशन्स को बेहतर बनाना है।|मोँ त्ग़ावाय कोँसिस्त आ आमेल्योग़े ले ज़ोपेग़ास्योँ"],
+ vo:["l'entreprise (f)|company|कंपनी|लाँत्ग़प्ग़ीज़","le poste|position / role|पद|ल पोस्त","l'équipe (f)|team|टीम|लेकीप","gérer|to manage|संभालना|झ़ेग़े","l'apprentissage (m)|apprenticeship|अप्रेंटिसशिप|लाप्ग़ाँतिसाझ़","le stage|internship|इंटर्नशिप|ल स्ताझ़","pourriez-vous|could you|क्या आप … सकते हैं|पूग़िये-वू","j'aimerais|I would like|मैं चाहूँगा|झ़ेमग़े","je serai|I will be|मैं होऊँगा|झ़ सग़े","l'année prochaine|next year|अगले साल|लाने प्ग़ोशेन","le client|customer|ग्राहक|ल क्लियाँ","améliorer|to improve|बेहतर बनाना|आमेल्योग़े"]},
+{w:8,lvl:"A2",
+ en:{title:"Giving opinions",grammar:"lui/leur (to him/them), y (there), en (some of it), qui/que/où/dont (who/that/where/of which)",can:"Give an opinion and explain why; link your ideas",
+ days:["lui/leur: je lui parle","y and en: j'y vais, j'en ai deux","qui, que, où","dont: le livre dont je parle","Opinion words: à mon avis, donc, cependant","Mini-debate: ‘Le télétravail, c'est mieux ?’ — A2 checkpoint"]},
+ hi:{title:"अपनी राय देना",grammar:"lui/leur = उसे/उन्हें, y = वहाँ, en = उसमें से, qui/que/où/dont = जो/जिसे/जहाँ/जिसके",can:"राय देना और कारण बताना, विचार जोड़ना",
+ days:["lui/leur: je lui parle (मैं उससे बात करता हूँ)","y और en: j'y vais, j'en ai deux","qui, que, où","dont: le livre dont je parle","राय के शब्द: à mon avis, donc, cependant","छोटी बहस: ‘Le télétravail, c'est mieux ?’ — A2 चेकपॉइंट"]},
+ ph:["Je pense que c'est une bonne idée.|I think it's a good idea.|मुझे लगता है यह अच्छा आइडिया है।|झ़ पाँस क से तün बोन ईदे","J'en ai deux.|I have two (of them).|मेरे पास दो हैं।|झ़ाँ ने द","J'y vais demain.|I'm going there tomorrow.|मैं वहाँ कल जा रहा हूँ।|झ़ी वे दमेँ","C'est la ville où j'aimerais vivre.|It's the city where I'd like to live.|यह वो शहर है जहाँ मैं रहना चाहूँगा।|से ला विल ऊ झ़ेमग़े वीव्ग़","Le livre dont je t'ai parlé est génial.|The book I told you about is great.|जिस किताब के बारे में मैंने बताया था, वह शानदार है।|ल लीव्ग़ दोँ झ़ ते पाग़्ले ए झ़ेन्याल","D'un côté c'est cher, mais de l'autre c'est pratique.|On one hand it's expensive, but on the other it's practical.|एक तरफ़ यह महँगा है, पर दूसरी तरफ़ काम का है।|दँ कोते से शेग़, मे द लोत्ग़ से प्ग़ातिक"],
+ vo:["à mon avis|in my opinion|मेरी राय में|आ मोँ नावी","cependant|however|लेकिन फिर भी|सपाँदाँ","donc|so / therefore|इसलिए|दोँक","pourtant|yet / even so|फिर भी|पूग़्ताँ","d'ailleurs|besides|वैसे भी|दायर","en revanche|on the other hand|दूसरी ओर|आँ ग़वाँश","dont|of which / whose|जिसका / जिसके बारे में|दोँ","je trouve que|I find that|मुझे लगता है कि|झ़ त्ग़ूव क","lui / leur|to him/her / to them|उसे / उन्हें|ल्वी / लर","y|there|वहाँ|ई","en|some / of it|उसमें से|आँ","être d'accord|to agree|सहमत होना|एत्ग़ दाकोग़"]},
+{w:9,lvl:"B1",
+ en:{title:"Feelings, needs & the subjunctive",grammar:"Subjonctif: a special verb form after il faut que, je veux que, bien que",can:"Say what's necessary, what you want, doubt and feel",
+ days:["How the subjonctif is formed","Il faut que / il est important que","Wishes & feelings: je veux que, je suis content que","Irregular: que je sois, que je fasse","Bien que, pour que, avant que","Speaking: ‘What it takes to succeed in France’"]},
+ hi:{title:"भावनाएँ, ज़रूरतें और subjonctif",grammar:"Subjonctif: ‘il faut que / je veux que / bien que’ के बाद क्रिया का ख़ास रूप",can:"ज़रूरत, इच्छा, शक और भावना बताना",
+ days:["Subjonctif कैसे बनता है","Il faut que / il est important que","इच्छा और भावना: je veux que, je suis content que","अनियमित: que je sois, que je fasse","Bien que, pour que, avant que","बोलने का काम: ‘फ़्रांस में सफल होने के लिए क्या चाहिए’"]},
+ ph:["Il faut que je fasse mes devoirs.|I have to do my homework.|मुझे अपना होमवर्क करना है।|इल फ़ो क झ़ फ़ास मे दव्वाग़","Je veux que tu viennes.|I want you to come.|मैं चाहता हूँ कि तुम आओ।|झ़ व क तü व्येन","Bien qu'il pleuve, on sort.|Even though it's raining, we're going out.|भले ही बारिश हो रही है, हम बाहर जा रहे हैं।|ब्येँ किल प्लव, ओँ सोग़","Je suis content que tu sois là.|I'm happy you're here.|मुझे ख़ुशी है कि तुम यहाँ हो।|झ़ स्वी कोँताँ क तü स्वा ला","Il est important que nous soyons à l'heure.|It's important that we're on time.|ज़रूरी है कि हम समय पर हों।|इल ए तेँपोग़्ताँ क नू स्वायोँ आ लर","J'ai peur qu'il soit trop tard.|I'm afraid it's too late.|मुझे डर है कि बहुत देर हो चुकी है।|झ़े पर किल स्वा त्ग़ो ताग़"],
+ vo:["il faut que|it's necessary that|ज़रूरी है कि|इल फ़ो क","bien que|although|भले ही|ब्येँ क","pour que|so that|ताकि|पूग़ क","avant que|before|इससे पहले कि|आवाँ क","je doute que|I doubt that|मुझे शक है कि|झ़ दूत क","ravi(e)|delighted|बहुत ख़ुश|ग़ावी","déçu(e)|disappointed|निराश|देसü","inquiet / inquiète|worried|चिंतित|ऍँक्ये / ऍँक्येत","que je sois|that I be|कि मैं होऊँ|क झ़ स्वा","que je fasse|that I do|कि मैं करूँ|क झ़ फ़ास","souhaiter|to wish|कामना करना|स्वेते","avoir peur|to be afraid|डरना|आव्वाग़ पर"]},
+{w:10,lvl:"B1",
+ en:{title:"Phone, email & reported speech",grammar:"Plus-que-parfait (had done), ‘il a dit que…’, formal French (vous)",can:"Make a phone call, write a formal email, report what someone said",
+ days:["Plus-que-parfait: j'avais déjà fini","Reported speech: il m'a dit que…","Phone French: je vous appelle au sujet de…","Formal email: Madame, Monsieur / Cordialement","tu or vous? Spoken vs written","Role-play: calling a landlord / university office"]},
+ hi:{title:"फ़ोन, ईमेल और किसी की बात बताना",grammar:"Plus-que-parfait = ‘कर चुका था’, ‘il a dit que…’ = उसने कहा कि…, औपचारिक भाषा (vous)",can:"फ़ोन करना, औपचारिक ईमेल लिखना, किसी ने क्या कहा वह बताना",
+ days:["Plus-que-parfait: j'avais déjà fini","किसी की बात बताना: il m'a dit que…","फ़ोन पर फ़्रेंच: je vous appelle au sujet de…","औपचारिक ईमेल: Madame, Monsieur / Cordialement","tu या vous? बोलचाल vs लिखित","रोल-प्ले: मकान-मालिक / यूनिवर्सिटी को फ़ोन"]},
+ ph:["Il m'a dit qu'il viendrait.|He told me he would come.|उसने मुझसे कहा कि वह आएगा।|इल मा दी किल व्येँद्ग़े","Quand je suis arrivé, le train était déjà parti.|When I arrived, the train had already left.|जब मैं पहुँचा, ट्रेन पहले ही जा चुकी थी।|काँ झ़ स्वी ज़ाग़ीवे, ल त्ग़ेँ एते देझ़ा पाग़्ती","Je vous appelle au sujet de ma candidature.|I'm calling about my application.|मैं अपने आवेदन के बारे में फ़ोन कर रहा हूँ।|झ़ वू ज़ापेल ओ सüझ़े द मा काँदिदातüग़","Pourriez-vous me rappeler ?|Could you call me back?|क्या आप मुझे वापस कॉल कर सकते हैं?|पूग़िये-वू म ग़ापले ?","Je vous écris pour vous informer que…|I'm writing to inform you that…|मैं आपको यह बताने के लिए लिख रहा हूँ कि…|झ़ वू ज़ेक्ग़ी पूग़ वू ज़ेँफ़ोग़्मे क…","Je reste à votre disposition.|I remain at your disposal.|मैं आपकी सेवा में हाज़िर हूँ।|झ़ ग़ेस्त आ वोत्ग़ दिस्पोज़िस्योँ"],
+ vo:["la candidature|application|आवेदन|ला काँदिदातüग़","ci-joint|attached|संलग्न (अटैच)|सी-झ़्वेँ","au sujet de|regarding|… के बारे में|ओ सüझ़े द","rappeler|to call back|वापस कॉल करना|ग़ापले","laisser un message|to leave a message|मैसेज छोड़ना|लेसे ऍँ मेसाझ़","cordialement|kind regards|सादर|कोग़्द्यालमाँ","Madame, Monsieur|Dear Sir/Madam|आदरणीय महोदय/महोदया|मादाम, मस्ये","j'avais fini|I had finished|मैं ख़त्म कर चुका था|झ़ावे फ़िनी","il a dit que|he said that|उसने कहा कि|इल आ दी क","joindre|to reach / attach|संपर्क करना / जोड़ना|झ़्वेँद्ग़","le courriel|email|ईमेल|ल कूग़्येल","la disponibilité|availability|उपलब्धता|ला दिस्पोनिबिलिते"]},
+{w:11,lvl:"B1",
+ en:{title:"Interview French",grammar:"en + -ant (while doing), passive (a été lancé), ce qui / ce que (what)",can:"Talk about your career and motivation in an interview",
+ days:["Gérondif: en travaillant, j'ai appris…","Passive: le projet a été lancé","Ce qui me motive, c'est…","Your story: studies → job → plan in France","Strengths, weaknesses, examples (STAR) in French","Mock: interview with a French manager"]},
+ hi:{title:"इंटरव्यू वाली फ़्रेंच",grammar:"en + -ant = ‘करते हुए’, passive (a été lancé = शुरू किया गया), ce qui / ce que = ‘जो चीज़’",can:"इंटरव्यू में अपने करियर और मोटिवेशन के बारे में बोलना",
+ days:["Gérondif: en travaillant, j'ai appris…","Passive: le projet a été lancé","Ce qui me motive, c'est…","अपना सफ़र: पढ़ाई → नौकरी → फ़्रांस का प्लान","ताक़त, कमज़ोरी, उदाहरण (STAR) फ़्रेंच में","मॉक: फ़्रेंच मैनेजर के साथ इंटरव्यू"]},
+ ph:["En travaillant en équipe, j'ai appris à écouter.|By working in a team, I learned to listen.|टीम में काम करते हुए मैंने सुनना सीखा।|आँ त्ग़ावायाँ आँ नेकीप, झ़े आप्ग़ी आ एकूते","Ce projet a été lancé l'année dernière.|This project was launched last year.|यह प्रोजेक्ट पिछले साल शुरू किया गया था।|स प्ग़ोझ़े आ एते लाँसे लाने देग़्न्येग़","Ce qui me motive, c'est l'impact.|What motivates me is impact.|जो चीज़ मुझे प्रेरित करती है, वह है प्रभाव।|स की म मोतीव, से लेँपाक्त","J'ai choisi la France pour ses écoles de commerce.|I chose France for its business schools.|मैंने फ़्रांस को उसके बिज़नेस स्कूलों के लिए चुना।|झ़े श्वाज़ी ला फ़्ग़ाँस पूग़ से ज़ेकोल द कोमेग़्स","Mon point fort, c'est la résolution de problèmes.|My strength is problem-solving.|मेरी ताक़त है समस्याएँ सुलझाना।|मोँ प्वेँ फ़ोग़, से ला ग़ेज़ोलüस्योँ द प्ग़ोब्लेम","J'ai mis en place un nouveau processus.|I set up a new process.|मैंने एक नई प्रक्रिया शुरू की।|झ़े मी ज़ाँ प्लास ऍँ नूवो प्ग़ोसेसüस"],
+ vo:["un atout|an asset|ख़ूबी / ताक़त|ऍँ नातू","un défi|a challenge|चुनौती|ऍँ देफ़ी","mettre en place|to set up|लागू करना|मेत्ग़ आँ प्लास","piloter|to lead / steer|नेतृत्व करना|पिलोते","la croissance|growth|विकास / ग्रोथ|ला क्ग़्वासाँस","le parcours|background / journey|सफ़र / पृष्ठभूमि|ल पाग़्कूग़","néanmoins|nevertheless|फिर भी|नेआँम्वेँ","à long terme|in the long term|लंबे समय में|आ लोँ तेग़्म","il s'agit de|it's about|बात … की है|इल साझ़ी द","la résolution de problèmes|problem-solving|समस्या सुलझाना|ला ग़ेज़ोलüस्योँ द प्ग़ोब्लेम","un point fort|a strength|मज़बूत पक्ष|ऍँ प्वेँ फ़ोग़","un point faible|a weakness|कमज़ोर पक्ष|ऍँ प्वेँ फ़ेब्ल"]},
+{w:12,lvl:"B1",
+ en:{title:"B1 checkpoint",grammar:"‘If I had known…’ (si j'avais su, je serais venu), structuring a talk, DELF B1 format",can:"Give a 3-minute talk and answer questions",
+ days:["Conditionnel passé: j'aurais dû","All ‘si’ sentences together","Structure: tout d'abord, ensuite, pour conclure","DELF B1 speaking exam format","Prepare a 3-minute talk about yourself","Final mock DELF B1 oral"]},
+ hi:{title:"B1 चेकपॉइंट",grammar:"‘अगर पता होता तो…’ (si j'avais su, je serais venu), भाषण की बनावट, DELF B1 फ़ॉर्मेट",can:"3 मिनट का प्रेज़ेंटेशन देना और सवालों के जवाब देना",
+ days:["Conditionnel passé: j'aurais dû (मुझे … चाहिए था)","सभी ‘si’ वाले वाक्य एक साथ","बोलने का ढाँचा: tout d'abord, ensuite, pour conclure","DELF B1 मौखिक परीक्षा का फ़ॉर्मेट","अपने बारे में 3 मिनट का भाषण तैयार करें","अंतिम मॉक DELF B1 परीक्षा"]},
+ ph:["Si j'avais su, je serais venu plus tôt.|If I had known, I would have come earlier.|अगर मुझे पता होता, तो मैं जल्दी आ जाता।|सी झ़ावे सü, झ़ सग़े वनü प्लü तो","J'aurais dû te prévenir.|I should have warned you.|मुझे तुम्हें पहले बता देना चाहिए था।|झ़ोग़े दü त प्ग़ेव्नीग़","Tout d'abord, je vais vous présenter mon parcours.|First, I'll present my background.|सबसे पहले, मैं आपको अपना सफ़र बताऊँगा।|तू दाबोग़, झ़ वे वू प्ग़ेज़ाँते मोँ पाग़्कूग़","Pour conclure, je dirais que c'est une chance.|To conclude, I'd say it's an opportunity.|आख़िर में, मैं कहूँगा कि यह एक अवसर है।|पूग़ कोँक्लüग़, झ़ दिग़े क से तün शाँस","Avez-vous des questions ?|Do you have any questions?|क्या आपके कोई सवाल हैं?|आवे-वू दे केस्त्योँ ?","Si tu veux, on peut en parler.|If you want, we can talk about it.|अगर तुम चाहो, तो हम इस बारे में बात कर सकते हैं।|सी तü व, ओँ प आँ पाग़्ले"],
+ vo:["tout d'abord|first of all|सबसे पहले|तू दाबोग़","puis|then|फिर|प्वी","enfin|finally|आख़िरकार|आँफ़ेँ","pour conclure|to conclude|आख़िर में|पूग़ कोँक्लüग़","en résumé|in summary|संक्षेप में|आँ ग़ेज़üमे","j'aurais dû|I should have|मुझे … चाहिए था|झ़ोग़े दü","si j'avais su|if I had known|अगर मुझे पता होता|सी झ़ावे सü","convaincre|to convince|मनाना / राज़ी करना|कोँवेँक्ग़","une présentation|a presentation|प्रेज़ेंटेशन|ün प्ग़ेज़ाँतास्योँ","souligner|to highlight|ज़ोर देना|सूलिन्ये","par exemple|for example|उदाहरण के लिए|पाग़ एग्ज़ाँप्ल","en effet|indeed|वाक़ई|आँ नेफ़े"]}
+];
+const split=s=>{const [fr,en,hi,pr]=s.split("|");return{fr,en,hi,pr}};
+const WEEKS=RAW.map(W=>({...W,ph:W.ph.map(split),vo:W.vo.map(split)}));
+const SCEN=[["Ordering at a Paris café","पेरिस के कैफ़े में ऑर्डर"],["Visiting a flat (landlord)","फ़्लैट देखना (मकान-मालिक)"],["Opening a bank account","बैंक अकाउंट खोलना"],["Préfecture appointment (residence permit)","प्रेफ़ेक्चर अपॉइंटमेंट (रेज़िडेंस परमिट)"],["Meeting new classmates","नए क्लासमेट्स से मिलना"],["Job / apprenticeship interview","नौकरी / अप्रेंटिसशिप इंटरव्यू"],["Calling customer service","कस्टमर सर्विस को फ़ोन"],["Supermarket & pharmacy","सुपरमार्केट और फ़ार्मेसी"],["Small talk with a colleague","सहकर्मी से गपशप"],["At the doctor","डॉक्टर के पास"],["Asking for directions","रास्ता पूछना"],["At the train station","रेलवे स्टेशन पर"]];
+const LEVELS=["A1","A2","B1","B2","C1"];
+
+/* ================= I18N ================= */
+const TX={
+en:{today:"Today", tutor:"Talk", drill:"Speak", cards:"Words", dash:"Progress", plan:"Plan", tips:"Tips", friends:"Friends", set:"Settings",
+streak:"day streak", streakK:"Streak", you:"you", thMin:"Minimal", thSage:"Sage", thLav:"Lavender", min:"min", xp:"XP", week:"Week", day:"Day", of:"of",
+noAI:"Camille (the AI teacher) isn't connected yet. Words, Speak and Progress work now. To talk with Camille, add an API key in",
+behind:"day(s) behind — do two lessons today to catch up", ahead:"day(s) ahead", ontrack:"On track",
+grammarWk:"This week's grammar", canBy:"By Sunday you can", session:"Today's session",
+s1:"Warm-up: flashcards", s2:"Speak: repeat this week's phrases", s3:"Lesson with Camille", s4:"Listen: one episode (InnerFrench / Easy French / TV5Monde)", s5:"Write 3 sentences about your day → Camille checks",
+start:"Start", markDone:"Mark lesson done", doneToday:"Lesson done", keyPhrases:"This week's phrases", due:"due", checkpoint:"Sunday checkpoint: free conversation + fix all of this week's mistakes",
+modeLesson:"Today's lesson", modeFree:"Free chat", modeRole:"Role-play", modeReview:"My mistakes", modeWrite:"Check my writing", modeExam:"Mock exam",
+newSession:"New session", speakReplies:"Speak replies", showTr:"Show translation", typeHere:"Type or speak in French… (Enter = send)", pasteHere:"Paste your French text here…", send:"Send",
+chatEmpty:"Choose a mode and press New session. Camille starts the conversation. Press the mic button to answer out loud, or type. Every mistake is saved on your Progress page.",
+typing:"Camille is typing…", corrections:"Corrections", perfect:"Parfait — no mistakes!", native:"How a French person says it", yourMsg:"Your message", listen:"Listen", slow:"Slow",
+drillTitle:"Speak & repeat (shadowing)", drillHow:"1. Listen  2. Repeat 2–3 times together with the voice  3. Press the mic and say it once. 70% or more earns XP. Words in red: say those again.",
+next:"Next", heard:"I heard", recent:"Recent tries", phrase:"Phrase", youSaid:"You said", score:"Score", exc:"Excellent! Sounds French", good:"Good! Repeat once more.", low:"Play it slowly and repeat the red words one by one.",
+cardsTitle:"Flashcards", allDone:"All done for today", again:"Again", got:"I knew it", reveal:"Show answer", sayFirst:"Say it out loud first, then check", frEn:"French → meaning", enFr:"Meaning → French (harder)",
+deck:"Deck strength", box:"Box", mastered:"mastered", addCard:"Add",
+planDone:"Days done", hours:"Time practised", acc:"Speaking accuracy", pron:"Pronunciation", words:"Words", openM:"Open mistakes", convos:"Messages to Camille",
+journey:"Level journey", target12:"12-week target: start of B1. B2 is the next goal.", byWeek:"Speaking score by week", whereWrong:"Where you go wrong", drillMistakes:"Practise my mistakes",
+activity:"12-week activity", mlog:"Mistake log", date:"Date", correct:"Correct", why:"Why", type:"Type", gotit:"Fixed", noMistakes:"No open mistakes", talkFirst:"Talk to Camille — your mistakes are grouped here by type.",
+plan12:"12-week plan (A1 → B1)", startDate:"Start date", phase2:"After 12 weeks: B1 → B2", reality:"Reality check: A1 ≈ 80–100 h, A2 ≈ 180–200 h, B1 ≈ 350–400 h, B2 ≈ 550–650 h of study. At 45–90 min a day, 12 weeks gives a solid A2 and the start of B1 for speaking. C1 comes from living and working in French.",
+legend:"Colour code", masc:"masculine (le / un)", fem:"feminine (la / une)", prLegend:"Hindi pronunciation key",
+setAI:"Connect Camille (AI teacher)", status:"Status", connected:"Connected", notConn:"Not connected", keyHelp:"Get a key at console.anthropic.com → API Keys (pay as you go; a 30-min chat costs only a few rupees). The key stays only in this browser.", save:"Save",
+setLook:"Look & feel", theme:"Theme", light:"Paris", dark:"Midnight", font:"Reading font", size:"Text size", setVoice:"Voice", voice:"French voice", speed:"Speed", test:"Test",
+setLearn:"Learning", explain:"Explanations in", goal:"Daily goal (minutes)", showPr:"Show Hindi pronunciation", backup:"Backup", export:"Export progress", import:"Import", reset:"Reset this learner",
+friendsTitle:"Learn with friends", shareApp:"1. Send the app to a friend", shareAppHow:"Download a fresh copy (your progress is NOT inside it) and send it on WhatsApp or email. Your friend opens it in Chrome and creates their own profile.", downloadCopy:"Download app copy", waMsg:"WhatsApp message",
+sameDevice:"2. Same laptop? Add another learner", addLearner:"Add learner", board:"3. Friends leaderboard", boardHow:"Copy your progress code and send it to your friend. Paste their code here to compare.", copyCode:"Copy my code", pasteCode:"Paste friend's code", addFriend:"Add",
+name:"Name", days:"Days",
+whoLearn:"Who's learning?", switchUser:"Switch learner", newLearner:"New learner",
+ob1:"Bonjour ! Let's set up your French coach", obName:"What's your name?", obLang:"Which language should I explain in?", obLevel:"How much French do you know?", obGoal:"Why are you learning?", obMin:"How many minutes a day?", obAbout:"Tell Camille about yourself (optional)", obAboutPh:"e.g. I work in operations in Bangalore, moving to France in 2027, love cricket",
+lv0:"Nothing yet", lv0d:"Start from zero", lv1:"A little (A1)", lv1d:"I know greetings & basics", lv2:"Some (A2)", lv2d:"I can make simple sentences",
+g1:"Study in France", g2:"Work / career", g3:"Travel", g4:"Just for fun", continue:"Continue", back:"Back", letsgo:"Let's start!",
+pr1:"ग़ = French R (from the throat)", pr2:"ँ = nasal, don't say the n", pr3:"झ़ = soft j (like s in ‘measure’)", pr4:"ü = say ई with lips rounded like ऊ",
+tipsTitle:"Tips & tricks", tip:"Tip", how:"How", copied:"Copied", badCode:"That code doesn't look right.",
+vsNeedChrome:"Voice input needs Google Chrome or Edge (laptop or Android). Or type instead.", micBlocked:"Microphone blocked — allow mic access for this page."},
+hi:{today:"आज", tutor:"बात करो", drill:"बोलो", cards:"शब्द", dash:"प्रगति", plan:"प्लान", tips:"टिप्स", friends:"दोस्त", set:"सेटिंग",
+streak:"दिन लगातार", streakK:"लगातार", you:"आप", thMin:"मिनिमल", thSage:"सेज (हरा)", thLav:"लैवेंडर", min:"मिनट", xp:"XP", week:"हफ़्ता", day:"दिन", of:"में से",
+noAI:"कैमिल (AI टीचर) अभी कनेक्ट नहीं है। शब्द, बोलो और प्रगति अभी चलते हैं। कैमिल से बात करने के लिए API key डालें —",
+behind:"दिन पीछे — आज दो लेसन करके बराबर करें", ahead:"दिन आगे", ontrack:"सही रास्ते पर",
+grammarWk:"इस हफ़्ते का ग्रामर", canBy:"रविवार तक आप कर पाएँगे", session:"आज का सेशन",
+s1:"वॉर्म-अप: फ़्लैशकार्ड", s2:"बोलो: इस हफ़्ते के वाक्य दोहराओ", s3:"कैमिल के साथ लेसन", s4:"सुनो: एक एपिसोड (InnerFrench / Easy French / TV5Monde)", s5:"अपने दिन के बारे में 3 वाक्य लिखो → कैमिल चेक करेगी",
+start:"शुरू करो", markDone:"लेसन पूरा", doneToday:"लेसन पूरा", keyPhrases:"इस हफ़्ते के वाक्य", due:"बाकी", checkpoint:"रविवार चेकपॉइंट: खुली बातचीत + इस हफ़्ते की सारी ग़लतियाँ सुधारो",
+modeLesson:"आज का लेसन", modeFree:"खुली बातचीत", modeRole:"रोल-प्ले", modeReview:"मेरी ग़लतियाँ", modeWrite:"मेरा लिखा चेक करो", modeExam:"मॉक परीक्षा",
+newSession:"नया सेशन", speakReplies:"जवाब बोलकर सुनाओ", showTr:"अनुवाद दिखाओ", typeHere:"फ़्रेंच में लिखो या बोलो… (Enter = भेजो)", pasteHere:"अपना फ़्रेंच टेक्स्ट यहाँ डालो…", send:"भेजो",
+chatEmpty:"मोड चुनें और ‘नया सेशन’ दबाएँ। कैमिल बात शुरू करेगी। माइक बटन दबाकर बोलें, या टाइप करें। हर ग़लती आपके प्रगति पेज पर सेव होगी।",
+typing:"कैमिल लिख रही है…", corrections:"सुधार", perfect:"Parfait — कोई ग़लती नहीं!", native:"फ़्रेंच लोग ऐसे बोलते हैं", yourMsg:"आपका मैसेज", listen:"सुनो", slow:"धीरे",
+drillTitle:"सुनो और दोहराओ (शैडोइंग)", drillHow:"1. सुनो  2. आवाज़ के साथ-साथ 2–3 बार दोहराओ  3. माइक दबाकर एक बार बोलो। 70% या ज़्यादा = XP। लाल शब्द दोबारा बोलो।",
+next:"अगला", heard:"मैंने सुना", recent:"हाल की कोशिशें", phrase:"वाक्य", youSaid:"आपने कहा", score:"स्कोर", exc:"बहुत बढ़िया! बिल्कुल फ़्रेंच जैसा", good:"अच्छा! एक बार और दोहराओ।", low:"‘धीरे’ वाला सुनो, लाल शब्द एक-एक करके बोलो।",
+cardsTitle:"फ़्लैशकार्ड", allDone:"आज के सारे कार्ड हो गए", again:"फिर से", got:"आता था", reveal:"जवाब देखो", sayFirst:"पहले ज़ोर से बोलो, फिर चेक करो", frEn:"फ़्रेंच → मतलब", enFr:"मतलब → फ़्रेंच (कठिन)",
+deck:"शब्दों की पकड़", box:"बॉक्स", mastered:"पक्का", addCard:"जोड़ो",
+planDone:"पूरे दिन", hours:"अभ्यास का समय", acc:"बोलने में सटीकता", pron:"उच्चारण", words:"शब्द", openM:"बाकी ग़लतियाँ", convos:"कैमिल को मैसेज",
+journey:"लेवल का सफ़र", target12:"12 हफ़्ते का लक्ष्य: B1 की शुरुआत। अगला लक्ष्य B2।", byWeek:"हफ़्ते के हिसाब से बोलने का स्कोर", whereWrong:"आप कहाँ ग़लती करते हैं", drillMistakes:"मेरी ग़लतियों का अभ्यास",
+activity:"12 हफ़्ते की गतिविधि", mlog:"ग़लतियों की सूची", date:"तारीख़", correct:"सही", why:"क्यों", type:"प्रकार", gotit:"सुधर गया", noMistakes:"कोई बाकी ग़लती नहीं", talkFirst:"कैमिल से बात करें — आपकी ग़लतियाँ यहाँ प्रकार के हिसाब से दिखेंगी।",
+plan12:"12 हफ़्ते का प्लान (A1 → B1)", startDate:"शुरू की तारीख़", phase2:"12 हफ़्ते के बाद: B1 → B2", reality:"सच्चाई: A1 ≈ 80–100 घंटे, A2 ≈ 180–200, B1 ≈ 350–400, B2 ≈ 550–650 घंटे पढ़ाई। रोज़ 45–90 मिनट से 12 हफ़्ते में पक्का A2 और बोलने में B1 की शुरुआत। C1 फ़्रेंच में रहने और काम करने से आता है।",
+legend:"रंग का मतलब", masc:"पुल्लिंग (le / un)", fem:"स्त्रीलिंग (la / une)", prLegend:"हिंदी उच्चारण संकेत",
+setAI:"कैमिल (AI टीचर) कनेक्ट करें", status:"स्थिति", connected:"कनेक्टेड", notConn:"कनेक्ट नहीं", keyHelp:"console.anthropic.com → API Keys से key लें (जितना इस्तेमाल, उतना पैसा; 30 मिनट की बातचीत कुछ ही रुपये की)। Key सिर्फ़ इसी ब्राउज़र में रहती है।", save:"सेव करो",
+setLook:"दिखावट", theme:"थीम", light:"पेरिस", dark:"मिडनाइट", font:"पढ़ने का फ़ॉन्ट", size:"अक्षर का आकार", setVoice:"आवाज़", voice:"फ़्रेंच आवाज़", speed:"गति", test:"टेस्ट",
+setLearn:"पढ़ाई", explain:"समझाने की भाषा", goal:"रोज़ का लक्ष्य (मिनट)", showPr:"हिंदी उच्चारण दिखाओ", backup:"बैकअप", export:"प्रगति एक्सपोर्ट करो", import:"इम्पोर्ट", reset:"इस लर्नर को रीसेट करो",
+friendsTitle:"दोस्तों के साथ सीखो", shareApp:"1. ऐप दोस्त को भेजो", shareAppHow:"नई कॉपी डाउनलोड करें (इसमें आपकी प्रगति नहीं है) और WhatsApp या ईमेल पर भेजें। दोस्त इसे Chrome में खोलकर अपनी प्रोफ़ाइल बनाएगा।", downloadCopy:"ऐप कॉपी डाउनलोड करो", waMsg:"WhatsApp मैसेज",
+sameDevice:"2. एक ही लैपटॉप? दूसरा लर्नर जोड़ो", addLearner:"लर्नर जोड़ो", board:"3. दोस्तों का लीडरबोर्ड", boardHow:"अपना प्रगति कोड कॉपी करके दोस्त को भेजें। उनका कोड यहाँ डालकर तुलना करें।", copyCode:"मेरा कोड कॉपी करो", pasteCode:"दोस्त का कोड डालो", addFriend:"जोड़ो",
+name:"नाम", days:"दिन",
+whoLearn:"कौन सीख रहा है?", switchUser:"लर्नर बदलो", newLearner:"नया लर्नर",
+ob1:"Bonjour ! चलिए आपका फ़्रेंच कोच सेट करें", obName:"आपका नाम क्या है?", obLang:"मैं किस भाषा में समझाऊँ?", obLevel:"आपको कितनी फ़्रेंच आती है?", obGoal:"आप फ़्रेंच क्यों सीख रहे हैं?", obMin:"रोज़ कितने मिनट?", obAbout:"कैमिल को अपने बारे में बताइए (वैकल्पिक)", obAboutPh:"जैसे: मैं बेंगलुरु में काम करता हूँ, 2027 में फ़्रांस जा रहा हूँ, क्रिकेट पसंद है",
+lv0:"बिल्कुल नहीं", lv0d:"ज़ीरो से शुरू", lv1:"थोड़ी (A1)", lv1d:"नमस्ते और बेसिक आते हैं", lv2:"कुछ (A2)", lv2d:"छोटे वाक्य बना लेता हूँ",
+g1:"फ़्रांस में पढ़ाई", g2:"नौकरी / करियर", g3:"घूमना", g4:"बस शौक़ से", continue:"आगे", back:"पीछे", letsgo:"चलो शुरू करें!",
+pr1:"ग़ = फ़्रेंच R (गले से)", pr2:"ँ = नाक से, n मत बोलो", pr3:"झ़ = हल्का ‘ज’ (measure की ‘s’ जैसा)", pr4:"ü = होंठ ‘ऊ’ जैसे गोल करके ‘ई’ बोलो",
+tipsTitle:"टिप्स और ट्रिक्स", tip:"टिप", how:"कैसे", copied:"कॉपी हो गया", badCode:"यह कोड सही नहीं लग रहा।",
+vsNeedChrome:"बोलकर लिखने के लिए Google Chrome या Edge चाहिए (लैपटॉप या Android)। या टाइप करें।", micBlocked:"माइक ब्लॉक है — इस पेज को माइक की अनुमति दें।"}
+};
+
+/* ================= STORAGE / PROFILES ================= */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const todayStr=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return todayStr(d)};
+const diffDays=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+function newProfile(o){return Object.assign({id:"p"+Date.now().toString(36),name:"",lang:"en",level:0,goal:"study",about:"",start:todayStr(),done:{},minutes:{},xp:0,mistakes:[],cards:[],drills:[],scores:[],chat:[],turns:0,mode:"lesson",scen:0,friends:{},
+ s:{rate:0.9,voice:"",goalMin:45,showPr:true,autoSpeak:true,showTr:false,theme:"paris",font:"lexend",size:17}},o||{})}
+let DEV=store.get("fc2_device",{key:"",model:"claude-sonnet-5-5",profiles:[],active:null});
+let P=null;
+function loadP(id){const p=store.get("fc2_p_"+id,null);if(!p)return null;const d=newProfile();p.s=Object.assign(d.s,p.s||{});return Object.assign(d,p)}
+function save(){if(P)store.set("fc2_p_"+P.id,P);store.set("fc2_device",DEV)}
+// migrate v1 data (single learner)
+(function(){const old=store.get("abhi_french_coach_v1",null);if(old&&!DEV.profiles.length){const p=newProfile({name:"Abhi",lang:"en",level:1,goal:"study",start:old.start||todayStr(),done:old.done||{},minutes:old.minutes||{},xp:old.xp||0,
+ mistakes:old.mistakes||[],cards:(old.cards||[]).map(c=>({...c,hi:"",pr:""})),drills:old.drills||[],scores:old.scores||[],turns:old.turns||0});
+ if(old.settings&&old.settings.key)DEV.key=old.settings.key;DEV.profiles.push({id:p.id,name:p.name});DEV.active=p.id;P=p;save()}})();
+if(!P&&DEV.active)P=loadP(DEV.active);
+const t=k=>(TX[P&&P.lang==="hi"?"hi":"en"][k]??TX.en[k]??k);
+const L=()=>P&&P.lang==="hi"?"hi":"en";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sp=(s,r)=>`onclick="event.stopPropagation();speak(${esc(JSON.stringify(s))}${r?","+r:""})"`;
+const nm=s=>s.replace(/\{N\}/g,P?P.name:"");
+const meaning=o=>L()==="hi"?(o.hi||o.en):o.en;
+const showPr=()=>P.lang==="en"?!!P.s.showPrEn:!!P.s.showPr;
+function gender(fr){const s=fr.toLowerCase();if(/\(f\)/.test(s)||/^(la|une)\s/.test(s))return"f";if(/\(m\)/.test(s)||/^(le|un)\s/.test(s))return"m";return""}
+function frHTML(fr){const g=gender(fr);return`<span class="frt ${g}">${esc(fr)}</span>${g?`<span class="gchip ${g}">${g==="m"?"masc.":"fém."}</span>`:""}`}
+
+/* ================= HELPERS ================= */
+const dayId=(w,d)=>"w"+w+"d"+d;
+function firstOpen(){for(const W of WEEKS)for(let d=1;d<=7;d++)if(!P.done[dayId(W.w,d)])return{w:W.w,d};return{w:12,d:7}}
+const curWeek=()=>WEEKS[firstOpen().w-1];
+const wk=W=>W[L()];
+const dayTitle=(W,d)=>d===7?t("checkpoint"):wk(W).days[d-1];
+function addXP(n){P.xp+=n;save();header()}
+const BOX=[0,0,1,3,7,14,30];
+function addCard(o,src){if(!o.fr||P.cards.some(c=>c.fr.toLowerCase()===o.fr.toLowerCase()))return false;P.cards.push({fr:o.fr,en:o.en||"",hi:o.hi||"",pr:o.pr||"",box:1,due:todayStr(),src:src||"Camille"});return true}
+function ensureCards(){const cw=curWeek().w;WEEKS.filter(W=>W.w<=cw).forEach(W=>W.vo.forEach(v=>addCard(v,t("week")+" "+W.w)))}
+const dueCards=()=>{const d=todayStr();return P.cards.filter(c=>c.due<=d)};
+function streak(){let n=0,d=todayStr();if((P.minutes[d]||0)<5)d=addDays(d,-1);while((P.minutes[d]||0)>=5){n++;d=addDays(d,-1)}return n}
+function confetti(){const c=document.createElement("div");c.className="confetti";for(let i=0;i<28;i++){const s=document.createElement("span");s.style.background=["var(--brand)","var(--brand2)","#F2C94C","#9AD1B5","#C9B8F5"][i%5];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.6+"s";c.appendChild(s)}document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+const THEMES=[["paris","#FBF7EE","#2F3F9E","light"],["minimal","#FFFFFF","#18181B","thMin"],["sage","#F1F4EF","#2F6B4F","thSage"],["lavender","#F5F3FA","#5B4BB7","thLav"],["midnight","#12151F","#A5B4FC","dark"]];
+function applyLook(){const r=document.documentElement;if(P){if(P.s.theme==="light")P.s.theme="paris";if(P.s.theme==="dark")P.s.theme="midnight"}r.dataset.theme=P?P.s.theme:"paris";r.dataset.font=P?P.s.font:"lexend";r.style.setProperty("--fs",(P?P.s.size:17)+"px");r.lang=P&&P.lang==="hi"?"hi":"en"}
+
+/* ================= SPEECH ================= */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang))}catch(e){return[]}};
+function frVoice(){const vs=voices();return vs.find(v=>v.name===P.s.voice)||vs.find(v=>v.lang==="fr-FR"&&/Google|Amélie|Thomas|Denise|Henri|Audrey|Marie|Julie/i.test(v.name))||vs.find(v=>v.lang==="fr-FR")||vs[0]}
+function speak(txt,rate){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/\[voice\]\s*/,""));u.lang="fr-FR";u.rate=rate||P.s.rate;const v=frVoice();if(v)u.voice=v;speechSynthesis.speak(u);act()}catch(e){}}
+let rec=null;
+function listen(btn,onText,onEnd){
+ if(!SR){alert(t("vsNeedChrome"));return}
+ if(rec){rec.stop();return}
+ rec=new SR();rec.lang="fr-FR";rec.interimResults=true;rec.continuous=false;btn.classList.add("live");
+ rec.onresult=e=>{let s="";for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;onText(s);act()};
+ rec.onerror=e=>{if(e.error==="not-allowed")alert(t("micBlocked"))};
+ rec.onend=()=>{btn.classList.remove("live");rec=null;onEnd&&onEnd()};
+ try{rec.start()}catch(e){btn.classList.remove("live");rec=null}
+}
+
+/* ================= TIME TRACKING ================= */
+let lastAct=Date.now();const act=()=>lastAct=Date.now();
+["click","keydown","touchstart"].forEach(ev=>addEventListener(ev,act,{passive:true}));
+setInterval(()=>{if(P&&!document.hidden&&Date.now()-lastAct<120000){const d=todayStr();P.minutes[d]=(P.minutes[d]||0)+0.25;save();header()}},15000);
+
+/* ================= AI (Camille) ================= */
+const aiMode=()=>(window.claude&&typeof window.claude.complete==="function")?"builtin":DEV.key?"key":"none";
+function systemPrompt(){
+ const W=curWeek(),o=firstOpen(),E=W.en;
+ const lang=P.lang==="hi"?"Explain EVERYTHING (explanations, 'why', tips, translation) in simple Hindi written in Devanagari. Keep French words in French. Do not use English sentences; a few very common English words are OK."
+  :P.lang==="hinglish"?"Explain everything in Hinglish (Hindi in Roman script mixed with simple English, like an Indian teacher talks). translation and why fields in Hinglish."
+  :"Explain in simple, short English (easy words, short sentences).";
+ const recentM=P.mistakes.filter(m=>!m.fixed).slice(-12).map(m=>`"${m.you}" → "${m.correct}" (${m.type})`).join("; ");
+ const scen=SCEN[P.scen||0][0];
+ const tasks={
+  lesson:`MODE: LESSON. Teach today's lesson: Week ${W.w} (${W.lvl}) "${E.title}", Day ${o.d}: "${o.d===7?"weekly checkpoint conversation + review":E.days[o.d-1]}". Grammar focus: ${E.grammar}. Teach in tiny steps: one small point with French examples, then immediately make the learner produce French (translate, answer, repeat a sentence). One step per reply. After ~8–10 exchanges give a 3-question mini quiz, then say "Leçon terminée !".`,
+  free:`MODE: FREE CONVERSATION. Chat naturally about the learner's life, work, family, food, plans, hobbies. React, share, ask one follow-up question each time. Stay within level ${W.lvl}.`,
+  role:`MODE: ROLE-PLAY. Scenario: "${scen}". You play the French person, in character, natural native French adapted to ${W.lvl}. Start the scene yourself. Corrections go only in the corrections field. After ~10 turns end the scene and give feedback in native_tip.`,
+  review:`MODE: MISTAKE REVIEW. Learner's recent mistakes: ${recentM||"none yet — use typical mistakes for this level"}. Drill them one by one: give a prompt that forces the correct form, check, move on.`,
+  write:`MODE: WRITING CHECK. The learner pastes French text. Correct EVERY error in corrections, put a fully corrected natural version in native_tip, and in reply give short encouragement + one question about the text.`,
+  exam:`MODE: DELF-STYLE ORAL EXAM, level ${W.lvl}. Be the examiner: 1) questions about themselves, 2) a role-play, 3) an opinion monologue. One question at a time. At the end give an estimated CEFR level and a score /25 in native_tip.`};
+ return `You are "Camille", a warm, encouraging native Parisian French teacher giving a 1-on-1 lesson, like a great private tutor.
+LEARNER: ${P.name}. Native language: Hindi (Indian learner). Starting level: ${["complete beginner","A1","A2"][P.level]}. Goal: ${P.goal}. About them: ${P.about||"—"}.
+Programme position: Week ${W.w}/12, level ${W.lvl}, theme "${E.title}".
+
+${tasks[P.mode]||tasks.lesson}
+
+LANGUAGE OF EXPLANATION: ${lang}
+TEACHING RULES:
+- Correct EVERY mistake in the learner's last message (grammar, gender, conjugation, word choice, word order, tu/vous, unnatural phrasing). Be precise and kind. If they wrote in Hindi/English, give the French they should say as a correction of type "vocab".
+- Messages starting with [voice] came from speech-to-text: ignore missing accents, capitals and punctuation.
+- Always give how a native would naturally say it in native_tip (include informal spoken forms where useful).
+- Level control: A1 = very short French sentences with lots of support in the explanation language. A2 = mostly French. B1 = French only except grammar explanations.
+- Indian learners: use comparisons with Hindi when helpful (e.g. French gender is like Hindi gender, but often different: "la voiture" is feminine like "गाड़ी"). ${P.lang!=="en"||P.s.showPrEn?"For new or tricky words add a Devanagari pronunciation hint (ग़ = French R, ँ = nasal, झ़ = soft j, ü = French u), e.g. bonjour (बोंझूग़).":""}
+- End "reply" with ONE question or task so the learner keeps speaking. Keep "reply" under 70 words.
+
+OUTPUT: ONLY a valid JSON object, no markdown fences:
+{"reply":"what you say (French; plus explanation-language support only at A1)","translation":"translation of reply into the explanation language","corrections":[{"you":"learner's wrong words","correct":"correct French","why":"short reason in the explanation language","type":"grammar|conjugation|gender|vocab|word order|spelling|register|pronunciation"}],"native_tip":"natural native version / tip, or empty","new_words":[{"fr":"word WITH article (le/la/un/une)","meaning":"meaning in the explanation language","pr":"Devanagari pronunciation"}],"score":0-10 rating of the learner's last message, or null}
+corrections = [] if no mistakes (then praise). new_words: max 3.`;
+}
+async function callAI(){
+ const sys=systemPrompt();
+ const hist=P.chat.slice(-18).filter(m=>m.role!=="sys").map(m=>({role:m.role==="u"?"user":"assistant",content:m.role==="u"?m.text:(m.raw||"")}));
+ if(!hist.length||hist[0].role!=="user")hist.unshift({role:"user",content:"[Start the session now.]"});
+ const mode=aiMode();
+ if(mode==="builtin")return await window.claude.complete(sys+"\n\nCONVERSATION SO FAR:\n"+hist.map(h=>(h.role==="user"?"LEARNER: ":"CAMILLE (json): ")+h.content).join("\n")+"\n\nReply as Camille with ONLY the JSON object.");
+ if(mode==="key"){
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":DEV.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:DEV.model,max_tokens:1000,system:sys,messages:hist})});
+  const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
+  return j.content.map(c=>c.text||"").join("");
+ }
+ throw new Error("NOAI");
+}
+function parseJSON(s){try{const a=s.indexOf("{"),b=s.lastIndexOf("}");return JSON.parse(s.slice(a,b+1))}catch(e){return{reply:s,translation:"",corrections:[],native_tip:"",new_words:[],score:null}}}
+
+/* ================= NAV ================= */
+const TABS=[["today","home"],["tutor","chat"],["drill","mic"],["cards","cards"],["dash","chart"],["plan","map"],["friends","users"],["tips","bulb"],["set","sliders"]];
+let tab="today";
+function nav(){const mob=innerWidth<=720;const list=mob?TABS.filter(x=>["today","tutor","drill","cards","dash","set"].includes(x[0])):TABS;
+ $("#nav").innerHTML=list.map(([k,ic])=>`<button class="${k===tab?"on":""}" onclick="go('${k}')"><span class="ic">${icon(ic)}</span>${t(k)}</button>`).join("")}
+addEventListener("resize",()=>P&&nav());
+function go(k){tab=k;closeMenu();nav();({today,tutor,drill,cards,dash,plan,friends,tips,set})[k]();scrollTo(0,0)}
+function header(){if(!P)return;const m=Math.round(P.minutes[todayStr()]||0);
+ $("#hStreak").innerHTML=icon("flame")+" "+streak()+" "+t("streak");$("#hToday").innerHTML=icon("clock")+" "+m+"/"+P.s.goalMin+" "+t("min");
+ $("#hXP").innerHTML=icon("star")+" "+P.xp+" XP";$("#hUser").innerHTML=icon("user")+" "+esc(P.name)+" "+icon("down")}
+function userMenu(){if($(".menu")){closeMenu();return}const d=document.createElement("div");d.className="menu";
+ d.innerHTML=`<div class="small muted" style="padding:6px 12px">${t("switchUser")}</div>${DEV.profiles.map(p=>`<button onclick="switchTo('${p.id}')">${p.id===P.id?icon("check"):""}${esc(p.name)}</button>`).join("")}<button onclick="onboard()">${icon("plus")} ${t("newLearner")}</button><button onclick="go('friends')">${icon("users")} ${t("friends")}</button><button onclick="go('plan')">${icon("map")} ${t("plan")}</button><button onclick="go('tips')">${icon("bulb")} ${t("tips")}</button><button onclick="go('set')">${icon("drop")} ${t("theme")}</button>`;document.body.appendChild(d)}
+function closeMenu(){const m=$(".menu");if(m)m.remove()}
+function switchTo(id){const p=loadP(id);if(!p)return;P=p;DEV.active=id;save();applyLook();closeMenu();ensureCards();header();go("today")}
+
+/* ================= ONBOARDING ================= */
+let OB=null;
+function onboard(){closeMenu();OB={step:0,name:"",lang:"hi",level:0,goal:"study",goalMin:45,about:""};obRender()}
+function obRender(){
+ const T=TX[OB.lang==="hi"?"hi":"en"],s=OB.step,o=(k,v,l,d)=>`<button class="opt ${OB[k]===v?"on":""}" onclick="OB.${k}=${JSON.stringify(v).replace(/"/g,"&quot;")};obRender()"><b>${l}</b>${d?`<span class="small muted">${d}</span>`:""}</button>`;
+ let body="";
+ if(s===0)body=`<h2>${T.obLang}</h2><div class="opts">${o("lang","hi","हिंदी","सब कुछ हिंदी में समझाया जाएगा")}${o("lang","hinglish","Hinglish","Hindi + English mix, Roman script mein")}${o("lang","en","English","Explanations in simple English")}</div>`;
+ if(s===1)body=`<h2>${T.obName}</h2><input id="obn" style="width:100%;font-size:1.1rem" value="${esc(OB.name)}" placeholder="${T.name}" oninput="OB.name=this.value">`;
+ if(s===2)body=`<h2>${T.obLevel}</h2><div class="opts">${o("level",0,T.lv0,T.lv0d)}${o("level",1,T.lv1,T.lv1d)}${o("level",2,T.lv2,T.lv2d)}</div>`;
+ if(s===3)body=`<h2>${T.obGoal}</h2><div class="opts">${o("goal","study",T.g1)}${o("goal","work",T.g2)}${o("goal","travel",T.g3)}${o("goal","fun",T.g4)}</div><h2 style="margin-top:14px">${T.obMin}</h2><div class="opts" style="grid-template-columns:repeat(5,1fr)">${[20,30,45,60,90].map(m=>o("goalMin",m,m)).join("")}</div>`;
+ if(s===4)body=`<h2>${T.obAbout}</h2><textarea id="oba" placeholder="${T.obAboutPh}" oninput="OB.about=this.value">${esc(OB.about)}</textarea>`;
+ $("#layer").innerHTML=`<div class="modalbg"><div class="modal"><div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div>
+ <div style="font-size:1.25rem;font-weight:700;margin-bottom:12px">${T.ob1}</div>${body}
+ <div style="display:flex;gap:10px;justify-content:space-between;margin-top:18px">
+ ${s>0?`<button class="btn ghost" onclick="OB.step--;obRender()">${T.back}</button>`:(P?`<button class="btn ghost" onclick="$('#layer').innerHTML=''">${icon("x")}</button>`:"<span></span>")}
+ <button class="btn big" onclick="obNext()">${s<4?T.continue:T.letsgo}</button></div></div></div>`;
+ const n=$("#obn");if(n)n.focus();
+}
+function obNext(){if(OB.step===1&&!OB.name.trim()){$("#obn").focus();return}
+ if(OB.step<4){OB.step++;obRender();return}
+ const p=newProfile({name:OB.name.trim(),lang:OB.lang,level:OB.level,goal:OB.goal,about:OB.about.trim()});p.s.goalMin=OB.goalMin;
+ if(OB.level>=1){for(let d=1;d<=7;d++)p.done[dayId(1,d)]="skip"}
+ if(OB.level>=2){for(let w=2;w<=4;w++)for(let d=1;d<=7;d++)p.done[dayId(w,d)]="skip"}
+ DEV.profiles.push({id:p.id,name:p.name});DEV.active=p.id;P=p;save();$("#layer").innerHTML="";applyLook();ensureCards();save();header();go("today");confetti()}
+
+/* ================= TODAY ================= */
+function today(){
+ const o=firstOpen(),W=WEEKS[o.w-1],id=dayId(o.w,o.d);
+ const planDay=diffDays(P.start,todayStr()),myDay=Object.values(P.done).filter(v=>v!=="skip").length,gap=planDay-myDay;
+ const due=dueCards().length,m=Math.round(P.minutes[todayStr()]||0),pct=Math.min(100,Math.round(100*m/P.s.goalMin));
+ const st=gap>0?`<span style="color:var(--bad)">${gap} ${t("behind")}</span>`:gap<0?`<span style="color:var(--ok)">${-gap} ${t("ahead")}</span>`:`<span style="color:var(--ok)">${t("ontrack")}</span>`;
+ const step=(n,label,time,btn)=>`<div class="step"><div class="num">${n}</div><div>${label}<div class="small muted">${time} ${t("min")}</div></div>${btn||""}</div>`;
+ $("#main").innerHTML=`
+ ${aiMode()==="none"?`<div class="notice">${icon("alert")} <span>${t("noAI")} <a href="#" onclick="go('set');return false">${t("set")}</a>.</span></div>`:""}
+ <div class="card"><div class="hero"><div class="ring" style="--p:${pct}"><div>${m}<small>/ ${P.s.goalMin} ${t("min")}</small></div></div>
+ <div style="flex:1;min-width:220px"><div class="small muted">${t("week")} ${W.w} · ${t("day")} ${o.d}/7 · <span class="tag ${W.lvl}">${W.lvl}</span> · ${st}</div>
+ <h2 style="margin:6px 0 4px;font-size:1.3rem">${esc(wk(W).title)}</h2><div>${esc(dayTitle(W,o.d))}</div>
+ <div class="small muted" style="margin-top:6px">${icon("book")} ${t("grammarWk")}: ${esc(wk(W).grammar)}<br>${icon("target")} ${t("canBy")}: ${esc(wk(W).can)}</div></div></div></div>
+ <div class="card steps"><h2>${t("session")}</h2>
+ ${step(1,`${t("s1")} — <b>${due}</b> ${t("due")}`,10,`<button class="btn ghost" onclick="go('cards')">${t("start")}</button>`)}
+ ${step(2,t("s2"),10,`<button class="btn ghost" onclick="go('drill')">${t("start")}</button>`)}
+ ${step(3,`${t("s3")}: <i>${esc(dayTitle(W,o.d))}</i>`,Math.max(10,P.s.goalMin-30),`<button class="btn" onclick="startMode('${o.d===7?"exam":"lesson"}')">${icon("play")} ${t("start")}</button>`)}
+ ${step(4,t("s4"),10,`<span class="muted" style="padding:0 12px">${icon("headph")}</span>`)}
+ ${step(5,t("s5"),5,`<button class="btn ghost" onclick="startMode('write')">${icon("pen")}</button>`)}
+ <div style="margin-top:14px"><button class="btn green big" onclick="completeDay('${id}')">${icon("check")} ${t("markDone")} (+20 XP)</button></div></div>
+ <div class="card"><h2>${t("keyPhrases")}</h2>${phraseTable(W.ph)}</div>`;
+}
+function phraseTable(list){return`<table>${list.map(p=>`<tr><td><span class="frt">${esc(nm(p.fr))}</span>${showPr()?`<div class="pr">${esc(nm(p.pr))}</div>`:""}<div class="mean">${esc(nm(meaning(p)))}</div></td><td style="width:90px;text-align:right"><button class="spk" ${sp(nm(p.fr))}>${icon("vol")}</button> <button class="spk" ${sp(nm(p.fr),0.6)}>${icon("slow")}</button></td></tr>`).join("")}</table>`}
+function completeDay(id){if(!P.done[id]||P.done[id]==="skip"){P.done[id]=todayStr();addXP(20);confetti()}ensureCards();save();today()}
+
+/* ================= TUTOR ================= */
+function startMode(m){P.mode=m;P.chat=[];save();tab="tutor";nav();tutor();send(null)}
+function tutor(){
+ const modes=[["lesson","modeLesson"],["free","modeFree"],["role","modeRole"],["review","modeReview"],["write","modeWrite"],["exam","modeExam"]];
+ $("#main").innerHTML=`<div class="card chatwrap">
+ <div class="toolbar">
+  <select onchange="P.mode=this.value;save();tutor()">${modes.map(([k,l])=>`<option value="${k}" ${P.mode===k?"selected":""}>${t(l)}</option>`).join("")}</select>
+  ${P.mode==="role"?`<select onchange="P.scen=+this.value;save()">${SCEN.map((s,i)=>`<option value="${i}" ${i===P.scen?"selected":""}>${esc(L()==="hi"?s[1]:s[0])}</option>`).join("")}</select>`:""}
+  <button class="btn" onclick="startMode(P.mode)">${icon("play")} ${t("newSession")}</button>
+  <label class="small"><input type="checkbox" ${P.s.autoSpeak?"checked":""} onchange="P.s.autoSpeak=this.checked;save()"> ${t("speakReplies")}</label>
+  <label class="small"><input type="checkbox" ${P.s.showTr?"checked":""} onchange="P.s.showTr=this.checked;save();renderChat()"> ${t("showTr")}</label>
+ </div>
+ <div id="chat"></div>
+ <div class="inputbar">
+  <button class="mic" id="micBtn" aria-label="Speak">${icon("mic")}</button>
+  <textarea id="inp" placeholder="${P.mode==="write"?t("pasteHere"):t("typeHere")}"></textarea>
+  <button class="btn" onclick="send($('#inp').value)">${t("send")}</button>
+ </div></div>`;
+ renderChat();
+ const inp=$("#inp");inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(inp.value)}});
+ let fromVoice=false;
+ $("#micBtn").onclick=()=>listen($("#micBtn"),s=>{inp.value=s;fromVoice=true},()=>{if(fromVoice&&inp.value.trim())send(inp.value,true);fromVoice=false});
+}
+function renderChat(){
+ const c=$("#chat");if(!c)return;
+ if(!P.chat.length){c.innerHTML=`<div class="msg sys">${t("chatEmpty")}</div>`;return}
+ c.innerHTML=P.chat.map((m,i)=>{
+  if(m.role==="u")return`<div class="msg u">${esc(m.text.replace(/^\[voice\]\s*/,""))}${m.voice?' <span style="opacity:.6">'+icon("mic")+'</span>':""}</div>`;
+  if(m.role==="sys")return`<div class="msg sys">${m.text}</div>`;
+  const d=m.data||{};
+  return`<div class="msg t" onclick="this.querySelector('.tr')&&this.querySelector('.tr').classList.toggle('hidden')"><div class="who">Camille</div>
+   <div class="fr">${esc(d.reply)}</div>${d.translation?`<div class="tr ${P.s.showTr?"":"hidden"}">${esc(d.translation)}</div>`:""}
+   <div><button class="mini" ${sp(d.reply||"")}>${icon("vol")} ${t("listen")}</button><button class="mini" ${sp(d.reply||"",0.65)}>${icon("slow")} ${t("slow")}</button></div>
+   ${(d.corrections&&d.corrections.length)?`<div class="corr"><b>${t("corrections")}</b>${d.corrections.map(x=>`<div>${icon("x","bad")} <span class="bad">${esc(x.you)}</span> → ${icon("check","good")} <span class="good">${esc(x.correct)}</span> <span class="tag">${esc(x.type)}</span><br><span class="muted">${esc(x.why)}</span></div>`).join("")}</div>`:(typeof d.score==="number"?`<div class="corr good">${icon("check")} ${t("perfect")}</div>`:"")}
+   ${d.native_tip?`<div class="tip">${icon("spark")} <b>${t("native")}:</b> ${esc(d.native_tip)}</div>`:""}
+   ${(d.new_words&&d.new_words.length)?`<div>${d.new_words.map(w=>`<span class="chip">${icon("plus")} <span class="${gender(w.fr)}">${esc(w.fr)}</span>${w.pr?` <span class="pr">${esc(w.pr)}</span>`:""} = ${esc(w.meaning||w.en||"")}</span>`).join("")}</div>`:""}
+   ${typeof d.score==="number"?`<div class="small muted" style="margin-top:5px">${t("yourMsg")}: ${d.score}/10</div>`:""}
+  </div>`}).join("");
+ c.scrollTop=c.scrollHeight;
+}
+let busy=false;
+async function send(text,voice){
+ if(busy)return;
+ if(text!==null){text=(text||"").trim();if(!text)return;P.chat.push({role:"u",text:(voice?"[voice] ":"")+text,voice:!!voice});const i=$("#inp");if(i)i.value=""}
+ if(aiMode()==="none"){P.chat.push({role:"sys",text:`${t("noAI")} <a href="#" onclick="go('set');return false">${t("set")}</a>.`});save();renderChat();return}
+ busy=true;P.chat.push({role:"sys",text:t("typing"),tmp:true});renderChat();
+ try{
+  const raw=await callAI();P.chat=P.chat.filter(m=>!m.tmp);
+  const d=parseJSON(raw);P.chat.push({role:"t",raw:JSON.stringify(d),data:d});
+  if(text!==null){P.turns++;addXP(10);
+   if(typeof d.score==="number")P.scores.push({date:todayStr(),s:d.score,w:curWeek().w});
+   (d.corrections||[]).forEach(x=>P.mistakes.push({date:todayStr(),w:curWeek().w,you:x.you,correct:x.correct,why:x.why,type:(x.type||"grammar").toLowerCase(),fixed:false}))}
+  (d.new_words||[]).forEach(w=>{const o={fr:w.fr,pr:w.pr};if(L()==="hi")o.hi=w.meaning;else o.en=w.meaning;addCard(o,"Camille")});
+  save();renderChat();if(P.s.autoSpeak&&d.reply)speak(d.reply);
+ }catch(e){P.chat=P.chat.filter(m=>!m.tmp);P.chat.push({role:"sys",text:icon("alert")+" "+esc(e.message)+" — "+t("keyHelp")});save();renderChat()}
+ busy=false;
+}
+
+/* ================= SPEAK DRILL ================= */
+let drillIdx=0;
+const drillPool=()=>{const cw=curWeek().w;return WEEKS.filter(W=>W.w<=cw).slice(-2).flatMap(W=>W.ph)};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function prLegend(){return`<div class="legend"><b>${t("prLegend")}:</b> <span>${t("pr1")}</span><span>${t("pr2")}</span><span>${t("pr3")}</span><span>${t("pr4")}</span></div>`}
+function drill(){
+ const pool=drillPool();drillIdx%=pool.length;const p=pool[drillIdx],fr=nm(p.fr);
+ const recent=P.drills.slice(-8).reverse();
+ $("#main").innerHTML=`<div class="card"><h2>${icon("mic")} ${t("drillTitle")}</h2><p class="small muted">${t("drillHow")}</p>${showPr()?prLegend():""}
+ <div class="flash"><div class="small muted">${drillIdx+1} / ${pool.length}</div><div class="bigw">${esc(fr)}</div>
+ ${showPr()?`<div class="pr" style="font-size:1.25rem;margin-top:6px">${esc(nm(p.pr))}</div>`:""}
+ <div class="ans muted">${esc(nm(meaning(p)))}</div>
+ <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
+  <button class="btn ghost" ${sp(fr)}>${icon("vol")} ${t("listen")}</button><button class="btn ghost" ${sp(fr,0.6)}>${icon("slow")} ${t("slow")}</button>
+  <button class="mic" id="dMic" style="width:68px;height:56px">${icon("mic")}</button>
+  <button class="btn ghost" onclick="drillIdx++;drill()">${t("next")} ${icon("arrow")}</button></div>
+ <div id="dRes" style="margin-top:18px;font-size:1.1rem"></div></div></div>
+ <div class="card"><h2>${t("recent")}</h2>${recent.length?`<table><tr><th>${t("phrase")}</th><th>${t("youSaid")}</th><th>${t("score")}</th></tr>${recent.map(r=>`<tr><td>${esc(r.phrase)}</td><td class="muted">${esc(r.heard)}</td><td><b style="color:${r.score>=70?"var(--ok)":"var(--bad)"}">${r.score>=70?icon("check"):icon("x")} ${r.score}%</b></td></tr>`).join("")}</table>`:`<p class="muted small">—</p>`}</div>`;
+ let heard="";
+ $("#dMic").onclick=()=>listen($("#dMic"),s=>{heard=s;$("#dRes").innerHTML=`<span class="muted">${esc(s)}…</span>`},()=>{
+  if(!heard)return;const a=norm(fr),b=norm(heard),score=Math.max(0,Math.round(100*(1-lev(a,b)/Math.max(a.length,b.length))));
+  const hw=new Set(b.split(" "));const words=fr.split(" ").map(w=>`<span class="word ${hw.has(norm(w))||!norm(w)?"hit":"miss"}">${esc(w)}</span>`).join(" ");
+  $("#dRes").innerHTML=`<div>${words}</div><div class="small" style="margin-top:8px">${t("heard")}: <i>${esc(heard)}</i></div><div style="font-size:2rem;font-weight:800;color:${score>=70?"var(--ok)":"var(--bad)"}">${score>=70?icon("check"):icon("x")} ${score}%</div><div class="small muted">${score>=90?t("exc"):score>=70?t("good"):t("low")}</div>`;
+  P.drills.push({date:todayStr(),phrase:fr,heard,score});if(score>=70)addXP(5);save();if(score>=90)confetti();
+ });
+}
+
+/* ================= FLASHCARDS ================= */
+let flip=false,cardDir="fr";
+function cards(){
+ ensureCards();save();const due=dueCards();
+ const legend=`<div class="legend"><b>${t("legend")}:</b> <span class="m">● ${t("masc")}</span> <span class="f">● ${t("fem")}</span></div>`;
+ if(!due.length){$("#main").innerHTML=`<div class="card"><h2>${icon("cards")} ${t("cardsTitle")}</h2><p>${t("allDone")} (${P.cards.length})</p>${legend}${cardTable()}</div>`;return}
+ const c=due[0],m=meaning(c)||c.en||c.hi;
+ const frSide=`<div class="bigw">${frHTML(c.fr)}</div>${showPr()&&c.pr?`<div class="pr" style="font-size:1.2rem">${esc(c.pr)}</div>`:""}`;
+ const front=cardDir==="fr"?frSide:`<div class="bigw">${esc(m)}</div>`,back=cardDir==="fr"?esc(m):frSide;
+ $("#main").innerHTML=`<div class="card"><div class="toolbar"><h2 style="margin:0">${icon("cards")} ${t("cardsTitle")} — ${due.length} ${t("due")}</h2>
+ <select style="margin-left:auto" onchange="cardDir=this.value;flip=false;cards()"><option value="fr" ${cardDir==="fr"?"selected":""}>${t("frEn")}</option><option value="en" ${cardDir==="en"?"selected":""}>${t("enFr")}</option></select></div>${legend}
+ <div class="flash"><div class="small muted">${t("box")} ${c.box} · ${esc(c.src)}</div>${front}
+ <div class="ans">${flip?back:`<span class='muted small'>${t("sayFirst")}</span>`}</div>
+ <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+  <button class="btn ghost" ${sp(c.fr.replace(/\s*\((m|f)\)/,""))}>${icon("vol")}</button>
+  ${flip?`<button class="btn red" onclick="grade(false)">${t("again")}</button><button class="btn green" onclick="grade(true)">${t("got")}</button>`:`<button class="btn big" onclick="flip=true;cards()">${t("reveal")}</button>`}
+ </div></div></div><div class="card">${cardTable()}</div>`;
+}
+function grade(ok){const c=dueCards()[0];if(!c)return;c.box=ok?Math.min(6,c.box+1):1;c.due=addDays(todayStr(),ok?BOX[c.box]:0);if(ok)addXP(2);flip=false;
+ if(!ok){P.cards.splice(P.cards.indexOf(c),1);P.cards.push(c)}save();cards()}
+function cardTable(){const by=[1,2,3,4,5,6].map(b=>P.cards.filter(c=>c.box===b).length);
+ return`<h3>${t("deck")}</h3>${by.map((n,i)=>`<div class="hbar"><span>${t("box")} ${i+1}${i===5?" ("+t("mastered")+")":""}</span><div class="bar"><i style="width:${P.cards.length?100*n/P.cards.length:0}%"></i></div><span>${n}</span></div>`).join("")}
+ <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><input id="nf" placeholder="la boulangerie"><input id="ne" placeholder="${L()==="hi"?"मतलब":"meaning"}"><button class="btn ghost" onclick="const o={fr:$('#nf').value.trim()};o[L()==='hi'?'hi':'en']=$('#ne').value.trim();if(addCard(o,'${esc(P.name)}')){save();cards()}">+ ${t("addCard")}</button></div>`}
+
+/* ================= DASHBOARD ================= */
+function stats(){const tot=Object.values(P.minutes).reduce((a,b)=>a+b,0),sc=P.scores.slice(-20);
+ return{n:P.name,xp:P.xp,st:streak(),d:Object.values(P.done).filter(v=>v!=="skip").length,h:+(tot/60).toFixed(1),acc:sc.length?+(sc.reduce((a,b)=>a+b.s,0)/sc.length).toFixed(1):null,w:curWeek().w,ts:todayStr()}}
+function dash(){
+ const S=stats(),W=curWeek(),lvlIdx=LEVELS.indexOf(W.lvl);
+ const dr=P.drills.slice(-20),davg=dr.length?Math.round(dr.reduce((a,b)=>a+b.score,0)/dr.length)+"%":"–";
+ const open=P.mistakes.filter(m=>!m.fixed),types={};P.mistakes.forEach(m=>types[m.type]=(types[m.type]||0)+1);
+ const tl=Object.entries(types).sort((a,b)=>b[1]-a[1]),tmax=tl.length?tl[0][1]:1;
+ const g=P.s.goalMin,heat=[];for(let i=0;i<84;i++){const d=addDays(P.start,i),m=P.minutes[d]||0;
+  const col=m===0?"var(--soft)":m<g*.33?"#C6D0F0":m<g*.66?"#8A9CE0":m<g?"#5468C8":"#2F3F9E";heat.push(`<div title="${d}: ${Math.round(m)} min" style="background:${col}${d===todayStr()?";outline:2px solid var(--brand2)":""}">${i%7===0?"W"+(i/7+1):""}</div>`)}
+ const ws=WEEKS.map(w=>{const s=P.scores.filter(x=>x.w===w.w);return s.length?s.reduce((a,b)=>a+b.s,0)/s.length:null});
+ const k=(l,v,s)=>`<div class="kpi"><small>${l}</small><b>${v}</b><small>${s||""}</small></div>`;
+ $("#main").innerHTML=`<div class="grid g4">
+ ${k(t("planDone"),S.d+"/84")}${k(t("hours"),S.h+" h")}${k(t("acc"),(S.acc??"–")+"/10")}${k(t("pron"),davg)}
+ ${k(t("words"),P.cards.length,P.cards.filter(c=>c.box>=4).length+" "+t("mastered"))}${k(t("openM"),open.length)}${k(t("streakK"),S.st,t("streak"))}${k(t("convos"),P.turns)}</div>
+ <div class="grid g2" style="margin-top:14px">
+ <div class="card"><h2>${t("journey")}</h2><div class="levels">${LEVELS.map((l,i)=>`<div class="${i<lvlIdx?"done":i===lvlIdx?"cur":""}">${l}</div>`).join("")}</div>
+ <div class="small muted">${t("week")} ${W.w}: <b>${esc(wk(W).title)}</b>. ${t("target12")}</div>
+ <h3>${t("byWeek")}</h3>${WEEKS.map((w,i)=>`<div class="hbar"><span>${t("week")} ${w.w} · ${w.lvl}</span><div class="bar"><i style="width:${ws[i]?ws[i]*10:0}%"></i></div><span>${ws[i]?ws[i].toFixed(1):"–"}</span></div>`).join("")}</div>
+ <div class="card"><h2>${t("whereWrong")}</h2>${tl.length?tl.map(([ty,n])=>`<div class="hbar"><span>${esc(ty)}</span><div class="bar"><i class="r" style="width:${100*n/tmax}%"></i></div><span>${n}</span></div>`).join(""):`<p class="muted small">${t("talkFirst")}</p>`}
+ ${open.length?`<button class="btn red" style="margin-top:10px" onclick="startMode('review')">${icon("repeat")} ${t("drillMistakes")}</button>`:""}
+ <h3>${t("activity")}</h3><div class="heat">${heat.join("")}</div></div></div>
+ <div class="card"><h2>${t("mlog")}</h2>${open.length?`<div style="overflow-x:auto"><table><tr><th>${t("date")}</th><th>${t("youSaid")}</th><th>${t("correct")}</th><th>${t("why")}</th><th></th></tr>
+ ${open.slice(-40).reverse().map(m=>`<tr><td class="small muted">${m.date.slice(5)}</td><td class="bad">${esc(m.you)}</td><td class="good">${esc(m.correct)}</td><td class="small">${esc(m.why)} <span class="tag">${esc(m.type)}</span></td><td><button class="mini" onclick="fixM(${P.mistakes.indexOf(m)})">${t("gotit")}</button></td></tr>`).join("")}</table></div>`:`<p class="muted small">${t("noMistakes")}</p>`}</div>`;
+}
+function fixM(i){P.mistakes[i].fixed=true;addXP(3);save();dash()}
+
+/* ================= PLAN ================= */
+const PHASE2={en:[["Months 4–5","B1 strong","Daily Camille talk 30 min, InnerFrench podcast, RFI ‘français facile’ news, book DELF B1"],["Months 6–7","B1 → B2","Debates, opinion writing, Netflix in French with French subtitles, take DELF B1"],["Months 8–10","B2 (work-ready)","Interview & workplace French, admin role-plays, aim for DELF B2 / TCF"],["In France","B2 → C1","Living and working in French gets you to C1"]],
+hi:[["महीना 4–5","B1 मज़बूत","रोज़ 30 मिनट कैमिल से बात, InnerFrench पॉडकास्ट, RFI ‘français facile’ न्यूज़, DELF B1 बुक करें"],["महीना 6–7","B1 → B2","बहस, राय लिखना, Netflix फ़्रेंच सबटाइटल के साथ, DELF B1 दें"],["महीना 8–10","B2 (काम लायक)","इंटरव्यू और ऑफ़िस वाली फ़्रेंच, सरकारी काम के रोल-प्ले, DELF B2 / TCF का लक्ष्य"],["फ़्रांस में","B2 → C1","फ़्रेंच में रहना और काम करना आपको C1 तक ले जाएगा"]]};
+function plan(){
+ $("#main").innerHTML=`<div class="card"><h2>${icon("map")} ${t("plan12")}</h2>
+ <div class="small muted" style="margin-bottom:8px">${t("startDate")}: <input type="date" value="${P.start}" onchange="P.start=this.value;save();plan()"></div>
+ <div style="overflow-x:auto"><table><tr><th>${t("week")}</th><th></th><th></th><th>1–7</th></tr>
+ ${WEEKS.map(W=>`<tr><td><b>${W.w}</b><br><span class="tag ${W.lvl}">${W.lvl}</span></td><td><b>${esc(wk(W).title)}</b><br><span class="small muted">${icon("book")} ${esc(wk(W).grammar)}</span><br><span class="small">${icon("target")} ${esc(wk(W).can)}</span></td>
+ <td class="small muted" style="white-space:nowrap">${addDays(P.start,(W.w-1)*7).slice(5)}<br>${addDays(P.start,(W.w-1)*7+6).slice(5)}</td>
+ <td style="min-width:130px">${[1,2,3,4,5,6,7].map(d=>{const v=P.done[dayId(W.w,d)];return`<span class="cb ${v?"on":""}" title="${esc(dayTitle(W,d))}" onclick="tog('${dayId(W.w,d)}')">${v?icon("check"):d}</span>`}).join("")}</td></tr>`).join("")}
+ </table></div></div>
+ <div class="card"><h2>${t("phase2")}</h2><table>${PHASE2[L()].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</table>
+ <p class="small muted">${t("reality")}</p></div>`;
+}
+function tog(id){if(P.done[id])delete P.done[id];else{P.done[id]=todayStr();addXP(20)}ensureCards();save();plan()}
+
+/* ================= FRIENDS ================= */
+function friends(){
+ const me=stats(),rows=[{...me,me:1},...Object.values(P.friends)].sort((a,b)=>b.xp-a.xp);
+ const wa=encodeURIComponent(L()==="hi"?"चलो साथ में फ़्रेंच सीखते हैं! मैं ये French Coach ऐप इस्तेमाल कर रहा हूँ — AI टीचर से बात करो, उच्चारण सुधारो, प्रगति ट्रैक करो। फ़ाइल भेज रहा हूँ, Chrome में खोलना।":"Let's learn French together! I'm using this French Coach app — talk to an AI teacher, fix your pronunciation, track progress. Sending you the file — open it in Chrome.");
+ $("#main").innerHTML=`<div class="card"><h2>${icon("users")} ${t("friendsTitle")}</h2>
+ <h3>${t("shareApp")}</h3><p class="small muted">${t("shareAppHow")}</p>
+ <button class="btn" onclick="downloadCopy()">${icon("download")} ${t("downloadCopy")}</button> <a class="btn ghost" style="text-decoration:none" target="_blank" href="https://wa.me/?text=${wa}">${icon("chat")} ${t("waMsg")}</a>
+ <h3>${t("sameDevice")}</h3><button class="btn ghost" onclick="onboard()">${icon("plus")} ${t("addLearner")}</button> <span class="small muted">${DEV.profiles.map(p=>esc(p.name)).join(", ")}</span>
+ <h3>${t("board")}</h3><p class="small muted">${t("boardHow")}</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" onclick="copyCode()">${icon("copy")} ${t("copyCode")}</button><input id="fcode" style="flex:1;min-width:200px" placeholder="${t("pasteCode")}: FC1:…"><button class="btn" onclick="addFriend()">${t("addFriend")}</button></div>
+ <div style="overflow-x:auto;margin-top:12px"><table><tr><th>#</th><th>${t("name")}</th><th>XP</th><th>${t("streakK")}</th><th>${t("days")}</th><th>${t("hours")}</th><th>${t("acc")}</th><th>${t("week")}</th></tr>
+ ${rows.map((r,i)=>`<tr style="${r.me?"font-weight:700":""}"><td><span class="rank r${i}">${i+1}</span></td><td>${esc(r.n)}${r.me?` <span class="tag">${t("you")}</span>`:""}</td><td>${r.xp}</td><td>${r.st}</td><td>${r.d}/84</td><td>${r.h}</td><td>${r.acc??"–"}</td><td>${r.w}${r.me?"":` <span class="small muted">(${esc(r.ts||"")})</span>`}</td></tr>`).join("")}</table></div></div>`;
+}
+function downloadCopy(){const b=new Blob([APP_HTML],{type:"text/html"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="French Coach.html";a.click()}
+function copyCode(){const c="FC1:"+btoa(unescape(encodeURIComponent(JSON.stringify(stats()))));(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>alert(t("copied")),()=>prompt("Copy:",c))}
+function addFriend(){try{const v=$("#fcode").value.trim();if(!v.startsWith("FC1:"))throw 0;const s=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!s.n)throw 0;P.friends[s.n]=s;save();friends()}catch(e){alert(t("badCode"))}}
+
+/* ================= TIPS ================= */
+const TIPS={en:[["Speak from day 1","Don't wait to ‘know enough’. 15–25 min of talking with Camille every day beats hours of reading. Mistakes are the point."],["Shadowing","Play a phrase and repeat it at the same time, copying the rhythm. French flows: words link together (les‿amis, vous‿êtes)."],["Learn chunks, not single words","Learn ‘je voudrais…’, ‘il faut que…’, ‘je n'ai pas de…’ as blocks — you'll speak faster."],["Gender colours","Blue = masculine (le), orange = feminine (la). Always learn ‘la maison’, never just ‘maison’. Like Hindi, things have gender — but often a different one."],["Hindi helps you","ou = ऊ (jour), é = ए (café), nasal on/an ≈ ँ (bon ≈ बोँ). French u is new: say ई with lips rounded like ऊ."],["Silent endings","Last letters are usually silent except C, R, F, L (‘CaReFuL’): parc, bonjour, neuf are said; petit, grand, vous are not."],["Mistake log = gold","Every Sunday press ‘Practise my mistakes’. Mark fixed only after getting it right twice."],["French phone","Switch your phone to French for a week. Watch Easy French & InnerFrench on YouTube; French Reels count too."],["Watch smart","A1–A2: Easy French with subtitles. A2–B1: ‘Lupin’, ‘Dix pour cent’ on Netflix with FRENCH subtitles."],["Daily listening","InnerFrench podcast (A2–B1), RFI ‘Journal en français facile’ (slow news), TV5Monde Apprendre (free exercises)."],["3-sentence diary","Every night write 3 sentences about your day and paste into ‘Check my writing’."],["Use dead time","On walks/commute, describe what you see in French: ‘Il fait chaud. Je vois un chien.’"],["Book an exam","A date keeps you honest: DELF B1, then DELF B2 / TCF. Employers in France often expect working French."],["Learn with a friend","Add each other on the leaderboard. Do a 10-min French-only call every Sunday."]],
+hi:[["पहले दिन से बोलो","‘पहले सब सीख लूँ’ का इंतज़ार मत करो। रोज़ 15–25 मिनट कैमिल से बात करना घंटों पढ़ने से बेहतर है। ग़लतियाँ ही सिखाती हैं।"],["शैडोइंग","वाक्य चलाओ और उसके साथ-साथ बोलो, उसी लय में। फ़्रेंच में शब्द जुड़कर बोले जाते हैं (les‿amis = ले ज़ामी)।"],["अकेले शब्द नहीं, टुकड़े याद करो","‘je voudrais…’ (मुझे चाहिए), ‘il faut que…’ (ज़रूरी है कि), ‘je n'ai pas de…’ (मेरे पास … नहीं) — पूरे टुकड़े याद करो।"],["लिंग के रंग","नीला = पुल्लिंग (le), नारंगी = स्त्रीलिंग (la)। हमेशा ‘la maison’ याद करो, सिर्फ़ ‘maison’ नहीं। हिंदी की तरह चीज़ों का लिंग होता है — पर कई बार अलग।"],["हिंदी से मदद","ou = ऊ (jour = झ़ूग़), é = ए (café = काफ़े), on/an = ँ (bon = बोँ)। फ़्रेंच u नया है: होंठ ‘ऊ’ जैसे गोल करके ‘ई’ बोलो।"],["आख़िरी अक्षर चुप","आख़िरी अक्षर ज़्यादातर नहीं बोले जाते, सिवाय C, R, F, L (‘CaReFuL’) के: petit = पती, vous = वू।"],["ग़लतियों की सूची सोना है","हर रविवार ‘मेरी ग़लतियों का अभ्यास’ दबाओ। दो बार सही होने पर ही ‘सुधर गया’ करो।"],["फ़ोन फ़्रेंच में","एक हफ़्ते के लिए फ़ोन की भाषा फ़्रेंच कर दो। YouTube पर Easy French और InnerFrench देखो; फ़्रेंच रील्स भी गिनती में हैं।"],["समझदारी से देखो","A1–A2: Easy French सबटाइटल के साथ। A2–B1: Netflix पर ‘Lupin’, ‘Dix pour cent’ — फ़्रेंच सबटाइटल के साथ।"],["रोज़ सुनो","InnerFrench पॉडकास्ट (A2–B1), RFI ‘Journal en français facile’ (धीमी न्यूज़), TV5Monde Apprendre (मुफ़्त अभ्यास)।"],["3 वाक्य की डायरी","हर रात अपने दिन के बारे में 3 वाक्य लिखो और ‘मेरा लिखा चेक करो’ में डालो।"],["खाली समय का इस्तेमाल","चलते/सफ़र में जो दिखे उसे फ़्रेंच में बोलो: ‘Il fait chaud. Je vois un chien.’"],["परीक्षा बुक करो","तारीख़ तय हो तो मेहनत होती है: पहले DELF B1, फिर DELF B2 / TCF। फ़्रांस में नौकरी के लिए अक्सर फ़्रेंच चाहिए।"],["दोस्त के साथ सीखो","लीडरबोर्ड पर एक-दूसरे को जोड़ो। हर रविवार 10 मिनट सिर्फ़ फ़्रेंच में कॉल करो।"]]};
+function tips(){$("#main").innerHTML=`<div class="card"><h2>${icon("bulb")} ${t("tipsTitle")}</h2>${prLegend()}<div class="legend"><b>${t("legend")}:</b> <span class="m">● ${t("masc")}</span> <span class="f">● ${t("fem")}</span></div>
+ <table><tr><th style="width:34%">${t("tip")}</th><th>${t("how")}</th></tr>${TIPS[L()].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join("")}</table></div>`}
+
+/* ================= SETTINGS ================= */
+function set(){
+ const ai=aiMode(),vs=voices(),o=(v,cur,l)=>`<option value="${v}" ${v==cur?"selected":""}>${l}</option>`;
+ $("#main").innerHTML=`<div class="card"><h2>${icon("spark")} ${t("setAI")}</h2>
+ <p>${t("status")}: <b style="color:${ai==="none"?"var(--bad)":"var(--ok)"}">${ai==="none"?icon("x")+" "+t("notConn"):icon("check")+" "+t("connected")}</b></p><p class="small muted">${t("keyHelp")}</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="key" type="password" style="flex:1;min-width:240px" placeholder="sk-ant-…" value="${esc(DEV.key)}">
+ <select id="model">${o("claude-sonnet-5-5",DEV.model,"Sonnet 5.5 (recommended)")}${o("claude-haiku-5-5",DEV.model,"Haiku 5.5 (cheapest)")}${o("claude-opus-5-5",DEV.model,"Opus 5.5 (best)")}</select>
+ <button class="btn" onclick="DEV.key=$('#key').value.trim();DEV.model=$('#model').value;save();set()">${t("save")}</button></div></div>
+ <div class="card"><h2>${icon("globe")} ${t("setLearn")}</h2><table>
+ <tr><td>${t("explain")}</td><td><select onchange="P.lang=this.value;save();applyLook();nav();header();set()">${o("hi",P.lang,"हिंदी")}${o("hinglish",P.lang,"Hinglish")}${o("en",P.lang,"English")}</select></td></tr>
+ <tr><td>${t("showPr")}</td><td><input type="checkbox" ${(P.lang==="en"?P.s.showPrEn:P.s.showPr)?"checked":""} onchange="if(P.lang==='en')P.s.showPrEn=this.checked;else P.s.showPr=this.checked;save()"></td></tr>
+ <tr><td>${t("goal")}</td><td><input type="number" min="10" max="240" value="${P.s.goalMin}" onchange="P.s.goalMin=+this.value;save();header()"></td></tr>
+ <tr><td>${t("name")}</td><td><input value="${esc(P.name)}" onchange="P.name=this.value.trim()||P.name;DEV.profiles.find(p=>p.id===P.id).name=P.name;save();header()"></td></tr></table></div>
+ <div class="card"><h2>${icon("drop")} ${t("setLook")}</h2><table>
+ <tr><td>${t("theme")}</td><td><div class="swatches">${THEMES.map(([k,bg,c,l])=>`<button class="sw ${P.s.theme===k?"on":""}" onclick="P.s.theme='${k}';save();applyLook();set()"><i style="background:linear-gradient(135deg,${bg} 50%,${c} 50%)"></i>${t(l)}</button>`).join("")}</div></td></tr>
+ <tr><td>${t("font")}</td><td><select onchange="P.s.font=this.value;save();applyLook()">${o("lexend",P.s.font,"Lexend (reading-fluency font)")}${o("atkinson",P.s.font,"Atkinson Hyperlegible (clearest letters)")}${o("system",P.s.font,"System")}</select></td></tr>
+ <tr><td>${t("size")}</td><td><select onchange="P.s.size=+this.value;save();applyLook()">${o(15,P.s.size,"A−")}${o(17,P.s.size,"A")}${o(19,P.s.size,"A+")}${o(21,P.s.size,"A++")}</select></td></tr></table></div>
+ <div class="card"><h2>${icon("vol")} ${t("setVoice")}</h2><p class="small muted">${SR?icon("check")+" "+icon("mic"):icon("x")+" "+icon("mic")+" — "+t("vsNeedChrome")}</p><table>
+ <tr><td>${t("voice")}</td><td><select onchange="P.s.voice=this.value;save()"><option value="">Auto</option>${vs.map(v=>`<option ${v.name===P.s.voice?"selected":""}>${esc(v.name)}</option>`).join("")}</select> <button class="mini" ${sp("Bonjour "+P.name+", je suis Camille, ta prof de français.")}>${t("test")}</button></td></tr>
+ <tr><td>${t("speed")}</td><td><input type="range" min="0.5" max="1.2" step="0.05" value="${P.s.rate}" oninput="P.s.rate=+this.value;save();this.nextElementSibling.textContent=this.value"> <span>${P.s.rate}</span></td></tr></table></div>
+ <div class="card"><h2>${icon("save")} ${t("backup")}</h2><button class="btn ghost" onclick="exportData()">${icon("download")} ${t("export")}</button> <label class="btn ghost">${icon("upload")} ${t("import")}<input type="file" accept=".json" class="hidden" onchange="importData(this.files[0])"></label>
+ <button class="btn red" style="float:right" onclick="if(confirm('Reset ${esc(P.name)}?')){const n=newProfile({id:P.id,name:P.name,lang:P.lang});P=n;save();go('today')}">${t("reset")}</button></div>`;
+}
+function exportData(){const b=new Blob([JSON.stringify(P,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="french-progress-"+P.name+"-"+todayStr()+".json";a.click()}
+function importData(f){if(!f)return;f.text().then(s=>{try{const d=JSON.parse(s);const p=Object.assign(newProfile(),d);p.s=Object.assign(newProfile().s,d.s||{});if(!DEV.profiles.some(x=>x.id===p.id))DEV.profiles.push({id:p.id,name:p.name});P=p;DEV.active=p.id;save();applyLook();go("dash")}catch(e){alert("✗")}})}
+
+/* ================= INIT ================= */
+addEventListener("click",e=>{if($(".menu")&&!e.target.closest(".menu")&&e.target.id!=="hUser")closeMenu()});
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+if(P){applyLook();ensureCards();save();nav();header();today()}else{applyLook();onboard()}
+</script>
+</body>
+</html>
