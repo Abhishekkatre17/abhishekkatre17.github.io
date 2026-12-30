@@ -190,6 +190,52 @@ header .logo .flag{transition:transform .6s cubic-bezier(.2,.75,.2,1)}header .lo
 .flash .bigw{animation:popIn .4s cubic-bezier(.2,.75,.2,1) both}
 @keyframes popIn{from{opacity:0;transform:scale(.96)}}
 @media (prefers-reduced-motion:reduce){.mIn{opacity:1;transform:none}.msg,.flash .bigw{animation:none}.ring{transition:none}*{scroll-behavior:auto}}
+
+/* ---- quick start (interactive intro) ---- */
+.quick{max-width:860px;margin:0 auto 14px}
+.qin{animation:qIn .45s cubic-bezier(.2,.75,.2,1) both}@keyframes qIn{from{opacity:0;transform:translateX(18px)}}
+.qhead{display:flex;align-items:flex-start;gap:10px}.qhead .mini{margin-left:auto;white-space:nowrap}
+.qbar{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:10px}.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:999px;transition:width .6s cubic-bezier(.2,.75,.2,1)}
+.cog{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{height:150px;perspective:900px;cursor:pointer;position:relative}
+.flip .fi{position:absolute;inset:0;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;backface-visibility:hidden;transition:transform .6s cubic-bezier(.2,.75,.2,1)}
+.flip .fr b{font-size:1.15rem}.flip .bk{transform:rotateY(180deg);background:var(--soft)}
+.flip.on .fr{transform:rotateY(-180deg)}.flip.on .bk{transform:rotateY(0)}
+.flip .kn{display:flex;gap:4px;margin-top:4px}.mini.sel{background:var(--brand);color:#fff;border-radius:8px}
+[data-theme=midnight] .mini.sel{color:#12151F}
+.qwin{margin-top:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ink);font-weight:600;display:flex;gap:8px;align-items:center;animation:popIn .4s both}
+.snd{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.stile{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-align:center}
+.stile .big{font-size:2rem;font-weight:700;color:var(--brand2);line-height:1.1}.stile.on{border-color:var(--brand);background:var(--soft);transform:translateY(-2px)}
+.qopts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.qopt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:1rem}
+.qopt.sm{padding:7px 12px;font-size:.85rem}.qopt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.qopt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent);animation:shake .35s}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.sortl{display:grid;gap:8px}.srow{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);transition:border-color .3s}
+.srow.good{border-color:var(--ok)}.srow.bad{border-color:var(--bad)}
+.brow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.brow .frt{min-width:90px}
+.chipb{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}
+.chipb small{font-weight:400;color:var(--mute);font-size:.7rem}.chipb.on{border-color:var(--brand);background:var(--brand);color:#fff}.chipb.on small{color:rgba(255,255,255,.8)}
+[data-theme=midnight] .chipb.on{color:#12151F}[data-theme=midnight] .chipb.on small{color:#12151F}
+.mine{margin-top:16px;padding:16px;border-radius:14px;background:var(--soft)}.mine .fr{font-size:1.2rem;font-weight:600;margin:6px 0 10px;line-height:1.5}
+.loop{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.lstep{flex:1;min-width:150px;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;background:var(--card)}
+.lnum{width:30px;height:30px;border-radius:50%;background:var(--brand2);color:#fff;display:grid;place-items:center;font-weight:700}.larr{display:grid;place-items:center;color:var(--mute)}
+.why{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.week7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.wd{border:1px solid var(--line);border-radius:12px;padding:10px 8px;font-size:.78rem;display:flex;flex-direction:column;gap:4px;background:var(--card);animation:qIn .5s both}
+.wd b{color:var(--brand)}
+.qnav{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+@media(max-width:720px){.week7{grid-template-columns:1fr 1fr}.cog{grid-template-columns:1fr 1fr}.flip{height:160px}.larr{display:none}.srow{flex-wrap:wrap}.brow .frt{width:100%}}
+/* week path on Today */
+.path{display:flex;align-items:center;margin:14px 0 2px;gap:0}
+.pn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--mute);flex:none;position:relative}
+.pn.done{background:var(--ok);border-color:var(--ok);color:#fff}.pn.cur{border-color:var(--brand2);color:var(--brand2);box-shadow:0 0 0 0 color-mix(in srgb,var(--brand2) 45%,transparent);animation:ring 1.8s infinite}
+.pl{flex:1;height:3px;background:var(--line);min-width:8px}.pl.done{background:var(--ok)}
+@keyframes ring{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.introCard{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,color-mix(in srgb,var(--brand) 10%,var(--card)),color-mix(in srgb,var(--brand2) 8%,var(--card)))}
+.obskip{position:absolute;top:16px;right:18px}
+.modal{position:relative}
+@media (prefers-reduced-motion:reduce){.qin,.wd,.qwin,.pn.cur,.qopt.bad{animation:none}.flip .fi{transition:none}}
 </style>
 </head>
 <body>
@@ -342,7 +388,7 @@ const LEVELS=["A1","A2","B1","B2","C1"];
 
 /* ================= I18N ================= */
 const TX={
-en:{today:"Today", tutor:"Talk", drill:"Speak", cards:"Words", dash:"Progress", plan:"Plan", tips:"Tips", friends:"Friends", set:"Settings",
+en:{today:"Today", play:"Play", tutor:"Talk", drill:"Speak", cards:"Words", dash:"Progress", plan:"Plan", tips:"Tips", friends:"Friends", set:"Settings",
 streak:"day streak", streakK:"Streak", you:"you", thMin:"Minimal", thSage:"Sage", thLav:"Lavender", min:"min", xp:"XP", week:"Week", day:"Day", of:"of",
 noAI:"Camille (the AI teacher) isn't connected yet. Words, Speak and Progress work now. To talk with Camille, add an API key in",
 behind:"day(s) behind — do two lessons today to catch up", ahead:"day(s) ahead", ontrack:"On track",
@@ -371,7 +417,7 @@ name:"Name", days:"Days",
 whoLearn:"Who's learning?", switchUser:"Switch learner", newLearner:"New learner",
 ob1:"Bonjour ! Let's set up your French coach", obName:"What's your name?", obLang:"Which language should I explain in?", obLevel:"How much French do you know?", obGoal:"Why are you learning?", obMin:"How many minutes a day?", obAbout:"Tell Camille about yourself (optional)", obAboutPh:"e.g. I work in operations in Bangalore, moving to France in 2027, love cricket",
 lv0:"Nothing yet", lv0d:"Start from zero", lv1:"A little (A1)", lv1d:"I know greetings & basics", lv2:"Some (A2)", lv2d:"I can make simple sentences",
-g1:"Study in France", g2:"Work / career", g3:"Travel", g4:"Just for fun", continue:"Continue", back:"Back", letsgo:"Let's start!",
+g1:"Study in France", g2:"Work / career", g3:"Travel", g4:"Just for fun", g5:"College / exams (DELF)", skipSetup:"Skip, just let me try", learner:"Learner", continue:"Continue", back:"Back", letsgo:"Let's start!",
 pr1:"ग़ = French R (from the throat)", pr2:"ँ = nasal, don't say the n", pr3:"झ़ = soft j (like s in ‘measure’)", pr4:"ü = say ई with lips rounded like ऊ",
 tipsTitle:"Tips & tricks", tip:"Tip", how:"How", copied:"Copied", badCode:"That code doesn't look right.",
 vsNeedChrome:"Voice input needs Google Chrome or Edge (laptop or Android). Or type instead.", micBlocked:"Microphone blocked — allow mic access for this page.",
@@ -380,7 +426,7 @@ autoPlay:"Play each new phrase automatically", autoSlow:"Slowly", keysHint:"Keys
 startHere:"Start here", hideGuide:"Hide", gs1:"Hear real French: tap the speaker. Repeat it out loud.", gs2:"Connect Camille, your AI teacher (optional, about 2 minutes)", gs3:"Do today's lesson, then press ‘Mark lesson done’ below",
 continueDay:"Continue", keyStepsT:"How to get a key — step by step", keySteps:"Open console.anthropic.com and sign in (Google or email).|Go to Billing and add a little credit — US$5 lasts weeks of daily practice.|Open API Keys → Create Key → copy it (it starts with sk-ant-).|Paste it below and press Save. Then open Talk and press New session.",
 noRecent:"No attempts yet. Press the mic and say the phrase — your scores will show here.", nextDue:"next review", allDoneWhat:"Nothing to review right now. Keep the streak going with a speaking drill or a chat with Camille."},
-hi:{today:"आज", tutor:"बात करो", drill:"बोलो", cards:"शब्द", dash:"प्रगति", plan:"प्लान", tips:"टिप्स", friends:"दोस्त", set:"सेटिंग",
+hi:{today:"आज", play:"खेलो", tutor:"बात करो", drill:"बोलो", cards:"शब्द", dash:"प्रगति", plan:"प्लान", tips:"टिप्स", friends:"दोस्त", set:"सेटिंग",
 streak:"दिन लगातार", streakK:"लगातार", you:"आप", thMin:"मिनिमल", thSage:"सेज (हरा)", thLav:"लैवेंडर", min:"मिनट", xp:"XP", week:"हफ़्ता", day:"दिन", of:"में से",
 noAI:"कैमिल (AI टीचर) अभी कनेक्ट नहीं है। शब्द, बोलो और प्रगति अभी चलते हैं। कैमिल से बात करने के लिए API key डालें —",
 behind:"दिन पीछे — आज दो लेसन करके बराबर करें", ahead:"दिन आगे", ontrack:"सही रास्ते पर",
@@ -409,7 +455,7 @@ name:"नाम", days:"दिन",
 whoLearn:"कौन सीख रहा है?", switchUser:"लर्नर बदलो", newLearner:"नया लर्नर",
 ob1:"Bonjour ! चलिए आपका फ़्रेंच कोच सेट करें", obName:"आपका नाम क्या है?", obLang:"मैं किस भाषा में समझाऊँ?", obLevel:"आपको कितनी फ़्रेंच आती है?", obGoal:"आप फ़्रेंच क्यों सीख रहे हैं?", obMin:"रोज़ कितने मिनट?", obAbout:"कैमिल को अपने बारे में बताइए (वैकल्पिक)", obAboutPh:"जैसे: मैं बेंगलुरु में काम करता हूँ, 2027 में फ़्रांस जा रहा हूँ, क्रिकेट पसंद है",
 lv0:"बिल्कुल नहीं", lv0d:"ज़ीरो से शुरू", lv1:"थोड़ी (A1)", lv1d:"नमस्ते और बेसिक आते हैं", lv2:"कुछ (A2)", lv2d:"छोटे वाक्य बना लेता हूँ",
-g1:"फ़्रांस में पढ़ाई", g2:"नौकरी / करियर", g3:"घूमना", g4:"बस शौक़ से", continue:"आगे", back:"पीछे", letsgo:"चलो शुरू करें!",
+g1:"फ़्रांस में पढ़ाई", g2:"नौकरी / करियर", g3:"घूमना", g4:"बस शौक़ से", g5:"कॉलेज / परीक्षा (DELF)", skipSetup:"छोड़ो, सीधे आज़माने दो", learner:"लर्नर", continue:"आगे", back:"पीछे", letsgo:"चलो शुरू करें!",
 pr1:"ग़ = फ़्रेंच R (गले से)", pr2:"ँ = नाक से, n मत बोलो", pr3:"झ़ = हल्का ‘ज’ (measure की ‘s’ जैसा)", pr4:"ü = होंठ ‘ऊ’ जैसे गोल करके ‘ई’ बोलो",
 tipsTitle:"टिप्स और ट्रिक्स", tip:"टिप", how:"कैसे", copied:"कॉपी हो गया", badCode:"यह कोड सही नहीं लग रहा।",
 vsNeedChrome:"बोलकर लिखने के लिए Google Chrome या Edge चाहिए (लैपटॉप या Android)। या टाइप करें।", micBlocked:"माइक ब्लॉक है — इस पेज को माइक की अनुमति दें।",
@@ -588,9 +634,9 @@ async function callAI(){
 function parseJSON(s){try{const a=s.indexOf("{"),b=s.lastIndexOf("}");return JSON.parse(s.slice(a,b+1))}catch(e){return{reply:s,translation:"",corrections:[],native_tip:"",new_words:[],score:null}}}
 
 /* ================= NAV ================= */
-const TABS=[["today","home"],["tutor","chat"],["drill","mic"],["cards","cards"],["dash","chart"],["plan","map"],["friends","users"],["tips","bulb"],["set","sliders"]];
+const TABS=[["today","home"],["play","spark"],["tutor","chat"],["drill","mic"],["cards","cards"],["dash","chart"],["plan","map"],["friends","users"],["tips","bulb"],["set","sliders"]];
 let tab="today";
-function nav(){const mob=innerWidth<=720;const list=mob?TABS.filter(x=>["today","tutor","drill","cards","dash","set"].includes(x[0])):TABS;
+function nav(){const mob=innerWidth<=720;const list=mob?TABS.filter(x=>["today","play","tutor","drill","cards","dash"].includes(x[0])):TABS;
  $("#nav").innerHTML=list.map(([k,ic])=>`<button class="${k===tab?"on":""}" onclick="go('${k}')"><span class="ic">${icon(ic)}</span>${t(k)}</button>`).join("")}
 addEventListener("resize",()=>P&&nav());
 function motion(){const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -603,12 +649,12 @@ function motion(){const red=matchMedia("(prefers-reduced-motion: reduce)").match
  // ring fills from 0
  const r=document.querySelector("#main .ring");if(r&&!red){const p=r.style.getPropertyValue("--p");r.style.setProperty("--p",0);requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty("--p",p)))}}
 document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-b.left)+"px");c.style.setProperty("--my",(e.clientY-b.top)+"px")},{passive:true});
-function go(k){tab=k;lastAuto="";closeMenu();nav();({today,tutor,drill,cards,dash,plan,friends,tips,set})[k]();scrollTo(0,0);motion()}
+function go(k){tab=k;lastAuto="";closeMenu();nav();({today,play,tutor,drill,cards,dash,plan,friends,tips,set})[k]();scrollTo(0,0);motion()}
 function header(){if(!P)return;const m=Math.round(P.minutes[todayStr()]||0);
  $("#hStreak").innerHTML=icon("flame")+" "+streak()+" "+t("streak");$("#hToday").innerHTML=icon("clock")+" "+m+"/"+P.s.goalMin+" "+t("min");
  $("#hXP").innerHTML=icon("star")+" "+P.xp+" XP";$("#hUser").innerHTML=icon("user")+" "+esc(P.name)+" "+icon("down")}
 function userMenu(){if($(".menu")){closeMenu();return}const d=document.createElement("div");d.className="menu";
- d.innerHTML=`<div class="small muted" style="padding:6px 12px">${t("switchUser")}</div>${DEV.profiles.map(p=>`<button onclick="switchTo('${p.id}')">${p.id===P.id?icon("check"):""}${esc(p.name)}</button>`).join("")}<button onclick="onboard()">${icon("plus")} ${t("newLearner")}</button><button onclick="go('friends')">${icon("users")} ${t("friends")}</button><button onclick="go('plan')">${icon("map")} ${t("plan")}</button><button onclick="go('tips')">${icon("bulb")} ${t("tips")}</button><button onclick="go('set')">${icon("drop")} ${t("theme")}</button>`;document.body.appendChild(d)}
+ d.innerHTML=`<div class="small muted" style="padding:6px 12px">${t("switchUser")}</div>${DEV.profiles.map(p=>`<button onclick="switchTo('${p.id}')">${p.id===P.id?icon("check"):""}${esc(p.name)}</button>`).join("")}<button onclick="onboard()">${icon("plus")} ${t("newLearner")}</button><button onclick="go('friends')">${icon("users")} ${t("friends")}</button><button onclick="go('plan')">${icon("map")} ${t("plan")}</button><button onclick="go('tips')">${icon("bulb")} ${t("tips")}</button><button onclick="go('set')">${icon("drop")} ${t("theme")}</button><button onclick="go('set')">${icon("sliders")} ${t("set")}</button>`;document.body.appendChild(d)}
 function closeMenu(){const m=$(".menu");if(m)m.remove()}
 function switchTo(id){const p=loadP(id);if(!p)return;P=p;DEV.active=id;save();applyLook();closeMenu();ensureCards();header();go("today")}
 
@@ -621,21 +667,82 @@ function obRender(){
  if(s===0)body=`<h2>${T.obLang}</h2><div class="opts">${o("lang","hi","हिंदी","सब कुछ हिंदी में समझाया जाएगा")}${o("lang","hinglish","Hinglish","Hindi + English mix, Roman script mein")}${o("lang","en","English","Explanations in simple English")}</div>`;
  if(s===1)body=`<h2>${T.obName}</h2><input id="obn" style="width:100%;font-size:1.1rem" value="${esc(OB.name)}" placeholder="${T.name}" oninput="OB.name=this.value">`;
  if(s===2)body=`<h2>${T.obLevel}</h2><div class="opts">${o("level",0,T.lv0,T.lv0d)}${o("level",1,T.lv1,T.lv1d)}${o("level",2,T.lv2,T.lv2d)}</div>`;
- if(s===3)body=`<h2>${T.obGoal}</h2><div class="opts">${o("goal","study",T.g1)}${o("goal","work",T.g2)}${o("goal","travel",T.g3)}${o("goal","fun",T.g4)}</div><h2 style="margin-top:14px">${T.obMin}</h2><div class="opts" style="grid-template-columns:repeat(5,1fr)">${[20,30,45,60,90].map(m=>o("goalMin",m,m)).join("")}</div>`;
+ if(s===3)body=`<h2>${T.obGoal}</h2><div class="opts">${o("goal","study",T.g1)}${o("goal","work",T.g2)}${o("goal","travel",T.g3)}${o("goal","college",T.g5)}${o("goal","fun",T.g4)}</div><h2 style="margin-top:14px">${T.obMin}</h2><div class="opts" style="grid-template-columns:repeat(5,1fr)">${[20,30,45,60,90].map(m=>o("goalMin",m,m)).join("")}</div>`;
  if(s===4)body=`<h2>${T.obAbout}</h2><textarea id="oba" placeholder="${T.obAboutPh}" oninput="OB.about=this.value">${esc(OB.about)}</textarea>`;
- $("#layer").innerHTML=`<div class="modalbg"><div class="modal"><div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div>
+ $("#layer").innerHTML=`<div class="modalbg"><div class="modal">${P?"":`<button class="mini obskip" onclick="obSkip()">${T.skipSetup} ${icon("arrow")}</button>`}<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div>
  <div style="font-size:1.25rem;font-weight:700;margin-bottom:12px">${T.ob1}</div>${body}
  <div style="display:flex;gap:10px;justify-content:space-between;margin-top:18px">
  ${s>0?`<button class="btn ghost" onclick="OB.step--;obRender()">${T.back}</button>`:(P?`<button class="btn ghost" onclick="$('#layer').innerHTML=''">${icon("x")}</button>`:"<span></span>")}
  <button class="btn big" onclick="obNext()">${s<4?T.continue:T.letsgo}</button></div></div></div>`;
  const n=$("#obn");if(n)n.focus();
 }
+function obSkip(){OB.name=OB.name.trim()||TX[OB.lang==="hi"?"hi":"en"].learner;OB.step=4;obNext()}
 function obNext(){if(OB.step===1&&!OB.name.trim()){$("#obn").focus();return}
  if(OB.step<4){OB.step++;obRender();return}
  const p=newProfile({name:OB.name.trim(),lang:OB.lang,level:OB.level,goal:OB.goal,about:OB.about.trim()});p.s.goalMin=OB.goalMin;
  if(OB.level>=1){for(let d=1;d<=7;d++)p.done[dayId(1,d)]="skip"}
  if(OB.level>=2){for(let w=2;w<=4;w++)for(let d=1;d<=7;d++)p.done[dayId(w,d)]="skip"}
- DEV.profiles.push({id:p.id,name:p.name});DEV.active=p.id;P=p;save();$("#layer").innerHTML="";applyLook();ensureCards();save();header();go("today");confetti()}
+ DEV.profiles.push({id:p.id,name:p.name});DEV.active=p.id;P=p;save();$("#layer").innerHTML="";applyLook();ensureCards();save();header();QS.step=0;go("play");confetti()}
+
+/* ================= QUICK START: "Learn French in 60 seconds" (interactive) ================= */
+const QX={en:{title:"Learn French in 60 seconds",sub:"5 tiny games. No typing, just tap. See how much you already know.",skip:"Skip intro",next:"Next",back:"Back",finish:"Start my plan",
+ s1:"You already know French",s1h:"Tap each card. These are French words English borrowed. How many did you know?",known:"I knew it",new:"New to me",knowCount:"You already know {n} of {t} words",
+ s2:"6 sounds that make French French",s2h:"Tap a sound to hear it, then try the quiz.",quiz:"Quick check",q1:"Which word has the OU (ऊ) sound?",q2:"Which one means “where?”",right:"Correct!",wrong:"Not quite — listen again",
+ s3:"Formal or casual?",s3h:"French has a polite “vous” and a friendly “tu”. Sort each phrase.",formal:"Formal",casual:"Casual",score:"{n} / {t} right",
+ s4:"Build your first sentences",s4h:"Tap the words that are true for you. That's your French introduction!",mine:"My introduction",
+ s5:"How to learn fast",s5h:"The 15-minute daily loop that this app is built on.",loop1:"Learn",loop1d:"5 min lesson with Camille, your AI teacher",loop2:"Speak",loop2d:"5 min repeating phrases out loud",loop3:"Review",loop3d:"5 min flashcards that come back just before you forget",
+ why:"Why it works",why1:"Speaking from day 1 builds confidence faster than reading",why2:"Spaced repetition: words return right before you'd forget them",why3:"Chunks like “je voudrais…” let you talk before you know grammar",
+ ex:"Example: a college student's first week (15 min a day)",exd:[["Mon","Greetings with Camille between lectures"],["Tue","Shadow 6 phrases on the bus"],["Wed","12 flashcards + order a coffee role-play"],["Thu","Introduce yourself in 6 sentences"],["Fri","Video: French sounds (10 min)"],["Sat","Translate drill, 10 sentences"],["Sun","Checkpoint: 5-min free chat"]],
+ done:"You just met 30+ French words and 6 sounds in about a minute.",explore:"Play again any time from the Play tab."},
+hi:{title:"60 सेकंड में फ़्रेंच",sub:"5 छोटे गेम। टाइप नहीं करना, बस टैप करो। देखो तुम पहले से कितना जानते हो।",skip:"इंट्रो छोड़ो",next:"आगे",back:"पीछे",finish:"मेरा प्लान शुरू करो",
+ s1:"तुम पहले से फ़्रेंच जानते हो",s1h:"हर कार्ड टैप करो। ये फ़्रेंच शब्द हैं जो अंग्रेज़ी में आ गए। कितने पता थे?",known:"पता था",new:"नया है",knowCount:"तुम {t} में से {n} शब्द पहले से जानते हो",
+ s2:"6 आवाज़ें जो फ़्रेंच को फ़्रेंच बनाती हैं",s2h:"आवाज़ सुनने के लिए टैप करो, फिर क्विज़ करो।",quiz:"छोटा टेस्ट",q1:"किस शब्द में OU (ऊ) की आवाज़ है?",q2:"किसका मतलब है “कहाँ?”",right:"सही!",wrong:"नहीं — फिर से सुनो",
+ s3:"औपचारिक या दोस्ताना?",s3h:"फ़्रेंच में आदर वाला “vous” और दोस्ताना “tu” होता है। हर वाक्य छाँटो।",formal:"औपचारिक",casual:"दोस्ताना",score:"{t} में से {n} सही",
+ s4:"अपने पहले वाक्य बनाओ",s4h:"जो शब्द तुम पर सही बैठें उन्हें टैप करो। यह रहा तुम्हारा फ़्रेंच परिचय!",mine:"मेरा परिचय",
+ s5:"जल्दी कैसे सीखें",s5h:"रोज़ का 15 मिनट वाला चक्र, जिस पर यह ऐप बना है।",loop1:"सीखो",loop1d:"5 मिनट AI टीचर कैमिल के साथ लेसन",loop2:"बोलो",loop2d:"5 मिनट वाक्य ज़ोर से दोहराओ",loop3:"दोहराओ",loop3d:"5 मिनट फ़्लैशकार्ड जो भूलने से ठीक पहले लौटते हैं",
+ why:"यह क्यों काम करता है",why1:"पहले दिन से बोलने से पढ़ने से जल्दी आत्मविश्वास आता है",why2:"Spaced repetition: शब्द भूलने से ठीक पहले वापस आते हैं",why3:"“je voudrais…” जैसे टुकड़ों से ग्रामर से पहले बोलना शुरू हो जाता है",
+ ex:"उदाहरण: एक कॉलेज स्टूडेंट का पहला हफ़्ता (रोज़ 15 मिनट)",exd:[["सोम","लेक्चर के बीच कैमिल के साथ अभिवादन"],["मंगल","बस में 6 वाक्य शैडो करो"],["बुध","12 फ़्लैशकार्ड + कॉफ़ी ऑर्डर रोल-प्ले"],["गुरु","6 वाक्यों में अपना परिचय"],["शुक्र","वीडियो: फ़्रेंच आवाज़ें (10 मिनट)"],["शनि","अनुवाद अभ्यास, 10 वाक्य"],["रवि","चेकपॉइंट: 5 मिनट खुली बातचीत"]],
+ done:"तुमने लगभग एक मिनट में 30+ फ़्रेंच शब्द और 6 आवाज़ें सीख लीं।",explore:"‘खेलो’ टैब से कभी भी दोबारा खेलो।"}};
+const qx=k=>(QX[L()][k]??QX.en[k]);
+const COG=[["croissant","क्ग़्वासाँ","buttery pastry","मक्खन वाली पेस्ट्री"],["café","काफ़े","coffee / café","कॉफ़ी / कैफ़े"],["cuisine","क्विज़ीन","cooking / kitchen","खाना पकाना / रसोई"],["rendez-vous","ग़ाँदे-वू","meeting, appointment","मुलाक़ात, अपॉइंटमेंट"],["boutique","बूतीक","small shop","छोटी दुकान"],["chauffeur","शोफ़र","driver","ड्राइवर"],["résumé","ग़ेज़üमे","summary (a CV is “un CV”)","सारांश (CV को “un CV” कहते हैं)"],["bon appétit","बोन आपेती","enjoy your meal","खाने का मज़ा लो"],["à la carte","आ ला काग़्त","from the menu","मेनू से"],["déjà vu","देझ़ा वü","already seen","पहले देखा हुआ"]];
+const SOUNDS=[["R","rouge","ग़ूझ़","red","from the throat, like a soft ग़","गले से, हल्का ग़"],["É","café","काफ़े","coffee","like ए in “day”","‘ए’ जैसा"],["È","mère","मेग़","mother","like ऐ in “bed”","‘ऐ’ जैसा"],["U","tu","तü","you","say ई with lips round like ऊ","होंठ ‘ऊ’ जैसे गोल करके ‘ई’"],["OU","jour","झ़ूग़","day","like ऊ in “food”","‘ऊ’ जैसा"],["ON","bon","बोँ","good","nasal, don't say the n","नाक से, n मत बोलो"]];
+const SORT=[["Comment allez-vous ?","F","How are you?","आप कैसे हैं?"],["Comment ça va ?","C","How's it going?","कैसा चल रहा है?"],["Salut !","C","Hi! / Bye!","हाय! / बाय!"],["S'il vous plaît","F","Please","कृपया"],["S'il te plaît","C","Please (to a friend)","प्लीज़ (दोस्त से)"],["Je vous en prie","F","You're welcome","कोई बात नहीं (आदर से)"],["De rien","C","No problem","कोई बात नहीं"],["Excusez-moi","F","Excuse me","माफ़ कीजिए"]];
+const BUILD=[["Je suis",[["étudiant","student","स्टूडेंट (पुरुष)"],["étudiante","student (f)","स्टूडेंट (महिला)"],["ingénieur","engineer","इंजीनियर"],["indien","Indian","भारतीय"]]],
+ ["J'habite à",[["Mumbai"],["Bangalore"],["Delhi"],["Paris"]]],
+ ["Je parle",[["hindi","Hindi","हिंदी"],["anglais","English","अंग्रेज़ी"],["un peu français","a little French","थोड़ी फ़्रेंच"]]],
+ ["J'aime",[["le cricket","cricket","क्रिकेट"],["la musique","music","संगीत"],["le chocolat","chocolate","चॉकलेट"],["voyager","to travel","घूमना"]]]];
+let QS={step:0,known:{},sound:null,q:{},sort:{},build:[0,0,0,0]};
+function play(){
+ const S=QS.step,N=5,pct=Math.round(100*(S+1)/N);
+ const head=`<div class="qhead"><div><div class="small muted">${S+1} / ${N}</div><h2 style="margin:2px 0 0">${qx("s"+(S+1))}</h2></div><button class="mini" onclick="qsEnd()">${qx("skip")} ${icon("arrow")}</button></div><div class="qbar"><i style="width:${pct}%"></i></div><p class="muted small" style="margin:10px 0 14px">${qx("s"+(S+1)+"h")}</p>`;
+ let body="";
+ if(S===0){const n=Object.values(QS.known).filter(v=>v===1).length,seen=Object.keys(QS.known).length;
+  body=`<div class="cog">${COG.map((c,i)=>`<div class="flip ${QS.known[i]!=null?"on":""}" onclick="this.classList.add('on');speak(${esc(JSON.stringify(c[0]))})"><div class="fi fr"><b>${esc(c[0])}</b><span class="small muted">${icon("vol")}</span></div>
+   <div class="fi bk"><b>${esc(c[0])}</b><span class="pr">${esc(c[1])}</span><span class="small">${esc(L()==="hi"?c[3]:c[2])}</span><span class="kn"><button class="mini ${QS.known[i]===1?"sel":""}" onclick="event.stopPropagation();QS.known[${i}]=1;play()">${icon("check")} ${qx("known")}</button><button class="mini ${QS.known[i]===0?"sel":""}" onclick="event.stopPropagation();QS.known[${i}]=0;play()">${qx("new")}</button></span></div></div>`).join("")}</div>
+   ${seen?`<div class="qwin">${icon("star")} ${qx("knowCount").replace("{n}",n).replace("{t}",COG.length)}</div>`:""}`}
+ if(S===1){const q1=QS.q.q1,q2=QS.q.q2,opt=(k,v,label,ok)=>`<button class="qopt ${QS.q[k]===v?(ok?"good":"bad"):""}" onclick="QS.q.${k}='${v}';speak('${label.replace(/'/g,"\\'")}');play()">${esc(label)}</button>`;
+  body=`<div class="snd">${SOUNDS.map((s,i)=>`<button class="stile ${QS.sound===i?"on":""}" onclick="QS.sound=${i};speak('${s[1]}',0.75);play()"><span class="big">${s[0]}</span><span class="frt">${s[1]}</span><span class="pr">${s[2]}</span><span class="small muted">${esc(L()==="hi"?s[5]:s[4])}</span></button>`).join("")}</div>
+  <h3>${qx("quiz")}</h3><p>${qx("q1")}</p><div class="qopts">${opt("q1","tu","tu",false)}${opt("q1","jour","jour",true)}${opt("q1","bon","bon",false)}</div>
+  ${q1?`<div class="small ${q1==="jour"?"good":"bad"}">${q1==="jour"?qx("right"):qx("wrong")}</div>`:""}
+  <p>${qx("q2")}</p><div class="qopts">${opt("q2","ou","ou",false)}${opt("q2","où","où",true)}</div>
+  ${q2?`<div class="small ${q2==="où"?"good":"bad"}">${q2==="où"?qx("right")+" où = where · ou = or (tu veux un chocolat ou un bonbon ?)":qx("wrong")}</div>`:""}`}
+ if(S===2){const done=Object.keys(QS.sort).length,ok=SORT.filter((s,i)=>QS.sort[i]===s[1]).length;
+  body=`<div class="sortl">${SORT.map((s,i)=>{const a=QS.sort[i],res=a?(a===s[1]?"good":"bad"):"";return`<div class="srow ${res}"><div style="flex:1"><span class="frt">${esc(s[0])}</span> <button class="mini" onclick="speak(${esc(JSON.stringify(s[0]))})">${icon("vol")}</button><div class="small muted">${esc(L()==="hi"?s[3]:s[2])}</div></div>
+   <button class="qopt sm ${a==="F"?res:""}" onclick="QS.sort[${i}]='F';play()">${qx("formal")}</button><button class="qopt sm ${a==="C"?res:""}" onclick="QS.sort[${i}]='C';play()">${qx("casual")}</button></div>`}).join("")}</div>
+   ${done?`<div class="qwin">${icon("target")} ${qx("score").replace("{n}",ok).replace("{t}",SORT.length)}</div>`:""}`}
+ if(S===3){const sent=BUILD.map((b,i)=>b[0]+" "+b[1][QS.build[i]][0]+".").map(s=>s.replace("J'habite à","J'habite à"));
+  body=BUILD.map((b,i)=>`<div class="brow"><span class="frt">${b[0]}</span>${b[1].map((w,j)=>`<button class="chipb ${QS.build[i]===j?"on":""}" onclick="QS.build[${i}]=${j};play();speak(${esc(JSON.stringify(b[0]+" "+w[0]))})">${esc(w[0])}${w[1]?`<small>${esc(L()==="hi"?w[2]:w[1])}</small>`:""}</button>`).join("")}</div>`).join("")+
+  `<div class="mine"><div class="small muted">${qx("mine")}</div><div class="fr">${sent.map(esc).join(" ")}</div><button class="btn ghost" onclick="speak(${esc(JSON.stringify(sent.join(" ")))})">${icon("vol")} ${t("listen")}</button> <button class="btn ghost" onclick="speak(${esc(JSON.stringify(sent.join(" ")))},0.65)">${icon("slow")} ${t("slow")}</button></div>`}
+ if(S===4){body=`<div class="loop">${[1,2,3].map(i=>`<div class="lstep"><div class="lnum">${i}</div><b>${qx("loop"+i)}</b><span class="small muted">${qx("loop"+i+"d")}</span></div>`).join(`<div class="larr">${icon("arrow")}</div>`)}</div>
+  <h3>${qx("why")}</h3><ul class="why">${[1,2,3].map(i=>`<li>${icon("check","good")} ${qx("why"+i)}</li>`).join("")}</ul>
+  <h3>${qx("ex")}</h3><div class="week7">${qx("exd").map(([d,x],i)=>`<div class="wd" style="animation-delay:${i*70}ms"><b>${d}</b><span>${x}</span></div>`).join("")}</div>
+  <div class="qwin">${icon("star")} ${qx("done")}</div>`}
+ $("#main").innerHTML=`<div class="card quick qin">${head}${body}
+ <div class="qnav">${S>0?`<button class="btn ghost" onclick="QS.step--;play()">${qx("back")}</button>`:"<span></span>"}
+ ${S<N-1?`<button class="btn big" onclick="QS.step++;play();scrollTo(0,0)">${qx("next")} ${icon("arrow")}</button>`:`<button class="btn big green" onclick="qsEnd(true)">${icon("play")} ${qx("finish")}</button>`}</div></div>
+ ${S===N-1?`<p class="small muted" style="text-align:center">${qx("explore")}</p>`:""}`;
+}
+function qsEnd(fin){P.s.introDone=true;if(fin){addXP(15);confetti()}save();QS.step=0;go("today")}
 
 /* ================= TODAY ================= */
 function today(){
@@ -646,7 +753,9 @@ function today(){
  const step=(n,label,time,btn)=>`<div class="step"><div class="num">${n}</div><div>${label}<div class="small muted">${time} ${t("min")}</div></div>${btn||""}</div>`;
  const fresh=!P.s.guideHidden&&P.turns===0&&!Object.values(P.done).some(v=>v!=="skip"),ai=aiMode()!=="none";
  const gs=(ok,txt,btn)=>`<div class="gstep ${ok?"ok":""}"><span class="gdot">${ok?icon("check"):""}</span><span style="flex:1">${txt}</span>${btn||""}</div>`;
+ const path=`<div class="path" aria-label="Week ${W.w}">${[1,2,3,4,5,6,7].map(d=>{const v=P.done[dayId(W.w,d)],c=v?"done":d===o.d?"cur":"";return`${d>1?`<span class="pl ${v||d<=o.d&&P.done[dayId(W.w,d-1)]?"done":""}"></span>`:""}<span class="pn ${c}" title="${esc(dayTitle(W,d))}">${v?icon("check"):d===7?icon("star"):d}</span>`}).join("")}</div>`;
  $("#main").innerHTML=`
+ ${!P.s.introDone?`<div class="card introCard"><div style="flex:1;min-width:220px"><h2 style="margin:0 0 4px">${icon("spark")} ${qx("title")}</h2><div class="small muted">${qx("sub")}</div></div><button class="btn big" onclick="QS.step=0;go('play')">${icon("play")} ${t("start")}</button><button class="mini" onclick="P.s.introDone=true;save();today()">${icon("x")}</button></div>`:""}
  ${fresh?`<div class="card guide"><div class="toolbar" style="margin-bottom:4px"><h2 style="margin:0">${icon("star")} ${t("startHere")}</h2><button class="mini" style="margin-left:auto" onclick="P.s.guideHidden=true;save();today()">${t("hideGuide")}</button></div>
   ${gs(false,t("gs1"),`<button class="spk" ${sp(nm(W.ph[0].fr))}>${icon("vol")}</button>`)}
   ${gs(ai,t("gs2"),ai?"":`<button class="btn ghost" onclick="go('set')">${t("set")}</button>`)}
@@ -655,7 +764,7 @@ function today(){
  <div class="card"><div class="hero"><div class="ring" style="--p:${pct}"><div>${m}<small>/ ${P.s.goalMin} ${t("min")}</small></div></div>
  <div style="flex:1;min-width:220px"><div class="small muted">${t("week")} ${W.w} · ${t("day")} ${o.d}/7 · <span class="tag ${W.lvl}">${W.lvl}</span> · ${st}</div>
  <h2 style="margin:6px 0 4px;font-size:1.3rem">${esc(wk(W).title)}</h2><div>${esc(dayTitle(W,o.d))}</div>
- <div class="small muted" style="margin-top:6px">${icon("book")} ${t("grammarWk")}: ${esc(wk(W).grammar)}<br>${icon("target")} ${t("canBy")}: ${esc(wk(W).can)}</div>
+ ${path}<div class="small muted" style="margin-top:6px">${icon("book")} ${t("grammarWk")}: ${esc(wk(W).grammar)}<br>${icon("target")} ${t("canBy")}: ${esc(wk(W).can)}</div>
  ${fresh?"":`<button class="btn" style="margin-top:10px" onclick="${ai?`startMode('${o.d===7?"exam":"lesson"}')`:due?`go('cards')`:`go('drill')`}">${icon("play")} ${t("continueDay")}: ${t("day")} ${o.d}</button>`}</div></div></div>
  <div class="card steps"><h2>${t("session")}</h2>
  ${step(1,`${t("s1")} — <b>${due}</b> ${t("due")}`,10,`<button class="btn ghost" onclick="go('cards')">${t("start")}</button>`)}
