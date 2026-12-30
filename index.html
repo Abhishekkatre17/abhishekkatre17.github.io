@@ -483,6 +483,109 @@ html.no-loader .loader{display:none}
 @media (max-width:900px){.bStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.bStats span{font-size:12px}.bTrain{white-space:pre-wrap}.bGrid{grid-template-columns:1fr}.bCard{min-height:0;padding:28px}.builds{padding:90px 0}.bStats{gap:22px}.bStats b{font-size:30px}}
 @media (prefers-reduced-motion:reduce){.bCard .bTag i,.bDemo.run .bar i{animation:none}}
 
+/* ---------- hiring desk ---------- */
+.desk{position:fixed;inset:0;z-index:118;visibility:hidden;pointer-events:none}
+.desk.open{visibility:visible;pointer-events:auto}
+.deskScrim{position:absolute;inset:0;background:rgba(10,9,8,.5);opacity:0;transition:opacity .45s var(--ease)}
+.desk.open .deskScrim{opacity:1}
+.deskSheet{position:absolute;top:0;right:0;bottom:0;width:min(880px,100%);background:#ece7dd;color:#161512;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .7s cubic-bezier(.16,1,.3,1);box-shadow:-30px 0 80px rgba(0,0,0,.25)}
+.desk.open .deskSheet{transform:none}
+.deskTop{display:flex;align-items:flex-start;gap:24px;padding:34px 44px 0}
+.deskTop h2{font-family:var(--display);font-weight:500;font-size:clamp(34px,4vw,52px);letter-spacing:-.045em;line-height:1;margin:0}
+.deskTop p{margin:10px 0 0;color:#5f5a51;font-size:16px;max-width:34em}
+.deskX{margin-left:auto;flex:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(22,21,18,.2);background:none;cursor:pointer;font-size:22px;line-height:1;color:inherit}
+.deskX:hover{border-color:var(--ember);color:var(--ember-ink,#b4441f)}
+.deskTabs{display:flex;gap:4px;padding:26px 44px 0;border-bottom:1px solid rgba(22,21,18,.12)}
+.deskTabs button{position:relative;background:none;border:0;padding:12px 14px 16px;font-size:15.5px;cursor:pointer;color:#6c665c}
+.deskTabs button[aria-selected="true"]{color:#161512}
+.deskTabs button::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--ember);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.deskTabs button[aria-selected="true"]::after{transform:none}
+.deskBody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:30px 44px 60px}
+.dPane[hidden]{display:none}
+.dPane > *{animation:dIn .55s var(--ease) both}
+.dPane > *:nth-child(2){animation-delay:.05s}.dPane > *:nth-child(3){animation-delay:.1s}.dPane > *:nth-child(4){animation-delay:.15s}
+@keyframes dIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dLabel{display:block;font-size:14px;color:#6c665c;margin:0 0 12px}
+.roleChips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.roleChips button{height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(22,21,18,.22);background:#f4f0e8;cursor:pointer;font-size:15px;color:inherit;transition:border-color .25s,background-color .25s,color .25s,transform .25s var(--ease)}
+.roleChips button:hover{border-color:var(--ember);transform:translateY(-1px)}
+.roleChips button[aria-pressed="true"]{background:#161512;color:#ece7dd;border-color:#161512}
+.jd{width:100%;min-height:150px;resize:vertical;box-sizing:border-box;border:1px solid rgba(22,21,18,.2);border-radius:14px;background:#f6f3ec;padding:16px 18px;font:400 15.5px/1.55 var(--body);color:#161512}
+.jd:focus{outline:2px solid var(--ember);outline-offset:1px;border-color:transparent}
+.jdRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px}
+.btnInk{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;border:0;background:#161512;color:#ece7dd;font:500 15.5px var(--body);cursor:pointer;text-decoration:none;transition:background-color .25s}
+.btnInk:hover{background:var(--ember);color:#1a0d07}
+.btnLine{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(22,21,18,.25);background:none;color:inherit;font:400 15px var(--body);cursor:pointer;text-decoration:none}
+.btnLine:hover{border-color:var(--ember)}
+.jdNote{font-size:13.5px;color:#6c665c}
+.fit{margin-top:38px;border-top:1px solid rgba(22,21,18,.14);padding-top:34px}
+.fit[hidden]{display:none}
+.fitHead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:rgba(22,21,18,.1)}
+.ring .fg{stroke:var(--ember);stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.16,1,.3,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:500;font-size:36px;letter-spacing:-.04em}
+.fitHead h3{font-family:var(--display);font-weight:500;font-size:clamp(26px,3vw,34px);letter-spacing:-.035em;line-height:1.08;margin:0}
+.fitHead p{margin:10px 0 0;color:#5f5a51;font-size:15.5px;line-height:1.5}
+.fitList{list-style:none;margin:30px 0 0;padding:0}
+.fitList > li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid rgba(22,21,18,.11);opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.fitList > li.in{opacity:1;transform:none}
+.fitList i{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--ember)}
+.fitList i.p{background:none;border:2px solid var(--ember)}
+.fitList i.g{background:none;border:2px dashed rgba(22,21,18,.35)}
+.fitList h4{margin:0;font-size:16.5px;font-weight:500}
+.fitList h4 small{font-weight:400;color:#7b756a;font-size:13px;margin-left:8px}
+.ev{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ev button,.ev a{display:inline-flex;align-items:baseline;gap:8px;text-align:left;padding:9px 14px;border-radius:10px;border:1px solid rgba(22,21,18,.13);background:#f6f3ec;cursor:pointer;font-size:14px;line-height:1.35;color:inherit;text-decoration:none;max-width:100%;transition:border-color .25s,transform .25s var(--ease)}
+.ev button:hover,.ev a:hover{border-color:var(--ember);transform:translateY(-1px)}
+.ev b{font-family:var(--display);font-weight:500;color:var(--ember-ink,#b4441f);white-space:nowrap}
+.ev span{color:#4d483f}
+.gapNote{margin:8px 0 0;font-size:14px;color:#6c665c;line-height:1.5}
+.yrs{margin:26px 0 0;padding:16px 18px;border-radius:12px;background:#f6f3ec;border:1px solid rgba(22,21,18,.1);font-size:15px;line-height:1.5}
+.fitActs{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.qList{list-style:none;margin:0;padding:0}
+.qList > li{border-top:1px solid rgba(22,21,18,.12)}
+.qList > li:last-child{border-bottom:1px solid rgba(22,21,18,.12)}
+.qBtn{width:100%;display:flex;align-items:center;gap:18px;text-align:left;background:none;border:0;padding:22px 0;cursor:pointer;color:inherit;font:500 clamp(18px,2vw,21px)/1.3 var(--display);letter-spacing:-.02em}
+.qBtn span{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(22,21,18,.2);display:grid;place-items:center;font:400 18px var(--body);transition:transform .4s var(--ease),background-color .3s}
+.qList li.open .qBtn span{transform:rotate(45deg);background:#161512;color:#ece7dd}
+.qBody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.qList li.open .qBody{grid-template-rows:1fr}
+.qBody > div{overflow:hidden}
+.star{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 18px;padding:0 0 26px;font-size:15.5px;line-height:1.55}
+.star dt{font-size:13px;color:var(--ember-ink,#b4441f);padding-top:2px}
+.star dd{margin:0;color:#3a362f}
+.star ul{margin:0;padding-left:18px}
+.star .go{grid-column:2;justify-self:start;margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.facts div{padding:18px 0;border-top:1px solid rgba(22,21,18,.12)}
+.facts dt{font-size:13.5px;color:#6c665c;margin-bottom:6px}
+.facts dd{margin:0;font-size:16px;line-height:1.45}
+.factsActs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+/* entry points */
+.hireBtn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(238,233,223,.28);background:rgba(20,19,17,.35);color:#eee9df;font:500 14.5px var(--body);cursor:pointer;pointer-events:auto;transition:background-color .3s,border-color .3s,color .3s}
+.hireBtn i{width:8px;height:8px;border-radius:50%;background:var(--ember);animation:pulse 2.4s infinite}
+.hireBtn:hover{background:var(--ember);border-color:var(--ember);color:#1a0d07}
+.hireBtn:hover i{background:#1a0d07}
+.dock{position:fixed;left:50%;bottom:22px;z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(22,21,18,.92);color:#eee9df;box-shadow:0 14px 40px rgba(0,0,0,.28);transform:translate(-50%,140%);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.dock.show{transform:translate(-50%,0)}
+.dock button,.dock a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:0;background:none;color:inherit;font:400 14.5px var(--body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.dock .main{background:var(--ember);color:#1a0d07;font-weight:500}
+.dock .main:hover{background:#eee9df}
+.dock a:hover,.dock button:not(.main):hover{background:rgba(238,233,223,.1)}
+.dock .x{width:36px;padding:0;justify-content:center;color:#9f988b}
+body.dialog-open .dock{transform:translate(-50%,140%)}
+@media (max-width:760px){
+  .deskTop{padding:24px 20px 0}.deskTabs{padding:18px 12px 0;overflow-x:auto}.deskBody{padding:24px 20px 90px}
+  .fitHead{grid-template-columns:1fr;gap:18px}.ring{width:110px;height:110px}
+  .facts{grid-template-columns:1fr}.star{grid-template-columns:1fr;gap:4px}.star .go{grid-column:1}
+  .dock{bottom:14px;max-width:calc(100% - 24px)}.dock .hideS{display:none}
+  .deskTop p{display:none}.deskTabs button{white-space:nowrap;font-size:14.5px;padding:10px 12px 14px}.deskTop h2{font-size:34px}
+}
+@media print{.desk,.dock{display:none!important}}
+
 /* touch devices: drop effects that are cheap on a laptop but expensive on a phone */
 @media (hover:none),(pointer:coarse){
   body::before{display:none}
@@ -588,7 +691,7 @@ html.no-loader .loader{display:none}
     <li><a href="#builds">Builds</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <div class="soc" style="margin-top:34px"><button type="button" class="pill" data-open-pal style="height:44px;color:#eee9df;border-color:rgba(238,233,223,.24)">Search the site</button><button type="button" class="pill" data-summary style="height:44px;color:#eee9df;border-color:rgba(238,233,223,.24)">60-second version</button></div>
+  <div class="soc" style="margin-top:34px"><button type="button" class="pill" data-desk="match" style="height:44px;color:#1a0d07;background:var(--ember);border-color:var(--ember)">Hiring desk</button><button type="button" class="pill" data-open-pal style="height:44px;color:#eee9df;border-color:rgba(238,233,223,.24)">Search the site</button><button type="button" class="pill" data-summary style="height:44px;color:#eee9df;border-color:rgba(238,233,223,.24)">60-second version</button></div>
   <div class="soc"><a href="https://www.linkedin.com/in/abhishek-katre-0a16031b5/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:katreabhishek317@gmail.com">Email</a><a class="cvLink" href="Abhishek_Katre_CV.pdf" download>Resume</a></div>
 </aside>
 
@@ -596,6 +699,7 @@ html.no-loader .loader{display:none}
   <div class="wrap">
     <a class="logo" href="#top"><span class="c">©</span><span>Abhishek Katre</span></a>
     <nav aria-label="Sections"><a href="#story">Story</a><a href="#work">Work</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#builds">Builds</a><a href="#contact">Contact</a></nav>
+    <button class="kChip" type="button" data-desk="match" style="padding:0 16px">Hiring desk</button>
     <button class="kChip" type="button" id="palBtn" aria-haspopup="dialog" aria-controls="pal">Search <kbd id="kHint">Ctrl K</kbd></button>
   </div>
 </header>
@@ -605,7 +709,7 @@ html.no-loader .loader{display:none}
   <div id="heroGL" aria-hidden="true"></div>
   <svg class="heroDots" id="heroDots" viewBox="0 0 460 460" aria-hidden="true"></svg>
   <div class="pin"><span>Based in India,<br>working remotely</span><span class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#eee9df" stroke-width="1.2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg></span></div>
-  <div class="role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 9v9H9"/></svg>Supply, product<br>and strategy<span>Senior Manager at Urban Company</span></div>
+  <div class="role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 9v9H9"/></svg>Supply, product<br>and strategy<span>Senior Manager at Urban Company</span><button type="button" class="hireBtn" data-desk="match"><i aria-hidden="true"></i>Hiring? Check the fit</button></div>
   <h1 class="marq" id="heroMarq" aria-label="Abhishek Katre"><span class="track" aria-hidden="true"><span>Abhishek Katre —</span><span>Abhishek Katre —</span><span>Abhishek Katre —</span><span>Abhishek Katre —</span></span></h1>
 </section>
 
@@ -874,6 +978,45 @@ html.no-loader .loader{display:none}
 </section>
 </main>
 <div id="printSheet" aria-hidden="true"></div>
+<div class="dock" id="dock" aria-label="For recruiters">
+  <button type="button" class="main" data-desk="match">Check the fit for your role</button>
+  <a class="cvLink hideS" href="Abhishek_Katre_CV.pdf" download>Resume</a>
+  <a id="dockMail" href="mailto:katreabhishek317@gmail.com">Email</a>
+  <button type="button" class="x" id="dockX" aria-label="Hide this bar">×</button>
+</div>
+<div class="desk" id="desk" role="dialog" aria-modal="true" aria-labelledby="deskH" aria-hidden="true">
+  <div class="deskScrim" data-dclose></div>
+  <div class="deskSheet">
+    <div class="deskTop">
+      <div><h2 id="deskH">Hiring desk</h2><p>For recruiters and hiring managers. Check the fit against your role, read interview answers backed by real work, and get the facts you need.</p></div>
+      <button type="button" class="deskX" data-dclose aria-label="Close the hiring desk">×</button>
+    </div>
+    <div class="deskTabs" role="tablist" aria-label="Hiring desk">
+      <button type="button" role="tab" id="dt-match" aria-controls="dp-match" aria-selected="true">Check the fit</button>
+      <button type="button" role="tab" id="dt-ask" aria-controls="dp-ask" aria-selected="false" tabindex="-1">Interview answers</button>
+      <button type="button" role="tab" id="dt-facts" aria-controls="dp-facts" aria-selected="false" tabindex="-1">Quick facts</button>
+    </div>
+    <div class="deskBody" id="deskBody">
+      <section class="dPane" id="dp-match" role="tabpanel" aria-labelledby="dt-match">
+        <span class="dLabel" id="rolesL">Pick the role you're hiring for</span>
+        <div class="roleChips" id="roleChips" role="group" aria-labelledby="rolesL"></div>
+        <label class="dLabel" for="jd">Or paste your job description</label>
+        <textarea class="jd" id="jd" placeholder="Paste the role's responsibilities and requirements here. Nothing leaves your browser."></textarea>
+        <div class="jdRow"><button type="button" class="btnInk" id="jdGo">Check the fit</button><span class="jdNote">Matching runs on this page only. Every match links to the work behind it.</span></div>
+        <div class="fit" id="fit" hidden aria-live="polite"></div>
+      </section>
+      <section class="dPane" id="dp-ask" role="tabpanel" aria-labelledby="dt-ask" hidden>
+        <span class="dLabel">Common interview questions, answered with real work. Each answer opens the full case.</span>
+        <ul class="qList" id="qList"></ul>
+      </section>
+      <section class="dPane" id="dp-facts" role="tabpanel" aria-labelledby="dt-facts" hidden>
+        <dl class="facts" id="facts"></dl>
+        <div class="factsActs" id="factsActs"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
 <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Search the site">
   <div class="palBox">
     <input class="palIn" id="palIn" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" placeholder="Search cases, writing and actions" autocomplete="off" spellcheck="false">
@@ -1052,11 +1195,12 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* ---------- preloader ---------- */
 (function () {
   const L = $("#loader");
-  let seen = false; try { seen = sessionStorage.getItem("ak-seen") === "1"; sessionStorage.setItem("ak-seen", "1"); } catch (e) {}
-  if (reduce || seen || new URLSearchParams(location.search).has("still")) { document.documentElement.classList.add("no-loader"); return; }
+  let seen = false; try { seen = Date.now() - (+localStorage.getItem("ak-seen") || 0) < 864e5; localStorage.setItem("ak-seen", String(Date.now())); } catch (e) {}
+  const deep = location.hash.length > 1 || new URLSearchParams(location.search).has("for");
+  if (reduce || seen || deep || new URLSearchParams(location.search).has("still")) { document.documentElement.classList.add("no-loader"); return; }
   let i = 0; const h = $("#hello");
-  const tick = () => { i++; if (i < HELLOS.length) { h.textContent = HELLOS[i]; setTimeout(tick, i === 1 ? 420 : 150); } else { L.classList.add("out"); setTimeout(() => document.documentElement.classList.add("no-loader"), 1100); } };
-  setTimeout(tick, 700);
+  const tick = () => { i++; if (i < HELLOS.length) { h.textContent = HELLOS[i]; setTimeout(tick, i === 1 ? 340 : 120); } else { L.classList.add("out"); setTimeout(() => document.documentElement.classList.add("no-loader"), 1100); } };
+  setTimeout(tick, 500);
 })();
 
 /* ---------- photo ---------- */
@@ -1181,7 +1325,7 @@ const POSTS = [{"title": "We're all hypocrites. The ones who grow do it on purpo
         <li><strong>IIT Madras alumni office</strong>, Analyst intern, 2023: analysed ₹400 crore across 100+ funds and helped launch the IITM Founder Circle.</li>
         <li><strong>Zenith</strong>, Founder's office intern, 2023: shipped in-app video calls that lifted engagement 20%.</li></ul>
       <h3>How I work</h3><ul><li>Sort the problem by cause before choosing a fix.</li><li>Check settings and process before adding people.</li><li>Treat the explanation everyone repeats as one hypothesis to test.</li></ul>
-      <div class="acts"><a class="solid" href="${esc(mailHref())}">Email me</a><a href="${esc(resumeFor(lens))}" download>Resume${L && L.cv ? " (" + esc(L.cv) + ")" : ""}</a><a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a><a href="#work" data-close>See all work</a></div>
+      <div class="acts"><a class="solid" href="${esc(mailHref())}">Email me</a><a href="${esc(resumeFor(lens))}" download>Resume${L && L.cv ? " (" + esc(L.cv) + ")" : ""}</a><a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a><a href="#hire" data-desk="match" data-close>Check the fit for your role</a><a href="#work" data-close>See all work</a></div>
     </div>`; }
   function open(i) {
     $("#rNext").hidden = false; $("#rBarT").textContent = "Abhishek Katre, writing";
@@ -1277,16 +1421,16 @@ function variableProximity(el, { from = { wght: 500, wdth: 100 }, to = { wght: 8
 function decrypt(el, { speed = 34, perTick } = {}) {
   if (!el || reduce || el._dec) return;
   const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  while (walk.nextNode()) if (walk.currentNode.nodeValue.trim()) nodes.push(walk.currentNode);
+  while (walk.nextNode()) if (walk.currentNode.nodeValue.trim() && !walk.currentNode.parentElement.closest("button")) nodes.push(walk.currentNode);
   if (!nodes.length) return;
   const orig = nodes.map((n) => n.nodeValue), pool = [...new Set(orig.join("").replace(/\s/g, ""))];
   const total = orig.reduce((a, s) => a + s.length, 0), step = perTick || Math.max(1, Math.ceil(total / 26));
-  let done = 0; el._dec = true;
+  let done = 0; el._dec = true; const t0 = performance.now(), dur = Math.max(300, Math.ceil(total / step) * speed);
   const frame = () => {
+    done = Math.floor(((performance.now() - t0) / dur) * total);
     let k = 0;
     nodes.forEach((n, j) => { n.nodeValue = [...orig[j]].map((c) => { const i = k++; return i < done || /\s/.test(c) ? c : pool[(Math.random() * pool.length) | 0]; }).join(""); });
-    done += step;
-    if (done <= total + step) setTimeout(frame, speed); else { nodes.forEach((n, j) => (n.nodeValue = orig[j])); el._dec = false; }
+    if (done < total) setTimeout(frame, speed); else { nodes.forEach((n, j) => (n.nodeValue = orig[j])); el._dec = false; }
   };
   frame();
 }
@@ -1474,6 +1618,212 @@ function clickSpark({ color = "#e8653a", count = 8, size = 12, radius = 26, dura
 })();
 
 
+/* ---------- hiring desk: fit check, interview answers, quick facts ---------- */
+(function () {
+  const D = $("#desk"); if (!D) return;
+  /* what the site can back with evidence. i: case index; x: other proof on the site */
+  const SITE = { builds: { href: "#builds", fig: "Live", text: "French Coach, an AI tutor I built and shipped" }, tutor: { href: "#builds", fig: "In progress", text: "Fine-tuning my own tutor model with Unsloth" }, iitm: { href: "#about", fig: "B.Tech", text: "IIT Madras, 2020–24" }, remote: { href: "#hero", fig: "Remote", text: "Based in India, working across time zones" }, fr: { href: "#builds", fig: "A1", text: "French, studying towards B1 for a move to France" } };
+  const COMP = [
+    { k: "sql", label: "SQL and data analysis", re: /\bsql\b|data analy|analytical|snowflake|data[- ]driven|\bexcel\b|spreadsheet|quantitative/, ev: [3, 7, 10] },
+    { k: "rca", label: "Root-cause analysis and problem solving", re: /root[- ]cause|problem[- ]solv|diagnos|troubleshoot|first[- ]principles|solve (complex|hard)/, ev: [3, 2, 7] },
+    { k: "hypo", label: "Hypothesis-driven research and testing", re: /hypothes|experiment|a\/b test|test and learn|insights?\b/, ev: [7, 9] },
+    { k: "struct", label: "Structuring messy problems", re: /structur|framework|issue tree|mece|ambiguous problems|break down/, ev: [12, 2, 9] },
+    { k: "forecast", label: "Forecasting and capacity planning", re: /forecast|capacity|demand planning|supply planning|resource planning/, ev: [1, 0, 8] },
+    { k: "supply", label: "Supply and marketplace operations", re: /supply|marketplace|two[- ]sided|fulfil|logistics|operations|\bops\b|on[- ]demand/, ev: [0, 2, 3] },
+    { k: "process", label: "Process design and SOPs", re: /process (design|improvement|excellence|optimi)|processes|\bsops?\b|standard operating|playbook|automat|efficien|operational excellence/, ev: [4, 5, 3] },
+    { k: "kpi", label: "Metrics, KPIs and dashboards", re: /\bkpis?\b|metric|dashboard|\bokrs?\b|power ?bi|tableau|looker|reporting/, ev: [2, 10, 8] },
+    { k: "lead", label: "Leading teams", re: /lead(ing)? (a |the )?team|people manag|manag(e|ing) (a |the )?team|direct reports|mentor|coach(ing)? (a |the )?team|team leadership/, ev: [0, 16] },
+    { k: "stake", label: "Stakeholder management and cross-team work", re: /stakeholder|cross[- ]functional|influenc|alignment|collaborat|partner(ing)? with|work closely with/, ev: [6, 13, 0] },
+    { k: "launch", label: "Launching new products, lines or markets", re: /launch|0 ?(to|→|-) ?1|zero to one|new product|go[- ]to[- ]market|\bgtm\b|new market|expansion|incubat/, ev: [6, 14, 15] },
+    { k: "product", label: "Product requirements and roadmaps", re: /product (manag|sense|requirement|roadmap|strategy|discovery|spec)|\bprds?\b|roadmap|user stor|feature (prioriti|development|spec|launch)|product thinking/, ev: [14, 6, 7] },
+    { k: "research", label: "User and customer research", re: /user research|customer research|interview|survey|customer insight|voice of (the )?customer|feedback|\bnps\b|\bcsat\b/, ev: [7, 14, 10] },
+    { k: "pricing", label: "Pricing and unit economics", re: /pricing|unit economics|p&l|margin|revenue|moneti[sz]|business case/, ev: [8, 6, 15] },
+    { k: "finance", label: "Financial analysis", re: /financial|valuation|investment|\bfunds?\b|portfolio|due diligence|fp&a|financial model/, ev: [15, 17] },
+    { k: "market", label: "Market sizing and mapping", re: /market (siz|research|map|analysis|landscape)|\btam\b|competitive (analysis|landscape|intelligence)|sizing/, ev: [17, 9, 15] },
+    { k: "change", label: "Change management and rollouts", re: /change management|roll ?out|transformation|adoption|implementation|scal(e|ing) (up|across)/, ev: [5, 2] },
+    { k: "comms", label: "Clear writing and executive communication", re: /communicat|written|writing|presentation|storytell|executive|c-suite|senior leadership|\bboard\b/, ev: [9, 13, 12] },
+    { k: "field", label: "Field work and on-the-ground execution", re: /field|on[- ]ground|on the ground|site visit|frontline|travel/, ev: [10, 13] },
+    { k: "model", label: "Segmentation, scoring and statistics", re: /segment|scoring|cohort|cluster|regression|statistic|predictive|machine learning/, ev: [11, 10, 9] },
+    { k: "cx", label: "Customer experience and quality", re: /customer experience|\bcx\b|quality|customer satisfaction|retention|churn|service level|\bsla\b/, ev: [7, 0, 4] },
+    { k: "partner", label: "Managing partners, vendors or a workforce", re: /vendor|partner (manag|onboard|network)|\bgig\b|workforce|service provider|supplier|field force/, ev: [0, 1, 4] },
+    { k: "ambig", label: "Ownership in fast, ambiguous settings", re: /fast[- ]paced|ambigu|startup|scrappy|ownership|self[- ]starter|bias (for|to) action|hands[- ]on/, ev: [12, 6, 3] },
+    { k: "social", label: "Social impact, policy and governance", re: /social impact|public policy|government|public sector|development sector|\bngos?\b|governance|inclusive|impact investing|\bpolicy\b/, ev: [10, 9, 12] },
+    { k: "client", label: "Client management", re: /client|account manag|customer success|relationship manag/, ev: [13, 12] },
+    { k: "ai", label: "AI and LLMs", re: /\bai\b|\bllms?\b|genai|generative|gpt|artificial intelligence/, ev: ["builds", "tutor"], partial: "Self-taught and building; not yet in a paid role" },
+    { k: "python", label: "Python", re: /python/, ev: ["tutor"], partial: "Learning; uses it for side projects" },
+    { k: "edu", label: "Degree in engineering or a related field", re: /bachelor|degree|engineering|b\.?tech|graduate|\bstem\b/, ev: ["iitm"] },
+    { k: "remote", label: "Works remotely", re: /remote|distributed|async/, ev: ["remote"] },
+    { k: "french", label: "French", re: /french|français/, ev: ["fr"], partial: "Beginner (A1), on a 12-week plan to B1" },
+  ];
+  const BYK = Object.fromEntries(COMP.map((c) => [c.k, c]));
+  const ROLES = [
+    { k: "pm", label: "Product manager", lens: "product", req: ["product", "research", "hypo", "sql", "kpi", "launch", "stake", "comms", "cx", "ai"], gaps: ["A full-time product manager title. Product work so far: a founder's-office internship, and product changes raised from operations."] },
+    { k: "sops", label: "Strategy & operations", lens: "ops", req: ["struct", "sql", "kpi", "process", "rca", "stake", "forecast", "pricing", "change", "comms", "ambig"] },
+    { k: "cons", label: "Consulting", lens: "consulting", req: ["struct", "hypo", "rca", "market", "model", "comms", "client", "sql", "field", "stake"], gaps: ["Time at a strategy consulting firm. Consulting work so far: a year at a political consultancy."] },
+    { k: "supply", label: "Supply & operations", lens: "ops", req: ["supply", "forecast", "partner", "process", "kpi", "sql", "lead", "cx", "rca", "change"] },
+    { k: "fo", label: "Founder's office / Chief of staff", lens: "founder", req: ["ambig", "launch", "struct", "stake", "process", "kpi", "comms", "lead", "pricing", "rca"] },
+    { k: "vc", label: "Venture & impact", lens: "vc", req: ["finance", "market", "struct", "model", "social", "comms", "hypo", "sql", "launch"], gaps: ["Investing or deal work at a fund. Closest so far: analysing ₹400 crore of alumni funds at IIT Madras."] },
+  ];
+  const QS = [
+    { q: "Tell me about a time data changed a decision.", i: 7 },
+    { q: "Describe a problem you solved without adding people or budget.", i: 3 },
+    { q: "How have you led a team through a hard target?", i: 0 },
+    { q: "Tell me about something you launched from scratch.", i: 6 },
+    { q: "How do you bring structure to an open-ended problem?", i: 12 },
+    { q: "Tell me about a framework you built that others adopted.", i: 2 },
+    { q: "How have you influenced senior leaders?", i: 13 },
+    { q: "Tell me about a product change that improved the customer experience.", i: 14 },
+    { q: "How do you plan ahead instead of reacting?", i: 1 },
+  ];
+  const fullTimeYears = () => { const ms = Date.now() - new Date(2024, 6, 1).getTime(); return Math.max(0, ms / (365.25 * 864e5)); };
+  const yrsTxt = () => { const y = fullTimeYears(); return (Math.round(y * 2) / 2).toString().replace(/\.0$/, ""); };
+
+  /* ---- open / close ---- */
+  let lastFocus = null, current = null;
+  const tabs = $$('.deskTabs [role="tab"]', D);
+  function show(tab) {
+    tabs.forEach((t) => { const on = t.id === "dt-" + tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !on; });
+    $("#deskBody").scrollTop = 0;
+  }
+  function open(tab, role) {
+    if (window.PALETTE) PALETTE.close(true); if (typeof setMenu === "function") setMenu(false);
+    if (!D.classList.contains("open")) lastFocus = document.activeElement;
+    D.classList.add("open"); D.setAttribute("aria-hidden", "false"); document.body.classList.add("dialog-open");
+    if (lenis) lenis.stop(); document.documentElement.style.overflow = "hidden";
+    show(tab || "match"); if (role) runRole(role, true);
+    setTimeout(() => (tab === "match" || !tab ? $("#roleChips button") : $(".deskX", D)).focus({ preventScroll: true }), 120);
+    if (!role) setHash(tab && tab !== "match" ? "#hire-" + tab : "#hire");
+  }
+  function close() {
+    D.classList.remove("open"); D.setAttribute("aria-hidden", "true"); document.body.classList.remove("dialog-open");
+    document.documentElement.style.overflow = ""; if (lenis) lenis.start(); setHash("");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function setHash(h) { try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) {} }
+  window.DESK = { open, close };
+  D.addEventListener("click", (e) => { if (e.target.closest("[data-dclose]")) close(); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-desk]"); if (b) { e.preventDefault(); open(b.dataset.desk, b.dataset.role); } });
+  D.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+    if (e.target.getAttribute("role") === "tab" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { const i = tabs.indexOf(e.target), n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.click(); n.focus(); }
+    if (e.key === "Tab") { const f = $$("button, a[href], textarea, [tabindex='0']", D).filter((x) => x.offsetParent && !x.disabled && x.tabIndex !== -1); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  tabs.forEach((t) => t.addEventListener("click", () => { const k = t.id.slice(3); show(k); setHash(k === "match" ? (current && current.key ? "#fit-" + current.key : "#hire") : "#hire-" + k); }));
+
+  /* ---- evidence chips ---- */
+  function chip(e) {
+    if (typeof e === "number") { const c = CASES[e]; return `<button type="button" data-case="${e}"><b>${esc(FIG[e])}</b><span>${esc(c.title)} · ${esc(ORGS[c.org])}, ${esc(YEAR[e])}</span></button>`; }
+    const s = SITE[e]; return `<a href="${s.href}" data-dgo><b>${esc(s.fig)}</b><span>${esc(s.text)}</span></a>`;
+  }
+  $("#deskBody").addEventListener("click", (e) => {
+    const c = e.target.closest("[data-case]"); if (c) { close(); setTimeout(() => openCase(+c.dataset.case, true), 250); return; }
+    const g = e.target.closest("[data-dgo]"); if (g) { e.preventDefault(); close(); const t = $(g.getAttribute("href")); setTimeout(() => (lenis ? lenis.scrollTo(t) : t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })), 250); }
+  });
+
+  /* ---- fit check ---- */
+  $("#roleChips").innerHTML = ROLES.map((r) => `<button type="button" data-rk="${r.k}" aria-pressed="false">${esc(r.label)}</button>`).join("");
+  $("#roleChips").addEventListener("click", (e) => { const b = e.target.closest("[data-rk]"); if (b) runRole(b.dataset.rk); });
+  $("#jdGo").addEventListener("click", runJD);
+  $("#jd").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) runJD(); });
+  function press(k) { $$("#roleChips [data-rk]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rk === k))); }
+  function runRole(k, fromLink) {
+    const r = ROLES.find((x) => x.k === k); if (!r) return;
+    press(k); $("#jd").value = "";
+    if (r.lens && typeof setLens === "function" && LENS[r.lens]) setLens(r.lens, false);
+    render({ key: k, title: r.label, comps: r.req.map((x) => BYK[x]), gaps: r.gaps || [], years: null, lens: r.lens });
+    if (!fromLink) setHash("#fit-" + k);
+  }
+  function runJD() {
+    const raw = $("#jd").value.trim(); if (!raw) { $("#jd").focus(); return; }
+    press(null);
+    const low = raw.toLowerCase();
+    const BOIL = /equal opportunit|benefit|salary|compensation|insurance|how to apply|apply now|about (us|the company)|our mission|perks|holiday|paid leave|diversity|privacy|visa|relocat|job type|pay range|\bctc\b|we offer/i;
+    const ASK = /experience|ability|skill|knowledge|familiar|proficien|degree|must|required|you will|you'll|responsib|\bown\b|drive|manage|build|develop|work with|lead|deliver|define|design|create|fluent|language|certif|plus\b|preferred|nice to have|expert/i;
+    const lines = raw.split(/\n|•|·|;|\u2022/).flatMap((l) => (l.length > 220 ? l.split(/\.\s+/) : [l])).map((s) => s.replace(/^[\s\-–—*>\d.)]+/, "").trim()).filter((s) => s.length >= 12 && s.length <= 240 && !BOIL.test(s));
+    const LT = lines.map((l) => l.toLowerCase()), comps = COMP.filter((c) => LT.some((l) => c.re.test(l)));
+    /* a line counts as a gap when nothing on the site covers it, or it names a tool or language not shown here */
+    const UNSEEN = /salesforce|hubspot|sap\b|oracle|jira|figma|tableau|looker|java\b|javascript|react|aws|gcp|azure|german|spanish|mandarin|japanese|arabic|cpa|cfa|mba\b|six sigma|pmp/;
+    const gaps = lines.filter((l, n) => l.length >= 25 && ASK.test(l) && (UNSEEN.test(LT[n]) || !COMP.some((c) => c.re.test(LT[n])))).slice(0, 5);
+    const ym = low.match(/(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*)?\+?\s*(?:years|yrs)/);
+    const first = raw.split("\n").map((s) => s.trim()).find(Boolean) || "";
+    const title = first.length <= 70 && !/[.:]$/.test(first) ? first : "Your role";
+    const lensGuess = comps.some((c) => c.k === "product") ? "product" : comps.some((c) => c.k === "finance") ? "vc" : comps.some((c) => c.k === "client" || c.k === "struct") ? "consulting" : comps.some((c) => c.k === "supply" || c.k === "forecast") ? "ops" : null;
+    if (lensGuess && typeof setLens === "function") setLens(lensGuess, false);
+    render({ key: null, title, comps, gaps, years: ym ? +ym[1] : null, lens: lensGuess, jd: true });
+  }
+  function render(R) {
+    current = R;
+    const box = $("#fit");
+    if (!R.comps.length) { box.hidden = false; box.innerHTML = `<p class="gapNote">I couldn't find requirements in that text to match against. Try pasting the responsibilities and requirements sections, or pick a role above.</p>`; return; }
+    const strong = R.comps.filter((c) => !c.partial), part = R.comps.filter((c) => c.partial);
+    const total = strong.length + part.length + R.gaps.length, score = Math.round((100 * (strong.length + 0.5 * part.length)) / total);
+    const C = 2 * Math.PI * 58;
+    const row = (c) => `<li><i class="${c.partial ? "p" : ""}" aria-hidden="true"></i><div><h4>${esc(c.label)}${c.partial ? `<small>Partly: ${esc(c.partial)}</small>` : ""}</h4><div class="ev">${c.ev.slice(0, 2).map(chip).join("")}</div></div></li>`;
+    const gapRow = (g) => `<li><i class="g" aria-hidden="true"></i><div><h4>${esc(g)}</h4><p class="gapNote">Not shown on this site. Worth asking about in a first call.</p></div></li>`;
+    const yrs = R.years ? `<p class="yrs">Your role asks for ${R.years}+ years. Abhishek has about ${yrsTxt()} years of full-time work since July 2024, at Senior Manager level since October 2025, plus three internships and student leadership at IIT Madras (2021–24).</p>` : "";
+    box.hidden = false;
+    box.innerHTML = `<div class="fitHead"><div class="ring" role="img" aria-label="${score}% of requirements backed by evidence"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="58"/><circle class="fg" cx="66" cy="66" r="58" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/></svg><b id="ringN">0%</b></div>
+      <div><h3>${esc(R.title)}: ${strong.length + part.length} of ${total} requirements backed by work on this site</h3><p>${strong.length} with direct evidence${part.length ? `, ${part.length} partly` : ""}${R.gaps.length ? `, ${R.gaps.length} not shown here` : ""}. Click any piece of evidence to open the full case.</p></div></div>
+      ${yrs}<ul class="fitList">${strong.map(row).join("")}${part.map(row).join("")}${R.gaps.map(gapRow).join("")}</ul>
+      <div class="fitActs"><button type="button" class="btnInk" id="fitCopy">Copy candidate summary</button><a class="btnLine" id="fitMail" href="#">Email Abhishek about this role</a><a class="btnLine" href="${esc(resumeFor(R.lens))}" download>Download resume${R.lens && LENS[R.lens] && LENS[R.lens].cv ? " (" + esc(LENS[R.lens].cv) + ")" : ""}</a>${R.key ? `<button type="button" class="btnLine" id="fitLink">Copy link to this check</button>` : ""}</div>`;
+    $("#fitMail").href = `mailto:${PROFILE.email}?subject=${encodeURIComponent("Role: " + R.title)}&body=${encodeURIComponent(`Hi Abhishek,\n\nI'm hiring for ${R.title}. I ran the fit check on your site and would like to talk.\n\nRole link or details: \n\nThanks,`)}`;
+    $("#fitCopy").addEventListener("click", () => copy(summary(R, strong, part, total), "Summary copied. Paste it into your notes or ATS."));
+    const fl = $("#fitLink"); if (fl) fl.addEventListener("click", () => copy(location.origin + location.pathname + "#fit-" + R.key, "Link copied."));
+    /* motion: ring fills and counts, rows arrive one after another */
+    const fg = $(".ring .fg", box), n = $("#ringN"), lis = $$(".fitList > li", box);
+    requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = (C * (1 - score / 100)).toFixed(1); }));
+    if (reduce) { n.textContent = score + "%"; lis.forEach((l) => l.classList.add("in")); }
+    else { const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - k, 3); n.textContent = Math.round(score * e) + "%"; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); lis.forEach((l, i) => setTimeout(() => l.classList.add("in"), 220 + i * 70)); }
+    if (!R.fromLink) setTimeout(() => { const b = $("#deskBody"), top = box.offsetTop - 20; if (b.scrollTop < top - 200) b.scrollTo({ top, behavior: reduce ? "auto" : "smooth" }); }, 60);
+  }
+  function summary(R, strong, part, total) {
+    const used = new Set();
+    const ln = (c) => { const e = c.ev.find((x) => !used.has(x)) ?? c.ev[0]; used.add(e); const p = typeof e === "number" ? `${CASES[e].result} (${ORGS[CASES[e].org]}, ${YEAR[e]})` : SITE[e].text; return `• ${c.label}: ${p}${c.partial ? " [partly: " + c.partial + "]" : ""}`; };
+    return [`Abhishek Katre: fit check for ${R.title}`, `${strong.length + part.length} of ${total} requirements backed by evidence on his portfolio`, "", ...strong.map(ln), ...part.map(ln),
+      ...(R.gaps.length ? ["", "To ask about:", ...R.gaps.map((g) => "• " + g)] : []), "",
+      `Now: Senior Manager, Supply and Operations, Urban Company (7 cities, team of 18). About ${yrsTxt()} years full-time since Jul 2024. B.Tech, IIT Madras. Remote from India.`,
+      `Portfolio: ${location.origin}${location.pathname}${R.lens ? "?for=" + R.lens : ""}`, `Email: ${PROFILE.email}`].join("\n");
+  }
+  async function copy(txt, msg) { try { await navigator.clipboard.writeText(txt); toast(msg); } catch (e) { toast("Copy didn't work in this browser."); } }
+
+  /* ---- interview answers (each built from a real case) ---- */
+  $("#qList").innerHTML = QS.map((x, n) => { const c = CASES[x.i]; return `<li><button type="button" class="qBtn" aria-expanded="false" aria-controls="qa${n}">${esc(x.q)}<span aria-hidden="true">+</span></button>
+    <div class="qBody" id="qa${n}"><div><dl class="star"><dt>Situation</dt><dd>${esc(c.problem)}</dd><dt>What I did</dt><dd><ul>${c.did.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></dd><dt>Result</dt><dd><strong>${esc(c.result)}</strong></dd><dt>Where</dt><dd>${esc(ORGS[c.org])}, ${esc(YEAR[x.i])} · ${esc(c.skills.join(", "))}</dd><button type="button" class="btnLine go" data-case="${x.i}">Open the full case</button></dl></div></div></li>`; }).join("");
+  $("#qList").addEventListener("click", (e) => { const b = e.target.closest(".qBtn"); if (!b) return; const li = b.parentElement, on = !li.classList.contains("open"); li.classList.toggle("open", on); b.setAttribute("aria-expanded", String(on)); });
+
+  /* ---- quick facts ---- */
+  function facts() {
+    const now = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+    const F = [["Now", "Senior Manager, Supply and Operations, Urban Company. Pest control across 7 cities, a team of 18, 900+ partners."], ["Experience", `About ${yrsTxt()} years full-time since July 2024, plus internships at Zenith (founder's office) and the IIT Madras alumni office.`],
+      ["Education", "B.Tech, Metallurgical and Materials Engineering, IIT Madras (2020–24). Minor in professional development."], ["Location", `India, IST (UTC+5:30). It's ${now} there now.`],
+      ["Work mode", "Remote, across time zones."], ["Open to", lens && LENS[lens] ? LENS[lens].avail : AVAIL0],
+      ["Languages", "English, Hindi and Marathi. French: A1, studying towards B1."], ["Tools", "SQL, Excel and Sheets, Power BI. Learning Python."]];
+    $("#facts").innerHTML = F.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+    $("#factsActs").innerHTML = `<a class="btnInk" href="${esc(mailHref())}">Email Abhishek</a><button type="button" class="btnLine" id="fEmail">Copy email address</button><a class="btnLine" href="${esc(PROFILE.resumeUrl)}" download>Resume: general</a>${Object.entries(PROFILE.resumes || {}).map(([k, f]) => `<a class="btnLine" href="${esc(f)}" download>Resume: ${esc(LENS[k] ? LENS[k].label : k)}</a>`).join("")}<a class="btnLine" href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`;
+    $("#fEmail").addEventListener("click", () => copy(PROFILE.email, "Email copied."));
+  }
+  $("#dt-facts").addEventListener("click", facts); facts();
+
+  /* ---- deep links: #hire, #hire-ask, #hire-facts, #fit-<role> ---- */
+  function fromHash() {
+    const h = location.hash; let m;
+    if (h === "#hire") open("match"); else if ((m = h.match(/^#hire-(ask|facts)$/))) open(m[1]); else if ((m = h.match(/^#fit-([a-z]+)$/)) && ROLES.some((r) => r.k === m[1])) open("match", m[1]);
+  }
+  if (/^#(hire|fit-)/.test(location.hash)) addEventListener("load", () => setTimeout(fromHash, 350));
+
+  /* ---- the dock: appears after the hero, steps aside at the contact section ---- */
+  const dock = $("#dock"); let dismissed = false, pastHero = false, atContact = false;
+  try { dismissed = sessionStorage.getItem("ak-dock") === "0"; } catch (e) {}
+  $("#dockMail").href = mailHref();
+  $("#dockX").addEventListener("click", () => { dismissed = true; try { sessionStorage.setItem("ak-dock", "0"); } catch (e) {} upd(); });
+  const upd = () => dock.classList.toggle("show", !dismissed && pastHero && !atContact);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }, { rootMargin: "-40% 0px 0px 0px" }).observe($("#hero"));
+    new IntersectionObserver(([en]) => { atContact = en.isIntersecting; upd(); }, { threshold: 0.15 }).observe($("#contact"));
+  }
+})();
+
+
 /* ---------- command palette ---------- */
 (function () {
   const P = $("#pal"), input = $("#palIn"), list = $("#palList");
@@ -1485,6 +1835,8 @@ function clickSpark({ color = "#e8653a", count = 8, size = 12, radius = 26, dura
     const L = lens ? LENS[lens] : null, out = [];
     [["Story: one year, 100 spheres", "#story"], ["Selected work", "#work"], ["Where I've worked", "#career"], ["What I'm good at", "#skills"], ["Working with me", "#expect"], ["About", "#about"], ["Writing", "#writing"], ["Things I build: French Coach", "#builds"], ["Contact", "#contact"]]
       .forEach(([t, s]) => out.push({ g: "Go to", t, k: s.slice(1), run: go(s) }));
+    out.push({ g: "Quick", t: "Hiring desk: check the fit for your role", sub: "Recruiters", k: "hire hiring recruiter hr match fit job description role", run: () => DESK.open("match") });
+    out.push({ g: "Quick", t: "Interview answers", sub: "Hiring desk", k: "interview star questions behavioural behavioral", run: () => DESK.open("ask") });
     out.push({ g: "Quick", t: "The 60-second version", sub: "Summary", k: "summary tldr recruiter short quick", run: () => READER.summary() });
     out.push({ g: "Quick", t: "Email Abhishek", sub: PROFILE.email, k: "contact mail hire", run: () => (location.href = mailHref()) });
     out.push({ g: "Quick", t: "Copy email address", sub: "Clipboard", k: "contact mail", run: () => copy(PROFILE.email, "Email copied.") });

@@ -25,6 +25,10 @@ My portfolio. The whole site is one file, `index.html`, with no build step. GitH
 | `#post-1`, `#post-2`, `#post-3` | One blog post in the reader |
 | `#case-request-loss-down-from-33-to-15` | One case, opened (every case has a "Copy a link to this case" button) |
 
+| `#hire` | The hiring desk (fit check, interview answers, quick facts) |
+| `#fit-pm`, `#fit-sops`, `#fit-cons`, `#fit-supply`, `#fit-fo`, `#fit-vc` | The hiring desk with that role's fit check already run |
+| `#hire-ask`, `#hire-facts` | The interview answers or quick facts tab |
+
 These combine, for example `https://abhishekkatre17.github.io/?for=consulting#summary`.
 
 ## Updating
