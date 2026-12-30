@@ -104,6 +104,16 @@ textarea{width:100%;min-height:60px;resize:vertical;line-height:1.5}
 .steps .step{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .steps .num{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:700;flex:none}
 .steps .step div:nth-child(2){flex:1}
+.guide{border-left:4px solid var(--brand2)}
+.gstep{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.gstep:last-child{border-bottom:0}
+.gdot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff}
+.gstep.ok .gdot{background:var(--ok);border-color:var(--ok)}.gstep.ok>span:nth-child(2){color:var(--mute);text-decoration:line-through}
+.kbdhint{margin-top:12px;font-size:.78rem;color:var(--mute)}.kbdhint kbd{font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--card)}
+@media(hover:none){.kbdhint{display:none}}
+.empty{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px;margin:8px 0}.empty>.i{width:1.6em;height:1.6em;flex:none}
+#main td select,#main td input:not([type=checkbox]):not([type=range]){max-width:100%;min-width:0}#main td{overflow-wrap:anywhere}
+@media(max-width:520px){#main:has(#key) table td{display:block;padding-left:0;padding-right:0}#main:has(#key) table td:first-child{border-bottom:0;padding-bottom:2px;font-weight:600}}
+details.keysteps{margin:10px 0;background:var(--soft);border-radius:12px;padding:10px 14px}details.keysteps summary{cursor:pointer;font-weight:600;color:var(--brand)}details.keysteps ol{margin:8px 0 0;padding-left:20px;line-height:1.7}
 /* chat */
 .chatwrap{display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:440px}
 @media(max-width:720px){.chatwrap{height:calc(100vh - 210px)}}
@@ -162,6 +172,24 @@ textarea{width:100%;min-height:60px;resize:vertical;line-height:1.5}
 .menu{position:absolute;right:14px;top:54px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;z-index:40;min-width:220px}
 .menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:9px;cursor:pointer}
 .menu button:hover{background:var(--soft)}
+
+/* ---- motion (React Bits-style micro-interactions, vanilla) ---- */
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+.ring{transition:--p 1.1s cubic-bezier(.2,.75,.2,1)}
+.mIn{opacity:0;transform:translateY(14px)}
+.mIn.on{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.2,.75,.2,1),transform .55s cubic-bezier(.2,.75,.2,1)}
+.btn,.spk,.opt,.sw,nav button,.mic{transition:transform .18s ease,background .2s,box-shadow .2s}
+.btn:active,.spk:active,.opt:active,.sw:active,.mic:active{transform:scale(.96)}
+@media (hover:hover){.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}.kpi:hover,.card.lift:hover{transform:translateY(-2px)}}
+.kpi{transition:transform .3s cubic-bezier(.2,.75,.2,1)}
+.card{position:relative}
+@media (hover:hover){.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--brand) 7%,transparent),transparent 65%)}.card:hover::after{opacity:1}}
+header .logo .flag{transition:transform .6s cubic-bezier(.2,.75,.2,1)}header .logo:hover .flag{transform:rotate(-8deg) scale(1.1)}
+.msg{animation:msgIn .35s cubic-bezier(.2,.75,.2,1) both}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
+.flash .bigw{animation:popIn .4s cubic-bezier(.2,.75,.2,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}}
+@media (prefers-reduced-motion:reduce){.mIn{opacity:1;transform:none}.msg,.flash .bigw{animation:none}.ring{transition:none}*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -321,7 +349,7 @@ behind:"day(s) behind — do two lessons today to catch up", ahead:"day(s) ahead
 grammarWk:"This week's grammar", canBy:"By Sunday you can", session:"Today's session",
 s1:"Warm-up: flashcards", s2:"Speak: repeat this week's phrases", s3:"Lesson with Camille", s4:"Listen: one episode (InnerFrench / Easy French / TV5Monde)", s5:"Write 3 sentences about your day → Camille checks",
 start:"Start", markDone:"Mark lesson done", doneToday:"Lesson done", keyPhrases:"This week's phrases", due:"due", checkpoint:"Sunday checkpoint: free conversation + fix all of this week's mistakes",
-modeLesson:"Today's lesson", modeFree:"Free chat", modeRole:"Role-play", modeReview:"My mistakes", modeWrite:"Check my writing", modeExam:"Mock exam",
+modeLesson:"Today's lesson", modeFree:"Free chat", modeRole:"Role-play", modeReview:"My mistakes", modeWrite:"Check my writing", modeExam:"Mock exam", modeTrans:"Translate & tone practice", dRepeat:"Repeat after me", dTrans:"Translate it", transHow:"Say or type this in French, then press Check. You will see the right answer and your score.", check:"Check", answer:"Answer", yourTry:"Your French", transPh:"Type your French here…", showAns:"Show answer",
 newSession:"New session", speakReplies:"Speak replies", showTr:"Show translation", typeHere:"Type or speak in French… (Enter = send)", pasteHere:"Paste your French text here…", send:"Send",
 chatEmpty:"Choose a mode and press New session. Camille starts the conversation. Press the mic button to answer out loud, or type. Every mistake is saved on your Progress page.",
 typing:"Camille is typing…", corrections:"Corrections", perfect:"Parfait — no mistakes!", native:"How a French person says it", yourMsg:"Your message", listen:"Listen", slow:"Slow",
@@ -335,7 +363,7 @@ activity:"12-week activity", mlog:"Mistake log", date:"Date", correct:"Correct",
 plan12:"12-week plan (A1 → B1)", startDate:"Start date", phase2:"After 12 weeks: B1 → B2", reality:"Reality check: A1 ≈ 80–100 h, A2 ≈ 180–200 h, B1 ≈ 350–400 h, B2 ≈ 550–650 h of study. At 45–90 min a day, 12 weeks gives a solid A2 and the start of B1 for speaking. C1 comes from living and working in French.",
 legend:"Colour code", masc:"masculine (le / un)", fem:"feminine (la / une)", prLegend:"Hindi pronunciation key",
 setAI:"Connect Camille (AI teacher)", status:"Status", connected:"Connected", notConn:"Not connected", keyHelp:"Get a key at console.anthropic.com → API Keys (pay as you go; a 30-min chat costs only a few rupees). The key stays only in this browser.", save:"Save",
-setLook:"Look & feel", theme:"Theme", light:"Paris", dark:"Midnight", font:"Reading font", size:"Text size", setVoice:"Voice", voice:"French voice", speed:"Speed", test:"Test",
+setLook:"Look & feel", theme:"Theme", light:"Paris", dark:"Midnight", font:"Reading font", size:"Text size", setVoice:"Voice", aiClaude:"Claude (best quality)", aiLocal:"My own model (free, on this computer)", localHelp:"Use the tutor model you trained with Unsloth, running on this computer with Ollama (or any OpenAI-compatible server: Unsloth Studio, LM Studio, llama.cpp). Free and offline; quality is lower than Claude.", localUrl:"Server", localModel:"Model name", localFound:"Connected. Models:", localFail:"Can't reach the server. Is Ollama running, and is OLLAMA_ORIGINS set? See the training kit.", trainKit:"Training kit →", videosTitle:"This week's free video lessons", videosHow:"Watch one grammar video before your lesson with Camille, and one listening video any time. All free; opens in a new tab.", watch:"Watch", tv5:"TV5MONDE exercises — level", vk_grammar:"grammar lesson", vk_listen:"real French listening", vk_exercise:"video exercises", elNudge:"Want a real human voice? Add your free ElevenLabs key in", voice:"French voice", engine:"Voice engine", engBrowser:"Free — best voice on this device", engOpenAI:"Human-like AI voice — OpenAI", engEleven:"Most human-like — ElevenLabs", voiceKey:"API key", voiceId:"Voice", saveTest:"Save & test", bestFree:"Tip: the most natural FREE French voices are in Microsoft Edge (“Denise / Vivienne / Eloise / Henri Online (Natural)” — also on Windows 11), Chrome has “Google français”, and on iPhone/Mac (download “Amélie” or “Thomas” Enhanced in Settings → Accessibility → Spoken Content → Voices). ★★★ = most natural.", aiVoiceHelp:"Sounds like a real person. Uses your own key (a few rupees per hour of practice); the key stays in this browser. Replies are cached so repeats are free.", elHelp:"Get a key at elevenlabs.io → API keys. For a native French accent, open Voice Library, filter Language = French, add a voice and paste its Voice ID here — or tap a ready voice below (all speak French). Model: Multilingual v2 is the most stable; Eleven v4 is the most expressive.", oaHelp:"Get a key at platform.openai.com → API keys. Best voices: marin and cedar (★); also coral, nova, shimmer, sage, ash, ballad, verse.", speed:"Speed", test:"Test",
 setLearn:"Learning", explain:"Explanations in", goal:"Daily goal (minutes)", showPr:"Show Hindi pronunciation", backup:"Backup", export:"Export progress", import:"Import", reset:"Reset this learner",
 friendsTitle:"Learn with friends", shareApp:"1. Send the app to a friend", shareAppHow:"Download a fresh copy (your progress is NOT inside it) and send it on WhatsApp or email. Your friend opens it in Chrome and creates their own profile.", downloadCopy:"Download app copy", waMsg:"WhatsApp message",
 sameDevice:"2. Same laptop? Add another learner", addLearner:"Add learner", board:"3. Friends leaderboard", boardHow:"Copy your progress code and send it to your friend. Paste their code here to compare.", copyCode:"Copy my code", pasteCode:"Paste friend's code", addFriend:"Add",
@@ -346,7 +374,12 @@ lv0:"Nothing yet", lv0d:"Start from zero", lv1:"A little (A1)", lv1d:"I know gre
 g1:"Study in France", g2:"Work / career", g3:"Travel", g4:"Just for fun", continue:"Continue", back:"Back", letsgo:"Let's start!",
 pr1:"ग़ = French R (from the throat)", pr2:"ँ = nasal, don't say the n", pr3:"झ़ = soft j (like s in ‘measure’)", pr4:"ü = say ई with lips rounded like ऊ",
 tipsTitle:"Tips & tricks", tip:"Tip", how:"How", copied:"Copied", badCode:"That code doesn't look right.",
-vsNeedChrome:"Voice input needs Google Chrome or Edge (laptop or Android). Or type instead.", micBlocked:"Microphone blocked — allow mic access for this page."},
+vsNeedChrome:"Voice input needs Google Chrome or Edge (laptop or Android). Or type instead.", micBlocked:"Microphone blocked — allow mic access for this page.",
+oaSunset:"OpenAI is retiring this voice service on 6 Jan 2027. After that the app falls back to the free voice — pick ElevenLabs for a lasting human-like voice.", voiceModel:"Model",
+autoPlay:"Play each new phrase automatically", autoSlow:"Slowly", keysHint:"Keys: Space = listen · S = slow · M = mic · → = next", keysHintT:"Keys: Enter = check · M = mic · → = next (click outside the box first)", keysHintC:"Keys: Space = reveal · 1 = again · 2 = got it · L = listen",
+startHere:"Start here", hideGuide:"Hide", gs1:"Hear real French: tap the speaker. Repeat it out loud.", gs2:"Connect Camille, your AI teacher (optional, about 2 minutes)", gs3:"Do today's lesson, then press ‘Mark lesson done’ below",
+continueDay:"Continue", keyStepsT:"How to get a key — step by step", keySteps:"Open console.anthropic.com and sign in (Google or email).|Go to Billing and add a little credit — US$5 lasts weeks of daily practice.|Open API Keys → Create Key → copy it (it starts with sk-ant-).|Paste it below and press Save. Then open Talk and press New session.",
+noRecent:"No attempts yet. Press the mic and say the phrase — your scores will show here.", nextDue:"next review", allDoneWhat:"Nothing to review right now. Keep the streak going with a speaking drill or a chat with Camille."},
 hi:{today:"आज", tutor:"बात करो", drill:"बोलो", cards:"शब्द", dash:"प्रगति", plan:"प्लान", tips:"टिप्स", friends:"दोस्त", set:"सेटिंग",
 streak:"दिन लगातार", streakK:"लगातार", you:"आप", thMin:"मिनिमल", thSage:"सेज (हरा)", thLav:"लैवेंडर", min:"मिनट", xp:"XP", week:"हफ़्ता", day:"दिन", of:"में से",
 noAI:"कैमिल (AI टीचर) अभी कनेक्ट नहीं है। शब्द, बोलो और प्रगति अभी चलते हैं। कैमिल से बात करने के लिए API key डालें —",
@@ -354,7 +387,7 @@ behind:"दिन पीछे — आज दो लेसन करके ब�
 grammarWk:"इस हफ़्ते का ग्रामर", canBy:"रविवार तक आप कर पाएँगे", session:"आज का सेशन",
 s1:"वॉर्म-अप: फ़्लैशकार्ड", s2:"बोलो: इस हफ़्ते के वाक्य दोहराओ", s3:"कैमिल के साथ लेसन", s4:"सुनो: एक एपिसोड (InnerFrench / Easy French / TV5Monde)", s5:"अपने दिन के बारे में 3 वाक्य लिखो → कैमिल चेक करेगी",
 start:"शुरू करो", markDone:"लेसन पूरा", doneToday:"लेसन पूरा", keyPhrases:"इस हफ़्ते के वाक्य", due:"बाकी", checkpoint:"रविवार चेकपॉइंट: खुली बातचीत + इस हफ़्ते की सारी ग़लतियाँ सुधारो",
-modeLesson:"आज का लेसन", modeFree:"खुली बातचीत", modeRole:"रोल-प्ले", modeReview:"मेरी ग़लतियाँ", modeWrite:"मेरा लिखा चेक करो", modeExam:"मॉक परीक्षा",
+modeLesson:"आज का लेसन", modeFree:"खुली बातचीत", modeRole:"रोल-प्ले", modeReview:"मेरी ग़लतियाँ", modeWrite:"मेरा लिखा चेक करो", modeExam:"मॉक परीक्षा", modeTrans:"अनुवाद और लहजा अभ्यास", dRepeat:"सुनो और दोहराओ", dTrans:"अनुवाद करो", transHow:"इसे फ़्रेंच में बोलो या लिखो, फिर ‘चेक करो’ दबाओ। सही जवाब और आपका स्कोर दिखेगा।", check:"चेक करो", answer:"जवाब", yourTry:"आपकी फ़्रेंच", transPh:"यहाँ फ़्रेंच लिखो…", showAns:"जवाब दिखाओ",
 newSession:"नया सेशन", speakReplies:"जवाब बोलकर सुनाओ", showTr:"अनुवाद दिखाओ", typeHere:"फ़्रेंच में लिखो या बोलो… (Enter = भेजो)", pasteHere:"अपना फ़्रेंच टेक्स्ट यहाँ डालो…", send:"भेजो",
 chatEmpty:"मोड चुनें और ‘नया सेशन’ दबाएँ। कैमिल बात शुरू करेगी। माइक बटन दबाकर बोलें, या टाइप करें। हर ग़लती आपके प्रगति पेज पर सेव होगी।",
 typing:"कैमिल लिख रही है…", corrections:"सुधार", perfect:"Parfait — कोई ग़लती नहीं!", native:"फ़्रेंच लोग ऐसे बोलते हैं", yourMsg:"आपका मैसेज", listen:"सुनो", slow:"धीरे",
@@ -368,7 +401,7 @@ activity:"12 हफ़्ते की गतिविधि", mlog:"ग़ल�
 plan12:"12 हफ़्ते का प्लान (A1 → B1)", startDate:"शुरू की तारीख़", phase2:"12 हफ़्ते के बाद: B1 → B2", reality:"सच्चाई: A1 ≈ 80–100 घंटे, A2 ≈ 180–200, B1 ≈ 350–400, B2 ≈ 550–650 घंटे पढ़ाई। रोज़ 45–90 मिनट से 12 हफ़्ते में पक्का A2 और बोलने में B1 की शुरुआत। C1 फ़्रेंच में रहने और काम करने से आता है।",
 legend:"रंग का मतलब", masc:"पुल्लिंग (le / un)", fem:"स्त्रीलिंग (la / une)", prLegend:"हिंदी उच्चारण संकेत",
 setAI:"कैमिल (AI टीचर) कनेक्ट करें", status:"स्थिति", connected:"कनेक्टेड", notConn:"कनेक्ट नहीं", keyHelp:"console.anthropic.com → API Keys से key लें (जितना इस्तेमाल, उतना पैसा; 30 मिनट की बातचीत कुछ ही रुपये की)। Key सिर्फ़ इसी ब्राउज़र में रहती है।", save:"सेव करो",
-setLook:"दिखावट", theme:"थीम", light:"पेरिस", dark:"मिडनाइट", font:"पढ़ने का फ़ॉन्ट", size:"अक्षर का आकार", setVoice:"आवाज़", voice:"फ़्रेंच आवाज़", speed:"गति", test:"टेस्ट",
+setLook:"दिखावट", theme:"थीम", light:"पेरिस", dark:"मिडनाइट", font:"पढ़ने का फ़ॉन्ट", size:"अक्षर का आकार", setVoice:"आवाज़", aiClaude:"Claude (सबसे अच्छी क्वालिटी)", aiLocal:"मेरा अपना मॉडल (मुफ़्त, इसी कंप्यूटर पर)", localHelp:"Unsloth से ट्रेन किया आपका अपना टीचर मॉडल, इसी कंप्यूटर पर Ollama से चलता है (या कोई भी OpenAI-compatible सर्वर: Unsloth Studio, LM Studio, llama.cpp)। मुफ़्त और ऑफ़लाइन; क्वालिटी Claude से कम।", localUrl:"सर्वर", localModel:"मॉडल का नाम", localFound:"कनेक्टेड। मॉडल:", localFail:"सर्वर तक नहीं पहुँच पाए। क्या Ollama चल रहा है और OLLAMA_ORIGINS सेट है? ट्रेनिंग किट देखें।", trainKit:"ट्रेनिंग किट →", videosTitle:"इस हफ़्ते के मुफ़्त वीडियो लेसन", videosHow:"कैमिल के लेसन से पहले एक ग्रामर वीडियो देखें, और कभी भी एक सुनने वाला वीडियो। सब मुफ़्त; नए टैब में खुलता है।", watch:"देखो", tv5:"TV5MONDE अभ्यास — लेवल", vk_grammar:"ग्रामर लेसन", vk_listen:"असली फ़्रेंच सुनना", vk_exercise:"वीडियो अभ्यास", elNudge:"असली इंसान जैसी आवाज़ चाहिए? अपनी मुफ़्त ElevenLabs key डालें —", voice:"फ़्रेंच आवाज़", engine:"आवाज़ इंजन", engBrowser:"मुफ़्त — इस डिवाइस की सबसे अच्छी आवाज़", engOpenAI:"इंसान जैसी AI आवाज़ — OpenAI", engEleven:"सबसे इंसान जैसी — ElevenLabs", voiceKey:"API key", voiceId:"आवाज़", saveTest:"सेव करके सुनो", bestFree:"टिप: सबसे असली मुफ़्त फ़्रेंच आवाज़ें Microsoft Edge में (“Denise / Vivienne / Eloise / Henri Online (Natural)” — Windows 11 पर भी), Chrome में “Google français”, और iPhone/Mac पर हैं (Settings → Accessibility → Spoken Content → Voices में “Amélie” या “Thomas” Enhanced डाउनलोड करें)। ★★★ = सबसे असली।", aiVoiceHelp:"बिल्कुल असली इंसान जैसी आवाज़। आपकी अपनी key लगती है (एक घंटे के अभ्यास के कुछ रुपये); key इसी ब्राउज़र में रहती है। दोहराए गए वाक्य मुफ़्त चलते हैं।", elHelp:"elevenlabs.io → API keys से key लें। फ़्रेंच लहजे के लिए Voice Library में Language = French चुनें, आवाज़ जोड़ें और उसका Voice ID यहाँ डालें — या नीचे की कोई तैयार आवाज़ चुनें (सब फ़्रेंच बोलती हैं)। मॉडल: Multilingual v2 सबसे स्थिर; Eleven v4 सबसे भावपूर्ण।", oaHelp:"platform.openai.com → API keys से key लें। सबसे अच्छी आवाज़ें: marin और cedar (★); और भी: coral, nova, shimmer, sage, ash, ballad, verse।", speed:"गति", test:"टेस्ट",
 setLearn:"पढ़ाई", explain:"समझाने की भाषा", goal:"रोज़ का लक्ष्य (मिनट)", showPr:"हिंदी उच्चारण दिखाओ", backup:"बैकअप", export:"प्रगति एक्सपोर्ट करो", import:"इम्पोर्ट", reset:"इस लर्नर को रीसेट करो",
 friendsTitle:"दोस्तों के साथ सीखो", shareApp:"1. ऐप दोस्त को भेजो", shareAppHow:"नई कॉपी डाउनलोड करें (इसमें आपकी प्रगति नहीं है) और WhatsApp या ईमेल पर भेजें। दोस्त इसे Chrome में खोलकर अपनी प्रोफ़ाइल बनाएगा।", downloadCopy:"ऐप कॉपी डाउनलोड करो", waMsg:"WhatsApp मैसेज",
 sameDevice:"2. एक ही लैपटॉप? दूसरा लर्नर जोड़ो", addLearner:"लर्नर जोड़ो", board:"3. दोस्तों का लीडरबोर्ड", boardHow:"अपना प्रगति कोड कॉपी करके दोस्त को भेजें। उनका कोड यहाँ डालकर तुलना करें।", copyCode:"मेरा कोड कॉपी करो", pasteCode:"दोस्त का कोड डालो", addFriend:"जोड़ो",
@@ -379,7 +412,12 @@ lv0:"बिल्कुल नहीं", lv0d:"ज़ीरो से शुर
 g1:"फ़्रांस में पढ़ाई", g2:"नौकरी / करियर", g3:"घूमना", g4:"बस शौक़ से", continue:"आगे", back:"पीछे", letsgo:"चलो शुरू करें!",
 pr1:"ग़ = फ़्रेंच R (गले से)", pr2:"ँ = नाक से, n मत बोलो", pr3:"झ़ = हल्का ‘ज’ (measure की ‘s’ जैसा)", pr4:"ü = होंठ ‘ऊ’ जैसे गोल करके ‘ई’ बोलो",
 tipsTitle:"टिप्स और ट्रिक्स", tip:"टिप", how:"कैसे", copied:"कॉपी हो गया", badCode:"यह कोड सही नहीं लग रहा।",
-vsNeedChrome:"बोलकर लिखने के लिए Google Chrome या Edge चाहिए (लैपटॉप या Android)। या टाइप करें।", micBlocked:"माइक ब्लॉक है — इस पेज को माइक की अनुमति दें।"}
+vsNeedChrome:"बोलकर लिखने के लिए Google Chrome या Edge चाहिए (लैपटॉप या Android)। या टाइप करें।", micBlocked:"माइक ब्लॉक है — इस पेज को माइक की अनुमति दें।",
+oaSunset:"OpenAI यह आवाज़ सेवा 6 जनवरी 2027 को बंद कर रहा है। उसके बाद ऐप मुफ़्त आवाज़ इस्तेमाल करेगा — लंबे समय तक इंसान जैसी आवाज़ के लिए ElevenLabs चुनें।", voiceModel:"मॉडल",
+autoPlay:"हर नया वाक्य अपने-आप सुनाओ", autoSlow:"धीरे", keysHint:"कीबोर्ड: Space = सुनो · S = धीरे · M = माइक · → = अगला", keysHintT:"कीबोर्ड: Enter = चेक · M = माइक · → = अगला (पहले बॉक्स के बाहर क्लिक करें)", keysHintC:"कीबोर्ड: Space = जवाब देखो · 1 = फिर से · 2 = आ गया · L = सुनो",
+startHere:"यहाँ से शुरू करें", hideGuide:"छिपाओ", gs1:"असली फ़्रेंच सुनो: स्पीकर दबाओ और ज़ोर से दोहराओ।", gs2:"कैमिल (AI टीचर) को जोड़ो (ज़रूरी नहीं, लगभग 2 मिनट)", gs3:"आज का पाठ करो, फिर नीचे ‘लेसन पूरा’ दबाओ",
+continueDay:"जारी रखो", keyStepsT:"Key कैसे लें — एक-एक स्टेप", keySteps:"console.anthropic.com खोलें और साइन इन करें (Google या ईमेल)।|Billing में थोड़ा क्रेडिट डालें — US$5 कई हफ़्तों के रोज़ के अभ्यास के लिए काफ़ी है।|API Keys → Create Key → key कॉपी करें (sk-ant- से शुरू होती है)।|नीचे पेस्ट करें और Save दबाएँ। फिर ‘बात करो’ खोलें और ‘नया सेशन’ दबाएँ।",
+noRecent:"अभी कोई कोशिश नहीं। माइक दबाओ और वाक्य बोलो — आपके स्कोर यहाँ दिखेंगे।", nextDue:"अगली दोहराई", allDoneWhat:"अभी दोहराने को कुछ नहीं। बोलने का अभ्यास करो या कैमिल से बात करो, ताकि सिलसिला बना रहे।"}
 };
 
 /* ================= STORAGE / PROFILES ================= */
@@ -390,6 +428,12 @@ const diffDays=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"
 function newProfile(o){return Object.assign({id:"p"+Date.now().toString(36),name:"",lang:"en",level:0,goal:"study",about:"",start:todayStr(),done:{},minutes:{},xp:0,mistakes:[],cards:[],drills:[],scores:[],chat:[],turns:0,mode:"lesson",scen:0,friends:{},
  s:{rate:0.9,voice:"",goalMin:45,showPr:true,autoSpeak:true,showTr:false,theme:"paris",font:"lexend",size:17}},o||{})}
 let DEV=store.get("fc2_device",{key:"",model:"claude-sonnet-5-5",profiles:[],active:null});
+DEV.tts=Object.assign({engine:"eleven",oaKey:"",oaVoice:"marin",oaModel:"gpt-4o-mini-tts",elKey:"",elVoice:"",elModel:"eleven_multilingual_v2"},DEV.tts||{});
+if(!DEV.tts.v5){if(DEV.tts.engine==="browser"&&!DEV.tts.oaKey)DEV.tts.engine="eleven";DEV.tts.v5=1}
+/* Verified Dec 2026: OpenAI shuts down /v1/audio/speech models (tts-1, tts-1-hd, gpt-4o-mini-tts*) on 6 Jan 2027; ElevenLabs models below are current */
+const OA_SUNSET="2027-01-06",OA_VOICES=["marin","cedar","coral","nova","shimmer","sage","alloy","ash","ballad","verse","echo","fable","onyx"];
+const EL_MODELS=[["eleven_multilingual_v2","Multilingual v2 — stable, speed control"],["eleven_v4","Eleven v4 — most expressive"],["eleven_flash_v2_5","Flash v2.5 — fastest, cheapest"]];
+const EL_VOICES=[["EXAVITQu4vr4xnSDxMaL","Sarah"],["Xb7hH8MSUJpSbSDYk0k2","Alice"],["XB0fDUnXU5powFXDhCwa","Charlotte"],["FGY2WhTYpPnrIDTdsKH5","Laura"],["JBFqnCBsd6RMkjVDRZzb","George"],["onwK4e9ZLuTAKqWW03F9","Daniel"]];
 let P=null;
 function loadP(id){const p=store.get("fc2_p_"+id,null);if(!p)return null;const d=newProfile();p.s=Object.assign(d.s,p.s||{});return Object.assign(d,p)}
 function save(){if(P)store.set("fc2_p_"+P.id,P);store.set("fc2_device",DEV)}
@@ -427,9 +471,50 @@ function applyLook(){const r=document.documentElement;if(P){if(P.s.theme==="ligh
 
 /* ================= SPEECH ================= */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* ---- Voice: 3 engines. "browser" = best free voice on this device; "openai" / "eleven" = human-like AI voices with the learner's own key ---- */
 const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang))}catch(e){return[]}};
-function frVoice(){const vs=voices();return vs.find(v=>v.name===P.s.voice)||vs.find(v=>v.lang==="fr-FR"&&/Google|Amélie|Thomas|Denise|Henri|Audrey|Marie|Julie/i.test(v.name))||vs.find(v=>v.lang==="fr-FR")||vs[0]}
-function speak(txt,rate){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/\[voice\]\s*/,""));u.lang="fr-FR";u.rate=rate||P.s.rate;const v=frVoice();if(v)u.voice=v;speechSynthesis.speak(u);act()}catch(e){}}
+/* Ranking follows the Web Speech recommended-voices list: Edge/Windows 11 "Online (Natural)" voices (Denise, Vivienne/Remy Multilingual, Eloise, Henri…) ≈ human;
+   Apple Premium > Enhanced; "Google français" (Chrome) is decent; old SAPI desktop voices (Hortense, Julie, Paul), Compact and eSpeak sound robotic. */
+function vScore(v){let s=0;const n=v.name,l=(v.lang||"").replace("_","-");
+ if(/Online.*Natural|Natural.*Online/i.test(n))s+=90;else if(/Natural|Neural/i.test(n))s+=70;else if(/Online/i.test(n))s+=60;
+ if(/Multilingual/i.test(n))s-=3;                       // fr-native Natural voices first, multilingual right after
+ if(/Premium/i.test(n))s+=75;else if(/Enhanced|Siri/i.test(n))s+=55;
+ if(/^Google/i.test(n))s+=45;
+ if(/^Microsoft (Hortense|Julie|Paul|Claude|Caroline)\b/i.test(n)&&!/Online|Natural/i.test(n))s-=10;
+ if(/Compact|eSpeak|espeak|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/i.test(n))s-=40;
+ if(/^fr-FR$/i.test(l))s+=10;else if(/^fr$/i.test(l))s+=5;
+ if(!v.localService)s+=2;return s}
+function vLabel(v){const s=vScore(v);return (s>=65?"★★★ ":s>=40?"★★ ":"★ ")+v.name}
+function frVoice(){const vs=voices();return vs.find(v=>v.name===P.s.voice)||vs.slice().sort((a,b)=>vScore(b)-vScore(a))[0]}
+let AUD=null;const TTS_CACHE=new Map();
+function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}if(AUD){AUD.pause();AUD=null}}
+function browserSpeak(txt,rate){if(!window.speechSynthesis)return;const v=frVoice();
+ const parts=txt.match(/[^.!?…]+[.!?…]*/g)||[txt];   // sentence by sentence = more natural pauses
+ const pitch=/^Google/i.test((v&&v.name)||"")?0.8:1;   // "Google français" sounds more natural slightly lower
+ parts.map(s=>s.trim()).filter(Boolean).forEach(s=>{const u=new SpeechSynthesisUtterance(s);u.lang=(v&&v.lang)||"fr-FR";u.rate=rate;u.pitch=pitch;if(v)u.voice=v;speechSynthesis.speak(u)})}
+const oaRetired=()=>todayStr()>=OA_SUNSET;
+// returns {url, rate}: rate = playbackRate to apply in the browser when the model itself has no speed control
+async function aiAudio(txt,rate){const T=DEV.tts,el=T.engine==="eleven",model=el?(T.elModel||"eleven_multilingual_v2"):(T.oaModel||"gpt-4o-mini-tts"),
+  key=[T.engine,model,el?T.elVoice:T.oaVoice,rate,txt].join("|");
+ if(TTS_CACHE.has(key))return TTS_CACHE.get(key);let r,play=1;const k=rate/0.9;
+ if(!el){r=await fetch("https://api.openai.com/v1/audio/speech",{method:"POST",headers:{"Authorization":"Bearer "+T.oaKey,"Content-Type":"application/json"},
+  body:JSON.stringify({model,voice:T.oaVoice||"marin",input:txt,response_format:"mp3",speed:Math.max(.25,Math.min(4,k)),   // speed: 0.25–4.0
+  instructions:"You are Camille, a warm native Parisian French teacher. Speak natural, conversational French with a native Paris accent, natural rhythm, liaisons and intonation. If the text contains English or Hindi words, say them naturally. Calm, encouraging tone."+(rate<0.8?" Speak slowly and clearly for a beginner, with small pauses between word groups.":"")})})}
+ else{const vs={stability:.5,similarity_boost:.75},body={text:txt,model_id:model};
+  if(model==="eleven_v4"){play=Math.max(.6,Math.min(1.2,k))}             // v4: no Style/Speed settings → slow down in the player
+  else{Object.assign(vs,{style:model==="eleven_multilingual_v2"?.2:0,use_speaker_boost:true,speed:Math.max(.7,Math.min(1.2,k))})}  // speed: 0.7–1.2
+  if(model!=="eleven_multilingual_v2")body.language_code="fr";            // not supported by multilingual_v2
+  body.voice_settings=vs;
+  r=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(T.elVoice||EL_VOICES[0][0])+"?output_format=mp3_44100_128",{method:"POST",headers:{"xi-api-key":T.elKey,"Content-Type":"application/json"},body:JSON.stringify(body)})}
+ if(!r.ok){let m="HTTP "+r.status;try{const j=await r.json();m=(j.error&&j.error.message)||(j.detail&&(j.detail.message||j.detail))||m}catch(e){}
+  if(!el&&oaRetired())m+=" — "+t("oaSunset");throw new Error(typeof m==="string"?m:JSON.stringify(m))}
+ const o={url:URL.createObjectURL(await r.blob()),rate:play};if(TTS_CACHE.size>200)TTS_CACHE.clear();TTS_CACHE.set(key,o);return o}
+let ttsWarned=false;
+async function speak(txt,rate){act();txt=String(txt||"").replace(/\[voice\]\s*/,"").trim();if(!txt)return;rate=rate||P.s.rate;stopSpeech();
+ const T=DEV.tts;if(T.engine!=="browser"&&((T.engine==="openai"&&T.oaKey)||(T.engine==="eleven"&&T.elKey))){
+  try{const o=await aiAudio(txt,rate);stopSpeech();AUD=new Audio(o.url);if(o.rate!==1){AUD.preservesPitch=true;AUD.defaultPlaybackRate=AUD.playbackRate=o.rate}await AUD.play();return}
+  catch(e){if(!ttsWarned){ttsWarned=true;console.warn("AI voice failed, using browser voice:",e.message);const n=$("#ttsErr");if(n)n.textContent="⚠ "+e.message}}}
+ try{browserSpeak(txt,rate)}catch(e){}}
 let rec=null;
 function listen(btn,onText,onEnd){
  if(!SR){alert(t("vsNeedChrome"));return}
@@ -447,7 +532,7 @@ let lastAct=Date.now();const act=()=>lastAct=Date.now();
 setInterval(()=>{if(P&&!document.hidden&&Date.now()-lastAct<120000){const d=todayStr();P.minutes[d]=(P.minutes[d]||0)+0.25;save();header()}},15000);
 
 /* ================= AI (Camille) ================= */
-const aiMode=()=>(window.claude&&typeof window.claude.complete==="function")?"builtin":DEV.key?"key":"none";
+const aiMode=()=>(window.claude&&typeof window.claude.complete==="function")?"builtin":(DEV.ai==="local"&&DEV.localUrl&&DEV.localModel)?"local":(DEV.ai!=="local"&&DEV.key)?"key":"none";
 function systemPrompt(){
  const W=curWeek(),o=firstOpen(),E=W.en;
  const lang=P.lang==="hi"?"Explain EVERYTHING (explanations, 'why', tips, translation) in simple Hindi written in Devanagari. Keep French words in French. Do not use English sentences; a few very common English words are OK."
@@ -461,6 +546,7 @@ function systemPrompt(){
   role:`MODE: ROLE-PLAY. Scenario: "${scen}". You play the French person, in character, natural native French adapted to ${W.lvl}. Start the scene yourself. Corrections go only in the corrections field. After ~10 turns end the scene and give feedback in native_tip.`,
   review:`MODE: MISTAKE REVIEW. Learner's recent mistakes: ${recentM||"none yet — use typical mistakes for this level"}. Drill them one by one: give a prompt that forces the correct form, check, move on.`,
   write:`MODE: WRITING CHECK. The learner pastes French text. Correct EVERY error in corrections, put a fully corrected natural version in native_tip, and in reply give short encouragement + one question about the text.`,
+  translate:`MODE: TRANSLATION & TONE PRACTICE at level ${W.lvl} (use this week's grammar: ${E.grammar}, and earlier weeks). Alternate the direction: give ONE sentence to translate, sometimes English→French, sometimes French→English (for French→English the learner may answer in English, Hindi or Hinglish). Put the sentence to translate clearly in "reply" with a short instruction. When the learner answers: correct it in corrections; then in native_tip give the same idea in THREE tones, each on its own line: "Formal (vous): …", "Neutral: …", "Casual (spoken): …", followed by one line "Tone tip: …" on sounding more polite or softer (conditionnel je voudrais/pourriez-vous, est-ce que, je me demandais si…, avoiding blunt imperatives) and one line "Intonation: …" (French stresses the LAST syllable of each word group; yes/no questions rise at the end; statements fall; mention liaisons and silent letters in the sentence). Then give the next sentence in the same reply. Mix everyday, study-in-France and work situations; get slightly harder when the learner scores 8+ twice in a row.`,
   exam:`MODE: DELF-STYLE ORAL EXAM, level ${W.lvl}. Be the examiner: 1) questions about themselves, 2) a role-play, 3) an opinion monologue. One question at a time. At the end give an estimated CEFR level and a score /25 in native_tip.`};
  return `You are "Camille", a warm, encouraging native Parisian French teacher giving a 1-on-1 lesson, like a great private tutor.
 LEARNER: ${P.name}. Native language: Hindi (Indian learner). Starting level: ${["complete beginner","A1","A2"][P.level]}. Goal: ${P.goal}. About them: ${P.about||"—"}.
@@ -492,6 +578,11 @@ async function callAI(){
   const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
   return j.content.map(c=>c.text||"").join("");
  }
+ if(mode==="local"){ // own model via any OpenAI-compatible server (Ollama, Unsloth Studio, LM Studio, llama.cpp)
+  const r=await fetch(DEV.localUrl.replace(/\/+$/,"")+"/chat/completions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({model:DEV.localModel,temperature:0.4,max_tokens:900,messages:[{role:"system",content:sys},...hist]})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||j.error))||("HTTP "+r.status));
+  return (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"";
+ }
  throw new Error("NOAI");
 }
 function parseJSON(s){try{const a=s.indexOf("{"),b=s.lastIndexOf("}");return JSON.parse(s.slice(a,b+1))}catch(e){return{reply:s,translation:"",corrections:[],native_tip:"",new_words:[],score:null}}}
@@ -502,7 +593,17 @@ let tab="today";
 function nav(){const mob=innerWidth<=720;const list=mob?TABS.filter(x=>["today","tutor","drill","cards","dash","set"].includes(x[0])):TABS;
  $("#nav").innerHTML=list.map(([k,ic])=>`<button class="${k===tab?"on":""}" onclick="go('${k}')"><span class="ic">${icon(ic)}</span>${t(k)}</button>`).join("")}
 addEventListener("resize",()=>P&&nav());
-function go(k){tab=k;closeMenu();nav();({today,tutor,drill,cards,dash,plan,friends,tips,set})[k]();scrollTo(0,0)}
+function motion(){const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ // stagger cards & KPIs in
+ const els=[...document.querySelectorAll("#main .card, #main .kpi")];
+ els.forEach((el,i)=>{if(red)return;el.classList.add("mIn");setTimeout(()=>el.classList.add("on"),40+Math.min(i,10)*55)});
+ // count-up numbers in KPIs
+ if(!red)document.querySelectorAll("#main .kpi b").forEach(b=>{const m=b.textContent.match(/^(\d+(?:\.\d+)?)(.*)$/);if(!m)return;const to=+m[1],dec=(m[1].split(".")[1]||"").length,rest=m[2],t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);b.textContent=(to*e).toFixed(dec)+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+ // ring fills from 0
+ const r=document.querySelector("#main .ring");if(r&&!red){const p=r.style.getPropertyValue("--p");r.style.setProperty("--p",0);requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty("--p",p)))}}
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-b.left)+"px");c.style.setProperty("--my",(e.clientY-b.top)+"px")},{passive:true});
+function go(k){tab=k;lastAuto="";closeMenu();nav();({today,tutor,drill,cards,dash,plan,friends,tips,set})[k]();scrollTo(0,0);motion()}
 function header(){if(!P)return;const m=Math.round(P.minutes[todayStr()]||0);
  $("#hStreak").innerHTML=icon("flame")+" "+streak()+" "+t("streak");$("#hToday").innerHTML=icon("clock")+" "+m+"/"+P.s.goalMin+" "+t("min");
  $("#hXP").innerHTML=icon("star")+" "+P.xp+" XP";$("#hUser").innerHTML=icon("user")+" "+esc(P.name)+" "+icon("down")}
@@ -543,12 +644,19 @@ function today(){
  const due=dueCards().length,m=Math.round(P.minutes[todayStr()]||0),pct=Math.min(100,Math.round(100*m/P.s.goalMin));
  const st=gap>0?`<span style="color:var(--bad)">${gap} ${t("behind")}</span>`:gap<0?`<span style="color:var(--ok)">${-gap} ${t("ahead")}</span>`:`<span style="color:var(--ok)">${t("ontrack")}</span>`;
  const step=(n,label,time,btn)=>`<div class="step"><div class="num">${n}</div><div>${label}<div class="small muted">${time} ${t("min")}</div></div>${btn||""}</div>`;
+ const fresh=!P.s.guideHidden&&P.turns===0&&!Object.values(P.done).some(v=>v!=="skip"),ai=aiMode()!=="none";
+ const gs=(ok,txt,btn)=>`<div class="gstep ${ok?"ok":""}"><span class="gdot">${ok?icon("check"):""}</span><span style="flex:1">${txt}</span>${btn||""}</div>`;
  $("#main").innerHTML=`
- ${aiMode()==="none"?`<div class="notice">${icon("alert")} <span>${t("noAI")} <a href="#" onclick="go('set');return false">${t("set")}</a>.</span></div>`:""}
+ ${fresh?`<div class="card guide"><div class="toolbar" style="margin-bottom:4px"><h2 style="margin:0">${icon("star")} ${t("startHere")}</h2><button class="mini" style="margin-left:auto" onclick="P.s.guideHidden=true;save();today()">${t("hideGuide")}</button></div>
+  ${gs(false,t("gs1"),`<button class="spk" ${sp(nm(W.ph[0].fr))}>${icon("vol")}</button>`)}
+  ${gs(ai,t("gs2"),ai?"":`<button class="btn ghost" onclick="go('set')">${t("set")}</button>`)}
+  ${gs(false,t("gs3"),`<button class="btn" onclick="${ai?`startMode('lesson')`:`go('drill')`}">${icon("play")} ${t("start")}</button>`)}</div>`
+ :aiMode()==="none"?`<div class="notice">${icon("alert")} <span>${t("noAI")} <a href="#" onclick="go('set');return false">${t("set")}</a>.</span></div>`:""}
  <div class="card"><div class="hero"><div class="ring" style="--p:${pct}"><div>${m}<small>/ ${P.s.goalMin} ${t("min")}</small></div></div>
  <div style="flex:1;min-width:220px"><div class="small muted">${t("week")} ${W.w} · ${t("day")} ${o.d}/7 · <span class="tag ${W.lvl}">${W.lvl}</span> · ${st}</div>
  <h2 style="margin:6px 0 4px;font-size:1.3rem">${esc(wk(W).title)}</h2><div>${esc(dayTitle(W,o.d))}</div>
- <div class="small muted" style="margin-top:6px">${icon("book")} ${t("grammarWk")}: ${esc(wk(W).grammar)}<br>${icon("target")} ${t("canBy")}: ${esc(wk(W).can)}</div></div></div></div>
+ <div class="small muted" style="margin-top:6px">${icon("book")} ${t("grammarWk")}: ${esc(wk(W).grammar)}<br>${icon("target")} ${t("canBy")}: ${esc(wk(W).can)}</div>
+ ${fresh?"":`<button class="btn" style="margin-top:10px" onclick="${ai?`startMode('${o.d===7?"exam":"lesson"}')`:due?`go('cards')`:`go('drill')`}">${icon("play")} ${t("continueDay")}: ${t("day")} ${o.d}</button>`}</div></div></div>
  <div class="card steps"><h2>${t("session")}</h2>
  ${step(1,`${t("s1")} — <b>${due}</b> ${t("due")}`,10,`<button class="btn ghost" onclick="go('cards')">${t("start")}</button>`)}
  ${step(2,t("s2"),10,`<button class="btn ghost" onclick="go('drill')">${t("start")}</button>`)}
@@ -556,6 +664,7 @@ function today(){
  ${step(4,t("s4"),10,`<span class="muted" style="padding:0 12px">${icon("headph")}</span>`)}
  ${step(5,t("s5"),5,`<button class="btn ghost" onclick="startMode('write')">${icon("pen")}</button>`)}
  <div style="margin-top:14px"><button class="btn green big" onclick="completeDay('${id}')">${icon("check")} ${t("markDone")} (+20 XP)</button></div></div>
+ ${videoCard(W)}
  <div class="card"><h2>${t("keyPhrases")}</h2>${phraseTable(W.ph)}</div>`;
 }
 function phraseTable(list){return`<table>${list.map(p=>`<tr><td><span class="frt">${esc(nm(p.fr))}</span>${showPr()?`<div class="pr">${esc(nm(p.pr))}</div>`:""}<div class="mean">${esc(nm(meaning(p)))}</div></td><td style="width:90px;text-align:right"><button class="spk" ${sp(nm(p.fr))}>${icon("vol")}</button> <button class="spk" ${sp(nm(p.fr),0.6)}>${icon("slow")}</button></td></tr>`).join("")}</table>`}
@@ -564,7 +673,7 @@ function completeDay(id){if(!P.done[id]||P.done[id]==="skip"){P.done[id]=todaySt
 /* ================= TUTOR ================= */
 function startMode(m){P.mode=m;P.chat=[];save();tab="tutor";nav();tutor();send(null)}
 function tutor(){
- const modes=[["lesson","modeLesson"],["free","modeFree"],["role","modeRole"],["review","modeReview"],["write","modeWrite"],["exam","modeExam"]];
+ const modes=[["lesson","modeLesson"],["translate","modeTrans"],["free","modeFree"],["role","modeRole"],["review","modeReview"],["write","modeWrite"],["exam","modeExam"]];
  $("#main").innerHTML=`<div class="card chatwrap">
  <div class="toolbar">
   <select onchange="P.mode=this.value;save();tutor()">${modes.map(([k,l])=>`<option value="${k}" ${P.mode===k?"selected":""}>${t(l)}</option>`).join("")}</select>
@@ -620,24 +729,44 @@ async function send(text,voice){
 }
 
 /* ================= SPEAK DRILL ================= */
-let drillIdx=0;
+let drillIdx=0,dMode="repeat",tIdx=0,tShown=false;
 const drillPool=()=>{const cw=curWeek().w;return WEEKS.filter(W=>W.w<=cw).slice(-2).flatMap(W=>W.ph)};
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
 function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
 function prLegend(){return`<div class="legend"><b>${t("prLegend")}:</b> <span>${t("pr1")}</span><span>${t("pr2")}</span><span>${t("pr3")}</span><span>${t("pr4")}</span></div>`}
+function drillTabs(){return`${DEV.tts.engine==="eleven"&&!DEV.tts.elKey?`<div class="notice">${icon("vol")} <span>${t("elNudge")} <a href="#" onclick="go('set');return false">${t("set")}</a>.</span></div>`:""}<div class="toolbar"><button class="btn ${dMode==="repeat"?"":"ghost"}" onclick="dMode='repeat';drill()">${icon("vol")} ${t("dRepeat")}</button><button class="btn ${dMode==="translate"?"":"ghost"}" onclick="dMode='translate';drill()">${icon("repeat")} ${t("dTrans")}</button>${aiMode()!=="none"?`<button class="btn ghost" onclick="startMode('translate')">${icon("spark")} ${t("modeTrans")}</button>`:""}</div>`}
+function transDrill(){
+ const cw=curWeek().w,pool=WEEKS.filter(W=>W.w<=cw).flatMap(W=>W.ph);tIdx%=pool.length;const p=pool[tIdx],fr=nm(p.fr);
+ $("#main").innerHTML=`${drillTabs()}<div class="card"><h2>${icon("repeat")} ${t("dTrans")}</h2><p class="small muted">${t("transHow")}</p>
+ <div class="flash"><div class="small muted">${tIdx+1} / ${pool.length}</div><div class="bigw">${esc(nm(meaning(p)))}</div>
+ <div style="display:flex;gap:8px;max-width:620px;margin:16px auto 0"><button class="mic" id="tMic">${icon("mic")}</button><input id="tIn" style="flex:1" placeholder="${t("transPh")}"><button class="btn" id="tChk">${t("check")}</button></div>
+ <div id="tRes" style="margin-top:18px"></div>
+ <div style="margin-top:12px;display:flex;gap:10px;justify-content:center"><button class="btn ghost" id="tShow">${t("showAns")}</button><button class="btn ghost" id="tNext" onclick="tIdx++;transDrill()">${t("next")} ${icon("arrow")}</button></div><div class="kbdhint">${t("keysHintT")}</div></div></div>`;
+ const reveal=(score,tr)=>{const b=norm(tr||""),hw=new Set(b.split(" "));
+  const words=fr.split(" ").map(w=>`<span class="word ${!tr||hw.has(norm(w))||!norm(w)?"hit":"miss"}">${esc(w)}</span>`).join(" ");
+  $("#tRes").innerHTML=`${score!=null?`<div style="font-size:1.8rem;font-weight:800;color:${score>=70?"var(--ok)":"var(--bad)"}">${score>=70?icon("check"):icon("x")} ${score}%</div>`:""}
+  <div class="small muted">${t("answer")}:</div><div style="font-size:1.25rem;font-weight:600">${words}</div>${showPr()?`<div class="pr">${esc(nm(p.pr))}</div>`:""}
+  <div style="margin-top:8px"><button class="spk" ${sp(fr)}>${icon("vol")}</button> <button class="spk" ${sp(fr,0.6)}>${icon("slow")}</button></div>`;speak(fr)};
+ const check=()=>{const tr=$("#tIn").value.trim();if(!tr)return;const a=norm(fr),b=norm(tr),score=Math.max(0,Math.round(100*(1-lev(a,b)/Math.max(a.length,b.length))));
+  reveal(score,tr);P.drills.push({date:todayStr(),phrase:fr,heard:tr,score,kind:"translate"});if(score>=70)addXP(5);save();if(score>=90)confetti()};
+ $("#tChk").onclick=check;$("#tIn").addEventListener("keydown",e=>{if(e.key==="Enter")check()});$("#tShow").onclick=()=>reveal(null,"");
+ $("#tMic").onclick=()=>listen($("#tMic"),s=>{$("#tIn").value=s},()=>check());$("#tIn").focus();
+}
 function drill(){
+ if(dMode==="translate")return transDrill();
  const pool=drillPool();drillIdx%=pool.length;const p=pool[drillIdx],fr=nm(p.fr);
  const recent=P.drills.slice(-8).reverse();
- $("#main").innerHTML=`<div class="card"><h2>${icon("mic")} ${t("drillTitle")}</h2><p class="small muted">${t("drillHow")}</p>${showPr()?prLegend():""}
+ $("#main").innerHTML=`${drillTabs()}<div class="card"><h2>${icon("mic")} ${t("drillTitle")}</h2><p class="small muted">${t("drillHow")}</p>${showPr()?prLegend():""}${autoRow()}
  <div class="flash"><div class="small muted">${drillIdx+1} / ${pool.length}</div><div class="bigw">${esc(fr)}</div>
  ${showPr()?`<div class="pr" style="font-size:1.25rem;margin-top:6px">${esc(nm(p.pr))}</div>`:""}
  <div class="ans muted">${esc(nm(meaning(p)))}</div>
  <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
-  <button class="btn ghost" ${sp(fr)}>${icon("vol")} ${t("listen")}</button><button class="btn ghost" ${sp(fr,0.6)}>${icon("slow")} ${t("slow")}</button>
+  <button class="btn ghost" id="dPlay" ${sp(fr)}>${icon("vol")} ${t("listen")}</button><button class="btn ghost" id="dSlow" ${sp(fr,0.6)}>${icon("slow")} ${t("slow")}</button>
   <button class="mic" id="dMic" style="width:68px;height:56px">${icon("mic")}</button>
-  <button class="btn ghost" onclick="drillIdx++;drill()">${t("next")} ${icon("arrow")}</button></div>
- <div id="dRes" style="margin-top:18px;font-size:1.1rem"></div></div></div>
- <div class="card"><h2>${t("recent")}</h2>${recent.length?`<table><tr><th>${t("phrase")}</th><th>${t("youSaid")}</th><th>${t("score")}</th></tr>${recent.map(r=>`<tr><td>${esc(r.phrase)}</td><td class="muted">${esc(r.heard)}</td><td><b style="color:${r.score>=70?"var(--ok)":"var(--bad)"}">${r.score>=70?icon("check"):icon("x")} ${r.score}%</b></td></tr>`).join("")}</table>`:`<p class="muted small">—</p>`}</div>`;
+  <button class="btn ghost" id="dNext" onclick="drillIdx++;drill()">${t("next")} ${icon("arrow")}</button></div>
+ <div id="dRes" style="margin-top:18px;font-size:1.1rem"></div><div class="kbdhint">${t("keysHint")}</div></div></div>
+ <div class="card"><h2>${t("recent")}</h2>${recent.length?`<table><tr><th>${t("phrase")}</th><th>${t("youSaid")}</th><th>${t("score")}</th></tr>${recent.map(r=>`<tr><td>${esc(r.phrase)}</td><td class="muted">${esc(r.heard)}</td><td><b style="color:${r.score>=70?"var(--ok)":"var(--bad)"}">${r.score>=70?icon("check"):icon("x")} ${r.score}%</b></td></tr>`).join("")}</table>`:`<p class="muted small">${t("noRecent")}</p>`}</div>`;
+ autoPlay(fr);
  let heard="";
  $("#dMic").onclick=()=>listen($("#dMic"),s=>{heard=s;$("#dRes").innerHTML=`<span class="muted">${esc(s)}…</span>`},()=>{
   if(!heard)return;const a=norm(fr),b=norm(heard),score=Math.max(0,Math.round(100*(1-lev(a,b)/Math.max(a.length,b.length))));
@@ -647,12 +776,24 @@ function drill(){
  });
 }
 
+function autoRow(){return`<div class="toolbar small" style="margin:6px 0 0"><label><input type="checkbox" ${P.s.autoPlay?"checked":""} onchange="P.s.autoPlay=this.checked;save()"> ${t("autoPlay")}</label>
+ <label><input type="checkbox" ${P.s.autoSlow?"checked":""} onchange="P.s.autoSlow=this.checked;save()"> ${t("autoSlow")}</label></div>`}
+let lastAuto="";
+function autoPlay(fr){if(!P.s.autoPlay||lastAuto===tab+fr)return;lastAuto=tab+fr;setTimeout(()=>speak(fr,P.s.autoSlow?0.6:undefined),250)}
+/* keyboard shortcuts for Speak + Words (desktop) */
+addEventListener("keydown",e=>{if(!P||e.ctrlKey||e.metaKey||e.altKey||$(".modal"))return;const g=e.target;if(g&&(/^(INPUT|TEXTAREA|SELECT)$/.test(g.tagName)||g.isContentEditable))return;
+ const k=e.key.length===1?e.key.toLowerCase():e.key,click=id=>{const b=$("#"+id);if(b){e.preventDefault();b.click();return true}return false};
+ if(tab==="drill"){if(k===" "||k==="l")click("dPlay");else if(k==="s")click("dSlow");else if(k==="m")click("dMic")||click("tMic");else if(k==="ArrowRight"||k==="n")click("dNext")||click("tNext");else if(k==="Enter"&&$("#tIn"))$("#tIn").focus()}
+ else if(tab==="cards"){if(k===" "||k==="Enter")click("cReveal")||click("cPlay");else if(k==="l")click("cPlay");else if(k==="1")click("cAgain");else if(k==="2")click("cGot")}});
+const nextDue=()=>{const d=P.cards.map(c=>c.due).filter(x=>x>todayStr()).sort()[0];return d?d.slice(5):""};
+
 /* ================= FLASHCARDS ================= */
 let flip=false,cardDir="fr";
 function cards(){
  ensureCards();save();const due=dueCards();
  const legend=`<div class="legend"><b>${t("legend")}:</b> <span class="m">● ${t("masc")}</span> <span class="f">● ${t("fem")}</span></div>`;
- if(!due.length){$("#main").innerHTML=`<div class="card"><h2>${icon("cards")} ${t("cardsTitle")}</h2><p>${t("allDone")} (${P.cards.length})</p>${legend}${cardTable()}</div>`;return}
+ if(!due.length){$("#main").innerHTML=`<div class="card"><h2>${icon("cards")} ${t("cardsTitle")}</h2><div class="empty">${icon("check","good")}<div><b>${t("allDone")}</b> · ${P.cards.length} ${t("words").toLowerCase()}${nextDue()?` · ${t("nextDue")}: ${nextDue()}`:""}<div class="small muted">${t("allDoneWhat")}</div>
+ <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" onclick="go('drill')">${icon("mic")} ${t("drill")}</button><button class="btn ghost" onclick="${aiMode()!=="none"?"startMode('review')":"go('tutor')"}">${icon("chat")} ${t("tutor")}</button></div></div></div>${legend}${cardTable()}</div>`;return}
  const c=due[0],m=meaning(c)||c.en||c.hi;
  const frSide=`<div class="bigw">${frHTML(c.fr)}</div>${showPr()&&c.pr?`<div class="pr" style="font-size:1.2rem">${esc(c.pr)}</div>`:""}`;
  const front=cardDir==="fr"?frSide:`<div class="bigw">${esc(m)}</div>`,back=cardDir==="fr"?esc(m):frSide;
@@ -661,9 +802,10 @@ function cards(){
  <div class="flash"><div class="small muted">${t("box")} ${c.box} · ${esc(c.src)}</div>${front}
  <div class="ans">${flip?back:`<span class='muted small'>${t("sayFirst")}</span>`}</div>
  <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-  <button class="btn ghost" ${sp(c.fr.replace(/\s*\((m|f)\)/,""))}>${icon("vol")}</button>
-  ${flip?`<button class="btn red" onclick="grade(false)">${t("again")}</button><button class="btn green" onclick="grade(true)">${t("got")}</button>`:`<button class="btn big" onclick="flip=true;cards()">${t("reveal")}</button>`}
- </div></div></div><div class="card">${cardTable()}</div>`;
+  <button class="btn ghost" id="cPlay" ${sp(c.fr.replace(/\s*\((m|f)\)/,""))}>${icon("vol")}</button>
+  ${flip?`<button class="btn red" id="cAgain" onclick="grade(false)">${t("again")}</button><button class="btn green" id="cGot" onclick="grade(true)">${t("got")}</button>`:`<button class="btn big" id="cReveal" onclick="flip=true;cards()">${t("reveal")}</button>`}
+ </div><div class="kbdhint">${t("keysHintC")}</div></div></div><div class="card">${cardTable()}</div>`;
+ if(!flip&&cardDir==="fr")autoPlay(c.fr.replace(/\s*\((m|f)\)/,""));
 }
 function grade(ok){const c=dueCards()[0];if(!c)return;c.box=ok?Math.min(6,c.box+1):1;c.due=addDays(todayStr(),ok?BOX[c.box]:0);if(ok)addXP(2);flip=false;
  if(!ok){P.cards.splice(P.cards.indexOf(c),1);P.cards.push(c)}save();cards()}
@@ -697,6 +839,20 @@ function dash(){
  ${open.slice(-40).reverse().map(m=>`<tr><td class="small muted">${m.date.slice(5)}</td><td class="bad">${esc(m.you)}</td><td class="good">${esc(m.correct)}</td><td class="small">${esc(m.why)} <span class="tag">${esc(m.type)}</span></td><td><button class="mini" onclick="fixM(${P.mistakes.indexOf(m)})">${t("gotit")}</button></td></tr>`).join("")}</table></div>`:`<p class="muted small">${t("noMistakes")}</p>`}</div>`;
 }
 function fixM(i){P.mistakes[i].fixed=true;addXP(3);save();dash()}
+
+
+/* ================= FREE VIDEO LESSONS (legal, free sources; links open YouTube / TV5Monde) ================= */
+const EASYFR="UCoUWq2QawqdC3-nRXKk-JUw";  // Easy French channel id
+const VIDS={1:["prononciation française voyelles nasales accents","se présenter en français débutant"],2:["verbe avoir présent articles le la un une","la négation ne pas débutant"],
+3:["verbes en -er présent","poser des questions est-ce que"],4:["futur proche aller infinitif","demander son chemin en français"],5:["passé composé avoir être"],
+6:["imparfait ou passé composé"],7:["futur simple","conditionnel présent politesse"],8:["pronoms y et en","pronoms relatifs qui que où dont"],
+9:["subjonctif présent"],10:["plus-que-parfait","discours indirect"],11:["gérondif","voix passive"],12:["phrases avec si hypothèse","DELF B1 production orale"]};
+const ytq=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+function videoCard(W){const lv=W.lvl,beg=lv==="A1"||lv==="A2";
+ const items=[...VIDS[W.w].map(q=>({t:q,src:"Français avec Pierre",u:ytq("Français avec Pierre "+q),k:"grammar"})),
+  {t:beg?"Super Easy French (slow, with subtitles)":"Easy French street interviews",src:"Easy French",u:beg?"https://www.youtube.com/channel/"+EASYFR+"/search?query=Super%20Easy%20French":"https://www.youtube.com/channel/"+EASYFR+"/videos",k:"listen"},
+  {t:t("tv5")+" "+lv,src:"TV5MONDE",u:"https://apprendre.tv5monde.com/en",k:"exercise"}];
+ return`<div class="card"><h2>${icon("play")} ${t("videosTitle")}</h2><p class="small muted">${t("videosHow")}</p><table>${items.map(x=>`<tr><td><b>${esc(x.t)}</b><div class="small muted">${esc(x.src)} · ${t("vk_"+x.k)}</div></td><td style="text-align:right;width:120px"><a class="btn ghost" style="text-decoration:none" target="_blank" rel="noopener" href="${x.u}" onclick="P.vids=P.vids||{};P.vids['w${W.w}']=todayStr();save()">${icon("play")} ${t("watch")}</a></td></tr>`).join("")}</table></div>`}
 
 /* ================= PLAN ================= */
 const PHASE2={en:[["Months 4–5","B1 strong","Daily Camille talk 30 min, InnerFrench podcast, RFI ‘français facile’ news, book DELF B1"],["Months 6–7","B1 → B2","Debates, opinion writing, Netflix in French with French subtitles, take DELF B1"],["Months 8–10","B2 (work-ready)","Interview & workplace French, admin role-plays, aim for DELF B2 / TCF"],["In France","B2 → C1","Living and working in French gets you to C1"]],
@@ -732,8 +888,8 @@ function copyCode(){const c="FC1:"+btoa(unescape(encodeURIComponent(JSON.stringi
 function addFriend(){try{const v=$("#fcode").value.trim();if(!v.startsWith("FC1:"))throw 0;const s=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!s.n)throw 0;P.friends[s.n]=s;save();friends()}catch(e){alert(t("badCode"))}}
 
 /* ================= TIPS ================= */
-const TIPS={en:[["Speak from day 1","Don't wait to ‘know enough’. 15–25 min of talking with Camille every day beats hours of reading. Mistakes are the point."],["Shadowing","Play a phrase and repeat it at the same time, copying the rhythm. French flows: words link together (les‿amis, vous‿êtes)."],["Learn chunks, not single words","Learn ‘je voudrais…’, ‘il faut que…’, ‘je n'ai pas de…’ as blocks — you'll speak faster."],["Gender colours","Blue = masculine (le), orange = feminine (la). Always learn ‘la maison’, never just ‘maison’. Like Hindi, things have gender — but often a different one."],["Hindi helps you","ou = ऊ (jour), é = ए (café), nasal on/an ≈ ँ (bon ≈ बोँ). French u is new: say ई with lips rounded like ऊ."],["Silent endings","Last letters are usually silent except C, R, F, L (‘CaReFuL’): parc, bonjour, neuf are said; petit, grand, vous are not."],["Mistake log = gold","Every Sunday press ‘Practise my mistakes’. Mark fixed only after getting it right twice."],["French phone","Switch your phone to French for a week. Watch Easy French & InnerFrench on YouTube; French Reels count too."],["Watch smart","A1–A2: Easy French with subtitles. A2–B1: ‘Lupin’, ‘Dix pour cent’ on Netflix with FRENCH subtitles."],["Daily listening","InnerFrench podcast (A2–B1), RFI ‘Journal en français facile’ (slow news), TV5Monde Apprendre (free exercises)."],["3-sentence diary","Every night write 3 sentences about your day and paste into ‘Check my writing’."],["Use dead time","On walks/commute, describe what you see in French: ‘Il fait chaud. Je vois un chien.’"],["Book an exam","A date keeps you honest: DELF B1, then DELF B2 / TCF. Employers in France often expect working French."],["Learn with a friend","Add each other on the leaderboard. Do a 10-min French-only call every Sunday."]],
-hi:[["पहले दिन से बोलो","‘पहले सब सीख लूँ’ का इंतज़ार मत करो। रोज़ 15–25 मिनट कैमिल से बात करना घंटों पढ़ने से बेहतर है। ग़लतियाँ ही सिखाती हैं।"],["शैडोइंग","वाक्य चलाओ और उसके साथ-साथ बोलो, उसी लय में। फ़्रेंच में शब्द जुड़कर बोले जाते हैं (les‿amis = ले ज़ामी)।"],["अकेले शब्द नहीं, टुकड़े याद करो","‘je voudrais…’ (मुझे चाहिए), ‘il faut que…’ (ज़रूरी है कि), ‘je n'ai pas de…’ (मेरे पास … नहीं) — पूरे टुकड़े याद करो।"],["लिंग के रंग","नीला = पुल्लिंग (le), नारंगी = स्त्रीलिंग (la)। हमेशा ‘la maison’ याद करो, सिर्फ़ ‘maison’ नहीं। हिंदी की तरह चीज़ों का लिंग होता है — पर कई बार अलग।"],["हिंदी से मदद","ou = ऊ (jour = झ़ूग़), é = ए (café = काफ़े), on/an = ँ (bon = बोँ)। फ़्रेंच u नया है: होंठ ‘ऊ’ जैसे गोल करके ‘ई’ बोलो।"],["आख़िरी अक्षर चुप","आख़िरी अक्षर ज़्यादातर नहीं बोले जाते, सिवाय C, R, F, L (‘CaReFuL’) के: petit = पती, vous = वू।"],["ग़लतियों की सूची सोना है","हर रविवार ‘मेरी ग़लतियों का अभ्यास’ दबाओ। दो बार सही होने पर ही ‘सुधर गया’ करो।"],["फ़ोन फ़्रेंच में","एक हफ़्ते के लिए फ़ोन की भाषा फ़्रेंच कर दो। YouTube पर Easy French और InnerFrench देखो; फ़्रेंच रील्स भी गिनती में हैं।"],["समझदारी से देखो","A1–A2: Easy French सबटाइटल के साथ। A2–B1: Netflix पर ‘Lupin’, ‘Dix pour cent’ — फ़्रेंच सबटाइटल के साथ।"],["रोज़ सुनो","InnerFrench पॉडकास्ट (A2–B1), RFI ‘Journal en français facile’ (धीमी न्यूज़), TV5Monde Apprendre (मुफ़्त अभ्यास)।"],["3 वाक्य की डायरी","हर रात अपने दिन के बारे में 3 वाक्य लिखो और ‘मेरा लिखा चेक करो’ में डालो।"],["खाली समय का इस्तेमाल","चलते/सफ़र में जो दिखे उसे फ़्रेंच में बोलो: ‘Il fait chaud. Je vois un chien.’"],["परीक्षा बुक करो","तारीख़ तय हो तो मेहनत होती है: पहले DELF B1, फिर DELF B2 / TCF। फ़्रांस में नौकरी के लिए अक्सर फ़्रेंच चाहिए।"],["दोस्त के साथ सीखो","लीडरबोर्ड पर एक-दूसरे को जोड़ो। हर रविवार 10 मिनट सिर्फ़ फ़्रेंच में कॉल करो।"]]};
+const TIPS={en:[["Speak from day 1","Don't wait to ‘know enough’. 15–25 min of talking with Camille every day beats hours of reading. Mistakes are the point."],["Shadowing","Play a phrase and repeat it at the same time, copying the rhythm. French flows: words link together (les‿amis, vous‿êtes)."],["Learn chunks, not single words","Learn ‘je voudrais…’, ‘il faut que…’, ‘je n'ai pas de…’ as blocks — you'll speak faster."],["Gender colours","Blue = masculine (le), orange = feminine (la). Always learn ‘la maison’, never just ‘maison’. Like Hindi, things have gender — but often a different one."],["Hindi helps you","ou = ऊ (jour), é = ए (café), nasal on/an ≈ ँ (bon ≈ बोँ). French u is new: say ई with lips rounded like ऊ."],["Silent endings","Last letters are usually silent except C, R, F, L (‘CaReFuL’): parc, bonjour, neuf are said; petit, grand, vous are not."],["Mistake log = gold","Every Sunday press ‘Practise my mistakes’. Mark fixed only after getting it right twice."],["French phone","Switch your phone to French for a week. Watch Easy French & InnerFrench on YouTube; French Reels count too."],["Watch smart","A1–A2: Easy French with subtitles. A2–B1: ‘Lupin’, ‘Dix pour cent’ on Netflix with FRENCH subtitles."],["Daily listening","InnerFrench podcast (A2–B1), RFI ‘Journal en français facile’ (slow news), TV5Monde Apprendre (free exercises)."],["3-sentence diary","Every night write 3 sentences about your day and paste into ‘Check my writing’."],["Use dead time","On walks/commute, describe what you see in French: ‘Il fait chaud. Je vois un chien.’"],["Sound polite, not blunt","Soften requests like French people do: ‘Je voudrais…’ instead of ‘Je veux…’, ‘Pourriez-vous…?’, ‘Est-ce que je pourrais…?’, ‘Je me demandais si…’. Use vous with strangers, teachers and at work."],["Get the music right","French stresses the LAST syllable of each word group, not the first like English. Yes/no questions go up at the end; statements go down. Link words: vous‿avez = वू ज़ावे."],["Book an exam","A date keeps you honest: DELF B1, then DELF B2 / TCF. Employers in France often expect working French."],["Learn with a friend","Add each other on the leaderboard. Do a 10-min French-only call every Sunday."]],
+hi:[["पहले दिन से बोलो","‘पहले सब सीख लूँ’ का इंतज़ार मत करो। रोज़ 15–25 मिनट कैमिल से बात करना घंटों पढ़ने से बेहतर है। ग़लतियाँ ही सिखाती हैं।"],["शैडोइंग","वाक्य चलाओ और उसके साथ-साथ बोलो, उसी लय में। फ़्रेंच में शब्द जुड़कर बोले जाते हैं (les‿amis = ले ज़ामी)।"],["अकेले शब्द नहीं, टुकड़े याद करो","‘je voudrais…’ (मुझे चाहिए), ‘il faut que…’ (ज़रूरी है कि), ‘je n'ai pas de…’ (मेरे पास … नहीं) — पूरे टुकड़े याद करो।"],["लिंग के रंग","नीला = पुल्लिंग (le), नारंगी = स्त्रीलिंग (la)। हमेशा ‘la maison’ याद करो, सिर्फ़ ‘maison’ नहीं। हिंदी की तरह चीज़ों का लिंग होता है — पर कई बार अलग।"],["हिंदी से मदद","ou = ऊ (jour = झ़ूग़), é = ए (café = काफ़े), on/an = ँ (bon = बोँ)। फ़्रेंच u नया है: होंठ ‘ऊ’ जैसे गोल करके ‘ई’ बोलो।"],["आख़िरी अक्षर चुप","आख़िरी अक्षर ज़्यादातर नहीं बोले जाते, सिवाय C, R, F, L (‘CaReFuL’) के: petit = पती, vous = वू।"],["ग़लतियों की सूची सोना है","हर रविवार ‘मेरी ग़लतियों का अभ्यास’ दबाओ। दो बार सही होने पर ही ‘सुधर गया’ करो।"],["फ़ोन फ़्रेंच में","एक हफ़्ते के लिए फ़ोन की भाषा फ़्रेंच कर दो। YouTube पर Easy French और InnerFrench देखो; फ़्रेंच रील्स भी गिनती में हैं।"],["समझदारी से देखो","A1–A2: Easy French सबटाइटल के साथ। A2–B1: Netflix पर ‘Lupin’, ‘Dix pour cent’ — फ़्रेंच सबटाइटल के साथ।"],["रोज़ सुनो","InnerFrench पॉडकास्ट (A2–B1), RFI ‘Journal en français facile’ (धीमी न्यूज़), TV5Monde Apprendre (मुफ़्त अभ्यास)।"],["3 वाक्य की डायरी","हर रात अपने दिन के बारे में 3 वाक्य लिखो और ‘मेरा लिखा चेक करो’ में डालो।"],["खाली समय का इस्तेमाल","चलते/सफ़र में जो दिखे उसे फ़्रेंच में बोलो: ‘Il fait chaud. Je vois un chien.’"],["विनम्र बोलो, रूखा नहीं","फ़्रेंच लोगों की तरह नरमी से माँगो: ‘Je veux…’ की जगह ‘Je voudrais…’, ‘Pourriez-vous…?’, ‘Est-ce que je pourrais…?’। अनजान लोगों, टीचर और ऑफ़िस में vous बोलो।"],["सुर सही रखो","फ़्रेंच में ज़ोर हर शब्द-समूह के आख़िरी हिस्से पर होता है। हाँ/ना वाले सवाल में आवाज़ आख़िर में ऊपर जाती है; सामान्य वाक्य में नीचे। शब्द जोड़ो: vous‿avez = वू ज़ावे।"],["परीक्षा बुक करो","तारीख़ तय हो तो मेहनत होती है: पहले DELF B1, फिर DELF B2 / TCF। फ़्रांस में नौकरी के लिए अक्सर फ़्रेंच चाहिए।"],["दोस्त के साथ सीखो","लीडरबोर्ड पर एक-दूसरे को जोड़ो। हर रविवार 10 मिनट सिर्फ़ फ़्रेंच में कॉल करो।"]]};
 function tips(){$("#main").innerHTML=`<div class="card"><h2>${icon("bulb")} ${t("tipsTitle")}</h2>${prLegend()}<div class="legend"><b>${t("legend")}:</b> <span class="m">● ${t("masc")}</span> <span class="f">● ${t("fem")}</span></div>
  <table><tr><th style="width:34%">${t("tip")}</th><th>${t("how")}</th></tr>${TIPS[L()].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join("")}</table></div>`}
 
@@ -741,10 +897,14 @@ function tips(){$("#main").innerHTML=`<div class="card"><h2>${icon("bulb")} ${t(
 function set(){
  const ai=aiMode(),vs=voices(),o=(v,cur,l)=>`<option value="${v}" ${v==cur?"selected":""}>${l}</option>`;
  $("#main").innerHTML=`<div class="card"><h2>${icon("spark")} ${t("setAI")}</h2>
- <p>${t("status")}: <b style="color:${ai==="none"?"var(--bad)":"var(--ok)"}">${ai==="none"?icon("x")+" "+t("notConn"):icon("check")+" "+t("connected")}</b></p><p class="small muted">${t("keyHelp")}</p>
+ <p>${t("status")}: <b style="color:${ai==="none"?"var(--bad)":"var(--ok)"}">${ai==="none"?icon("x")+" "+t("notConn"):icon("check")+" "+t("connected")}</b></p><div class="opts" style="grid-template-columns:1fr 1fr">${[["claude","aiClaude"],["local","aiLocal"]].map(([k,l])=>`<button class="opt ${(DEV.ai||"claude")===k?"on":""}" onclick="DEV.ai='${k}';save();set()"><b>${t(l)}</b></button>`).join("")}</div>
+ ${DEV.ai==="local"?`<p class="small muted">${t("localHelp")}</p><table><tr><td>${t("localUrl")}</td><td><input id="lUrl" style="width:100%" value="${esc(DEV.localUrl||"http://localhost:11434/v1")}"></td></tr><tr><td>${t("localModel")}</td><td><input id="lModel" style="width:100%" value="${esc(DEV.localModel||"camille")}"></td></tr></table>
+ <button class="btn" style="margin-top:8px" onclick="DEV.localUrl=$('#lUrl').value.trim();DEV.localModel=$('#lModel').value.trim();save();testLocal()">${icon("check")} ${t("saveTest")}</button> <span id="lRes" class="small"></span> <a class="mini" target="_blank" rel="noopener" href="https://github.com/abhishekkatre17/abhishekkatre17.github.io/tree/main/tutor-training">${t("trainKit")}</a></div>`:`<p class="small muted">${t("keyHelp")}</p>
+ <details class="keysteps" ${ai==="none"?"open":""}><summary>${t("keyStepsT")}</summary><ol class="small">${t("keySteps").split("|").map(s=>`<li>${s}</li>`).join("")}</ol>
+  <a class="btn ghost" style="text-decoration:none;margin-top:6px" target="_blank" rel="noopener" href="https://console.anthropic.com/settings/keys">${icon("globe")} console.anthropic.com</a></details>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="key" type="password" style="flex:1;min-width:240px" placeholder="sk-ant-…" value="${esc(DEV.key)}">
  <select id="model">${o("claude-sonnet-5-5",DEV.model,"Sonnet 5.5 (recommended)")}${o("claude-haiku-5-5",DEV.model,"Haiku 5.5 (cheapest)")}${o("claude-opus-5-5",DEV.model,"Opus 5.5 (best)")}</select>
- <button class="btn" onclick="DEV.key=$('#key').value.trim();DEV.model=$('#model').value;save();set()">${t("save")}</button></div></div>
+ <button class="btn" onclick="DEV.key=$('#key').value.trim();DEV.model=$('#model').value;save();set()">${t("save")}</button></div></div>`}
  <div class="card"><h2>${icon("globe")} ${t("setLearn")}</h2><table>
  <tr><td>${t("explain")}</td><td><select onchange="P.lang=this.value;save();applyLook();nav();header();set()">${o("hi",P.lang,"हिंदी")}${o("hinglish",P.lang,"Hinglish")}${o("en",P.lang,"English")}</select></td></tr>
  <tr><td>${t("showPr")}</td><td><input type="checkbox" ${(P.lang==="en"?P.s.showPrEn:P.s.showPr)?"checked":""} onchange="if(P.lang==='en')P.s.showPrEn=this.checked;else P.s.showPr=this.checked;save()"></td></tr>
@@ -754,12 +914,26 @@ function set(){
  <tr><td>${t("theme")}</td><td><div class="swatches">${THEMES.map(([k,bg,c,l])=>`<button class="sw ${P.s.theme===k?"on":""}" onclick="P.s.theme='${k}';save();applyLook();set()"><i style="background:linear-gradient(135deg,${bg} 50%,${c} 50%)"></i>${t(l)}</button>`).join("")}</div></td></tr>
  <tr><td>${t("font")}</td><td><select onchange="P.s.font=this.value;save();applyLook()">${o("lexend",P.s.font,"Lexend (reading-fluency font)")}${o("atkinson",P.s.font,"Atkinson Hyperlegible (clearest letters)")}${o("system",P.s.font,"System")}</select></td></tr>
  <tr><td>${t("size")}</td><td><select onchange="P.s.size=+this.value;save();applyLook()">${o(15,P.s.size,"A−")}${o(17,P.s.size,"A")}${o(19,P.s.size,"A+")}${o(21,P.s.size,"A++")}</select></td></tr></table></div>
- <div class="card"><h2>${icon("vol")} ${t("setVoice")}</h2><p class="small muted">${SR?icon("check")+" "+icon("mic"):icon("x")+" "+icon("mic")+" — "+t("vsNeedChrome")}</p><table>
- <tr><td>${t("voice")}</td><td><select onchange="P.s.voice=this.value;save()"><option value="">Auto</option>${vs.map(v=>`<option ${v.name===P.s.voice?"selected":""}>${esc(v.name)}</option>`).join("")}</select> <button class="mini" ${sp("Bonjour "+P.name+", je suis Camille, ta prof de français.")}>${t("test")}</button></td></tr>
- <tr><td>${t("speed")}</td><td><input type="range" min="0.5" max="1.2" step="0.05" value="${P.s.rate}" oninput="P.s.rate=+this.value;save();this.nextElementSibling.textContent=this.value"> <span>${P.s.rate}</span></td></tr></table></div>
+ <div class="card"><h2>${icon("vol")} ${t("setVoice")}</h2><p class="small muted">${SR?icon("check")+" "+icon("mic"):icon("x")+" "+icon("mic")+" — "+t("vsNeedChrome")}</p>
+ <div class="opts">${[["browser","engBrowser"],["openai","engOpenAI"],["eleven","engEleven"]].map(([k,l])=>`<button class="opt ${DEV.tts.engine===k?"on":""}" onclick="DEV.tts.engine='${k}';save();set()"><b>${t(l)}</b></button>`).join("")}</div>
+ ${DEV.tts.engine==="browser"?`<p class="small muted">${t("bestFree")}</p><table>
+ <tr><td>${t("voice")}</td><td><select onchange="P.s.voice=this.value;save()"><option value="">Auto (★ best)</option>${vs.slice().sort((a,b)=>vScore(b)-vScore(a)).map(v=>`<option value="${esc(v.name)}" ${v.name===P.s.voice?"selected":""}>${esc(vLabel(v))}</option>`).join("")}</select></td></tr></table>`
+ :`<p class="small muted">${t("aiVoiceHelp")}<br>${t(DEV.tts.engine==="eleven"?"elHelp":"oaHelp")}</p><table>
+ <tr><td>${t("voiceKey")}</td><td><input id="ttsKey" type="password" style="width:100%" value="${esc(DEV.tts.engine==="eleven"?DEV.tts.elKey:DEV.tts.oaKey)}" placeholder="${DEV.tts.engine==="eleven"?"sk_…":"sk-…"}"></td></tr>
+ <tr><td>${t("voiceId")}</td><td>${DEV.tts.engine==="eleven"?`<input id="ttsVoice" style="width:100%" value="${esc(DEV.tts.elVoice)}" placeholder="Voice ID (blank = Sarah)">
+  <div class="small" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${EL_VOICES.map(([id,n])=>`<button class="mini" onclick="$('#ttsVoice').value='${id}'">${n}</button>`).join("")}</div>`
+  :`<select id="ttsVoice">${OA_VOICES.map(v=>`<option value="${v}" ${v===DEV.tts.oaVoice?"selected":""}>${v}${v==="marin"||v==="cedar"?" ★":""}</option>`).join("")}</select>`}</td></tr>
+ ${DEV.tts.engine==="eleven"?`<tr><td>${t("voiceModel")}</td><td><select id="ttsModel">${EL_MODELS.map(([k,l])=>`<option value="${k}" ${k===DEV.tts.elModel?"selected":""}>${l}</option>`).join("")}</select></td></tr>`:""}</table>
+ ${DEV.tts.engine==="openai"?`<div class="notice" style="margin-top:8px">${icon("alert")} <span>${t("oaSunset")}</span></div>`:""}
+ <button class="btn" style="margin-top:8px" onclick="const e=DEV.tts.engine==='eleven';DEV.tts[e?'elKey':'oaKey']=$('#ttsKey').value.trim();DEV.tts[e?'elVoice':'oaVoice']=$('#ttsVoice').value.trim();if(e&&$('#ttsModel'))DEV.tts.elModel=$('#ttsModel').value;ttsWarned=false;TTS_CACHE.clear();save();$('#ttsErr').textContent='';speak('Bonjour '+P.name+' ! Je suis Camille. On commence la leçon ?')">${icon("vol")} ${t("saveTest")}</button> <span id="ttsErr" class="small" style="color:var(--bad)"></span>`}
+ <table style="margin-top:8px"><tr><td>${t("speed")}</td><td><input type="range" min="0.5" max="1.2" step="0.05" value="${P.s.rate}" oninput="P.s.rate=+this.value;save();this.nextElementSibling.textContent=this.value"> <span>${P.s.rate}</span> <button class="mini" ${sp("Bonjour "+P.name+", je suis Camille, ta prof de français. Comment ça va aujourd'hui ?")}>${t("test")}</button></td></tr></table></div>
  <div class="card"><h2>${icon("save")} ${t("backup")}</h2><button class="btn ghost" onclick="exportData()">${icon("download")} ${t("export")}</button> <label class="btn ghost">${icon("upload")} ${t("import")}<input type="file" accept=".json" class="hidden" onchange="importData(this.files[0])"></label>
  <button class="btn red" style="float:right" onclick="if(confirm('Reset ${esc(P.name)}?')){const n=newProfile({id:P.id,name:P.name,lang:P.lang});P=n;save();go('today')}">${t("reset")}</button></div>`;
 }
+async function testLocal(){const el=$("#lRes");el.style.color="var(--mute)";el.textContent="…";
+ try{const r=await fetch(DEV.localUrl.replace(/\/+$/,"")+"/models");if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();const ids=(j.data||[]).map(m=>m.id);
+  el.style.color=ids.some(i=>i===DEV.localModel||i.startsWith(DEV.localModel+":"))?"var(--ok)":"var(--warn)";el.textContent=ids.length?(t("localFound")+" "+ids.slice(0,4).join(", ")):t("localFound")+" —"}
+ catch(e){el.style.color="var(--bad)";el.textContent=t("localFail")}}
 function exportData(){const b=new Blob([JSON.stringify(P,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="french-progress-"+P.name+"-"+todayStr()+".json";a.click()}
 function importData(f){if(!f)return;f.text().then(s=>{try{const d=JSON.parse(s);const p=Object.assign(newProfile(),d);p.s=Object.assign(newProfile().s,d.s||{});if(!DEV.profiles.some(x=>x.id===p.id))DEV.profiles.push({id:p.id,name:p.name});P=p;DEV.active=p.id;save();applyLook();go("dash")}catch(e){alert("✗")}})}
 

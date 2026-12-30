@@ -448,6 +448,41 @@ html.no-loader .loader{display:none}
 .cCard::before,.stCard::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .5s var(--ease);background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(232,101,58,.8),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 @media (hover:hover) and (pointer:fine){.cCard:hover::after,.stCard:hover::after,.cCard:hover::before,.stCard:hover::before{opacity:1}}
 
+/* Builds: side projects (French Coach + own tutor model) */
+.builds{padding:130px 0 120px;position:relative}
+.bGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
+.bCard{position:relative;isolation:isolate;border-radius:10px;background:var(--bg-2);border:1px solid var(--rule);padding:38px;display:flex;flex-direction:column;min-height:520px;overflow:hidden}
+.bCard .bTag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ember);letter-spacing:.02em}
+.bCard .bTag i{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 0 0 rgba(156,195,164,.6);animation:bPulse 2s infinite}
+.bCard .bTag.wip i{background:var(--warn);box-shadow:none;animation:none}
+@keyframes bPulse{70%{box-shadow:0 0 0 10px rgba(156,195,164,0)}100%{box-shadow:0 0 0 0 rgba(156,195,164,0)}}
+.bCard h3{font-family:var(--display);font-size:clamp(40px,4.6vw,76px);line-height:.95;letter-spacing:-.05em;margin:22px 0 10px}
+.bCard .bSub{color:var(--muted);font-size:17px;margin:0 0 22px}
+.bCard p{font-size:16.5px;line-height:1.6;margin:0 0 22px;max-width:56ch}
+.bStats{display:flex;gap:34px;flex-wrap:wrap;margin:6px 0 26px}
+.bStats div{display:flex;flex-direction:column}.bStats b{font-family:var(--display);font-size:38px;letter-spacing:-.04em;line-height:1}.bStats span{color:var(--muted);font-size:13px;margin-top:6px}
+.bDemo{border:1px solid var(--rule-2);border-radius:8px;padding:22px 24px;margin-bottom:26px;background:rgba(0,0,0,.18)}
+.bDemo .k{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
+.bDemo .fr{font-family:var(--display);font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em;margin:12px 0 6px;min-height:1.2em}
+.bDemo .pr{font-family:"Noto Sans Devanagari",var(--body);color:var(--warn);font-size:17px;min-height:1.4em}
+.bDemo .en{color:var(--muted);font-size:15px;min-height:1.4em}
+.bDemo .bar{height:2px;background:var(--rule);margin-top:16px;overflow:hidden}.bDemo .bar i{display:block;height:100%;width:0;background:var(--ember)}
+.bDemo.run .bar i{animation:bFill 3.6s linear}
+@keyframes bFill{to{width:100%}}
+.bChips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}.bChips span{border:1px solid var(--rule-2);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}
+.bCta{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+.bCta a{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 22px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .4s var(--ease),background .3s}
+.bCta a.pri{background:var(--ember);color:var(--ember-ink)}.bCta a.sec{border:1px solid var(--rule-2);color:var(--fg)}
+.bCta a:hover{transform:translateY(-2px)}
+.bCta a .ar{transition:transform .4s var(--ease)}.bCta a:hover .ar{transform:translateX(4px)}
+.bCard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s var(--ease);background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(232,101,58,.14),transparent 62%)}
+.bCard::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .5s var(--ease);background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(232,101,58,.8),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media (hover:hover) and (pointer:fine){.bCard:hover::after,.bCard:hover::before{opacity:1}}
+.bTrain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;color:var(--muted);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;margin-bottom:24px;background:rgba(0,0,0,.18);white-space:pre;overflow:hidden}
+.bTrain b{color:var(--go);font-weight:500}.bTrain em{color:var(--ember);font-style:normal}
+@media (max-width:900px){.bStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.bStats span{font-size:12px}.bTrain{white-space:pre-wrap}.bGrid{grid-template-columns:1fr}.bCard{min-height:0;padding:28px}.builds{padding:90px 0}.bStats{gap:22px}.bStats b{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.bCard .bTag i,.bDemo.run .bar i{animation:none}}
+
 /* touch devices: drop effects that are cheap on a laptop but expensive on a phone */
 @media (hover:none),(pointer:coarse){
   body::before{display:none}
@@ -550,6 +585,7 @@ html.no-loader .loader{display:none}
     <li><a href="#career">Career</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#writing">Writing</a></li>
+    <li><a href="#builds">Builds</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="soc" style="margin-top:34px"><button type="button" class="pill" data-open-pal style="height:44px;color:#eee9df;border-color:rgba(238,233,223,.24)">Search the site</button><button type="button" class="pill" data-summary style="height:44px;color:#eee9df;border-color:rgba(238,233,223,.24)">60-second version</button></div>
@@ -559,7 +595,7 @@ html.no-loader .loader{display:none}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><span class="c">©</span><span>Abhishek Katre</span></a>
-    <nav aria-label="Sections"><a href="#story">Story</a><a href="#work">Work</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#story">Story</a><a href="#work">Work</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#builds">Builds</a><a href="#contact">Contact</a></nav>
     <button class="kChip" type="button" id="palBtn" aria-haspopup="dialog" aria-controls="pal">Search <kbd id="kHint">Ctrl K</kbd></button>
   </div>
 </header>
@@ -782,6 +818,39 @@ html.no-loader .loader{display:none}
       <p class="fade">Notes on psychology, discipline and growth: how people change, and why most of us resist it.</p>
     </div>
     <ul class="pl" id="pl"></ul>
+  </div>
+</section>
+
+<section class="builds" id="builds" data-tone="dark" aria-labelledby="buildsH">
+  <div class="wrap">
+    <div class="sHead">
+      <h2 id="buildsH" class="reveal"><span>Things I build.</span></h2>
+      <p class="fade">After hours I learn by shipping. I'm moving to France for my master's, so I built the French coach I couldn't find, and now I'm training my own AI tutor for it.</p>
+    </div>
+    <div class="bGrid">
+      <article class="bCard fade">
+        <span class="bTag"><i></i>Live · free to use</span>
+        <h3>French Coach</h3>
+        <p class="bSub">An AI French tutor built for Hindi speakers</p>
+        <p>A 12-week path from A1 to B1, an AI teacher that corrects every sentence and shows how a Parisian would say it, pronunciation scoring, spaced-repetition flashcards and a progress dashboard, in English, Hindi or Hinglish.</p>
+        <div class="bStats"><div><b>12</b><span>week plan, A1 → B1</span></div><div><b>200+</b><span>phrases with Hindi pronunciation</span></div><div><b>3</b><span>languages for explanations</span></div></div>
+        <div class="bDemo" id="bDemo" aria-live="polite"><div class="k"><span>Today's phrase</span><span id="bDemoN">1 / 6</span></div><div class="fr" id="bFr">Bonjour, je m'appelle Abhi.</div><div class="pr" id="bPr">बोंझूग़, झ़ माप्पेल अभि</div><div class="en" id="bEn">Hello, my name is Abhi.</div><div class="bar"><i></i></div></div>
+        <div class="bCta"><a class="pri" href="french-coach.html" data-cursor>Open French Coach <span class="ar">→</span></a></div>
+      </article>
+      <article class="bCard fade">
+        <span class="bTag wip"><i></i>In progress</span>
+        <h3>My own tutor model</h3>
+        <p class="bSub">Fine-tuning an open AI model with Unsloth</p>
+        <p>Training a small open model on French tutoring conversations, so the coach's teacher can run offline on a laptop with no paid API.</p>
+        <div class="bTrain"><em>Roadmap</em>
+<b>✓</b> Tutoring-dialogue format and dataset builder
+<b>✓</b> Free Colab training notebook (Unsloth + LoRA)
+○ Train on 1,000+ French tutoring dialogues
+○ Export to GGUF and run it offline in French Coach</div>
+        <div class="bChips"><span>Unsloth</span><span>LoRA</span><span>Google Colab</span><span>GGUF</span><span>Ollama</span></div>
+        <div class="bCta"><a class="sec" href="https://github.com/abhishekkatre17/abhishekkatre17.github.io/tree/main/tutor-training" target="_blank" rel="noopener" data-cursor>See the training kit <span class="ar">→</span></a></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -1377,7 +1446,18 @@ function clickSpark({ color = "#e8653a", count = 8, size = 12, radius = 26, dura
 /* wire them up */
 (function () {
   variableProximity($("#contactH"));
-  spotlight(".cCard, .stCard");
+  spotlight(".cCard, .stCard, .bCard");
+  /* Builds demo: cycle French Coach phrases, decrypting each one in */
+  (function () {
+    const box = $("#bDemo"); if (!box) return;
+    const P = [["Bonjour, je m'appelle Abhi.","बोंझूग़, झ़ माप्पेल अभि","Hello, my name is Abhi."],["Je voudrais un café, s'il vous plaît.","झ़ वूद्ग़े ऍँ काफ़े, सिल वू प्ले","I'd like a coffee, please."],["Où est la gare ?","ऊ ए ला गाग़ ?","Where is the station?"],["Je cherche un appartement meublé.","झ़ शेग़्श ऍँ नापाग़्तमाँ मब्ले","I'm looking for a furnished flat."],["Pourriez-vous m'aider ?","पूग़िये-वू मेदे ?","Could you help me?"],["Ce qui me motive, c'est l'impact.","स की म मोतीव, से लेँपाक्त","What motivates me is impact."]];
+    let i = 0, timer = 0, on = false;
+    const show = () => { const [fr, pr, en] = P[i]; $("#bFr").textContent = fr; $("#bPr").textContent = pr; $("#bEn").textContent = en; $("#bDemoN").textContent = (i + 1) + " / " + P.length;
+      if (!reduce && typeof decrypt === "function") decrypt($("#bFr"), { speed: 22, perTick: 2 });
+      box.classList.remove("run"); void box.offsetWidth; box.classList.add("run"); };
+    const tick = () => { i = (i + 1) % P.length; show(); };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; show(); if (!reduce) timer = setInterval(tick, 3600); } else if (!e.isIntersecting && on) { on = false; clearInterval(timer); } }).observe(box);
+  })();
   clickSpark();
   const dg = $("#dotField"); if (dg) { const g = makeDotGrid(dg, { dpr: LITE ? 1.25 : 2, gap: LITE ? 20 : 22 }); if (!g) dg.remove(); }
   /* hover scramble on links, decrypt on the hero line once the page has loaded */
@@ -1403,7 +1483,7 @@ function clickSpark({ color = "#e8653a", count = 8, size = 12, radius = 26, dura
   const copy = async (txt, msg) => { try { await navigator.clipboard.writeText(txt); toast(msg); } catch (e) { toast(txt); } };
   function items() {
     const L = lens ? LENS[lens] : null, out = [];
-    [["Story: one year, 100 spheres", "#story"], ["Selected work", "#work"], ["Where I've worked", "#career"], ["What I'm good at", "#skills"], ["Working with me", "#expect"], ["About", "#about"], ["Writing", "#writing"], ["Contact", "#contact"]]
+    [["Story: one year, 100 spheres", "#story"], ["Selected work", "#work"], ["Where I've worked", "#career"], ["What I'm good at", "#skills"], ["Working with me", "#expect"], ["About", "#about"], ["Writing", "#writing"], ["Things I build: French Coach", "#builds"], ["Contact", "#contact"]]
       .forEach(([t, s]) => out.push({ g: "Go to", t, k: s.slice(1), run: go(s) }));
     out.push({ g: "Quick", t: "The 60-second version", sub: "Summary", k: "summary tldr recruiter short quick", run: () => READER.summary() });
     out.push({ g: "Quick", t: "Email Abhishek", sub: PROFILE.email, k: "contact mail hire", run: () => (location.href = mailHref()) });
